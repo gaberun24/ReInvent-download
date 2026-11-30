@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 20 260 300" width="520" height="600">
+  <title>ReInvent</title>
+  <defs>
+    <!-- a vágás: átlátszó rés, bármilyen háttéren működik -->
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+      <rect x="0" y="0" width="400" height="400" fill="#fff"/>
+      <line x1="291" y1="20" x2="97" y2="320" stroke="#000" stroke-width="13"/>
+    </mask>
+    <clipPath id="L"><polygon points="0,0 304,0 45,400 0,400"/></clipPath>
+    <clipPath id="R"><polygon points="304,0 400,0 400,400 45,400"/></clipPath>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="3" r=".7" fill="#333"/><circle cx="6.5" cy="1.5" r=".55" fill="#333"/>
+      <circle cx="5" cy="7" r=".65" fill="#333"/><circle cx="8.3" cy="5.2" r=".5" fill="#333"/>
+    </pattern>
+    <linearGradient id="bevel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8d8d8"/><stop offset="1" stop-color="#8f8f8f"/>
+    </linearGradient>
+  </defs>
+  <g mask="url(#cut)">
+    <!-- bal fele: szkenháló -->
+    <g clip-path="url(#L)">
+      <polygon points="200,50 304,110 200,170 96,110" fill="#f6f6f6"/>
+      <g stroke="#555" stroke-width=".7" stroke-dasharray="2 2" fill="none">
+        <path d="M122,95L226,155M148,80L252,140M174,65L278,125M122,125L226,65M148,140L252,80M174,155L278,95"/>
+        <path d="M174,65H226M148,80H252M122,95H278M96,110H304M122,125H278M148,140H252M174,155H226"/>
+      </g>
+      <polygon points="96,110 200,170 200,290 96,230" fill="#d4d4d4"/>
+      <polygon points="96,110 200,170 200,290 96,230" fill="url(#dots)"/>
+      <path fill="none" stroke="#222" stroke-width=".8" stroke-linejoin="round" d="
+        M96,110L130,130L165,150L200,170 M96,150L128,172L163,184L200,210 M96,190L131,207L166,233L200,250 M96,230L130,250L165,270L200,290
+        M96,110V230 M130,130L128,172L131,207L130,250 M165,150L163,184L166,233L165,270
+        M96,110L128,172 M130,130L163,184 M165,150L200,210 M128,172L96,190 M163,184L131,207 M200,210L166,233
+        M96,190L130,250 M131,207L165,270 M166,233L200,290"/>
+    </g>
+    <!-- jobb fele: tiszta CAD test -->
+    <g clip-path="url(#R)">
+      <polygon points="200,50 304,110 304,230 200,290 96,230 96,110" fill="url(#bevel)"/>
+      <polygon points="200,71.6 285.3,120.8 200,170 114.7,120.8" fill="#e4e4e4"/>
+      <polygon points="200,170 285.3,120.8 285.3,219.2 200,268.4" fill="#fff"/>
+      <polygon points="114.7,120.8 200,170 200,268.4 114.7,219.2" fill="#efefef"/>
+      <g stroke="#111" stroke-width="1.8" fill="none" stroke-linejoin="round">
+        <polygon points="200,71.6 285.3,120.8 285.3,219.2 200,268.4 114.7,219.2 114.7,120.8"/>
+        <path d="M200,170L285.3,120.8M200,170V268.4M200,170L114.7,120.8"/>
+        <path stroke-width="1" d="M304,110L285.3,120.8M304,230L285.3,219.2M200,290V268.4"/>
+      </g>
+    </g>
+    <polygon points="200,50 304,110 304,230 200,290 96,230 96,110" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</svg>

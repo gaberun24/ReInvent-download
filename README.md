@@ -1,0 +1,54 @@
+<p align="center"><img src="images/logo.png" width="120" alt="ReInvent"></p>
+
+<h1 align="center">ReInvent</h1>
+<p align="center"><b>3D szken utófeldolgozás és visszaszerkesztés · 3D scan post-processing and reverse engineering</b><br>
+Ingyenes · Free · Windows · macOS · Linux</p>
+
+<p align="center">
+  <a href="https://github.com/gaberun24/ReInvent-download/releases/latest"><b>⬇ Letöltés / Download</b></a> ·
+  <a href="https://gaberun24.github.io/ReInvent-download/"><b>▶ Kipróbálás böngészőben / Try in the browser</b></a> ·
+  <a href="TELEPITES.md">Telepítés / Install</a> ·
+  <a href="https://github.com/gaberun24/ReInvent-download/issues">Hibabejelentés / Feedback</a>
+</p>
+
+![Összevetés CAD modellel](images/compare.png)
+
+## Magyarul
+
+A ReInvent a 3D szkenek feldolgozására és a visszaszerkesztésre (reverse engineering) készült: a szkenből méretes metszet és DXF lesz, amit Fusion 360-ba vagy más CAD-be be tudsz húzni, és össze tudod vetni a legyártott darabot a tervvel.
+
+**Mit tud**
+- **Fájlok:** STL, OBJ, PLY; munkamappa, több nyitott modell, projektfájl
+- **Utómunka:** tisztítás, kijelölés és törlés, vágás síkkal (lezárással), lyukak kitöltése, normálok javítása, simítás, poligoncsökkentés, ellenőrzés
+- **Illesztés:** automatikus XYZ illesztés a sík felületekre, vagy kézzel kijelölt lapra
+- **Metszetek és 2D mérés:** távolság, vízszintes, függőleges, kör / Ø (illesztéssel), szög
+- **Export:** DXF (méretekkel, rétegekkel), SVG (egy lapon az összes metszet, 1:1), STL, OBJ, PLY, 3MF, CSV
+- **Összevetés CAD modellel:** best-fit illesztés, eltérés-színtérkép, megfelelt / nem felelt meg, PDF jegyzőkönyv
+- Magyar és angol felület, mm és inch
+
+**Letöltés:** a [Releases](https://github.com/gaberun24/ReInvent-download/releases/latest) oldalon
+- Windows: `ReInvent-Setup-….exe` (telepítő) vagy `ReInvent-Portable-….exe` (telepítés nélkül)
+- macOS: `…-arm64.dmg` (M1/M2/M3…) vagy `…-x64.dmg` (Intel)
+- Linux: `….AppImage`
+
+A program nincs digitálisan aláírva, ezért első indításkor a rendszer figyelmeztet. Hogy mit kell ilyenkor tenni: [TELEPITES.md](TELEPITES.md).
+
+**Adatvédelem:** a program mindent a saját gépeden dolgoz fel, semmit nem tölt fel sehova. Az asztali változathoz internet sem kell.
+
+**Licenc:** ingyenes, bárki bármire használhatja és ingyen továbbadhatja, de pénzt kérni érte tilos; a szerző semmilyen felelősséget nem vállal. A teljes szöveg: [LICENSE.txt](LICENSE.txt).
+
+## English
+
+ReInvent is a tool for 3D scan post-processing and reverse engineering: turn a scan into dimensioned sections and DXF files for Fusion 360 or any CAD, and compare a manufactured part against its design.
+
+**Features:** STL/OBJ/PLY, working folder, multiple models, project file · cleanup, select & delete, plane cut with capping, hole filling, normal repair, smoothing, decimation · automatic XYZ alignment · sections with 2D measurements · DXF, SVG, STL, OBJ, PLY, 3MF, CSV export · CAD comparison with best-fit, deviation color map, pass/fail and PDF report · English and Hungarian, mm and inch.
+
+**Download** from [Releases](https://github.com/gaberun24/ReInvent-download/releases/latest). The app is not code-signed; see [TELEPITES.md](TELEPITES.md) for first-launch steps. Everything is processed locally on your computer; nothing is uploaded.
+
+**License:** free for any use, may be shared free of charge, selling is prohibited, no liability. Full text: [LICENSE.txt](LICENSE.txt).
+
+---
+
+![Metszetek és 2D mérés](images/section-2d.png)
+
+Készítette / Created by **Hájas Gábor / Gábor Hájas**

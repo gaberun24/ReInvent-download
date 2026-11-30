@@ -1,0 +1,76 @@
+﻿ReInvent – Felhasználási feltételek és jogi nyilatkozat
+=======================================================
+
+Szerző: Hájas Gábor
+© 2026 Hájas Gábor
+
+1. Ingyenes használat
+   A ReInvent ingyenes szoftver. Bárki szabadon használhatja bármilyen célra,
+   magáncélra és munkájához is. A szoftverrel készített fájlok (mérések,
+   metszetek, exportált modellek, jegyzőkönyvek) a felhasználóéi, azokat
+   korlátozás nélkül felhasználhatja.
+
+2. Továbbadás csak ingyen
+   A szoftver szabadon másolható, továbbadható és módosítható, de kizárólag
+   ingyenesen. Tilos a szoftvert vagy annak módosított változatát eladni,
+   érte bármilyen díjat kérni, illetve fizetős termék vagy szolgáltatás
+   részeként terjeszteni. Továbbadáskor ezt a nyilatkozatot is mellékelni kell,
+   és a szerző nevét fel kell tüntetni.
+
+3. Garancia kizárása
+   A szoftver „ahogy van” állapotban, mindenféle kifejezett vagy hallgatólagos
+   garancia nélkül érhető el, ideértve a pontosságra, a megbízhatóságra és egy
+   adott célra való alkalmasságra vonatkozó garanciát is.
+
+4. Felelősség kizárása
+   A szerző semmilyen felelősséget nem vállal a szoftver használatából vagy
+   használhatatlanságából eredő bármilyen kárért – ideértve a közvetlen és
+   közvetett károkat, az adatvesztést, a hibás mérésből, hibás tervezésből vagy
+   gyártásból eredő károkat, valamint a felhasználónak vagy harmadik
+   személynek okozott bármilyen kárt –, a vonatkozó jogszabályok által
+   megengedett legteljesebb mértékben.
+
+5. Ellenőrzés
+   A mérések, illesztések és exportált adatok helyességét a felhasználó köteles
+   ellenőrizni, mielőtt azokat tervezéshez, gyártáshoz vagy bármilyen döntéshez
+   felhasználja.
+
+A szoftver használatával a felhasználó elfogadja ezeket a feltételeket.
+
+
+ReInvent – Terms of Use and Legal Notice
+========================================
+
+Author: Gábor Hájas
+© 2026 Gábor Hájas
+
+1. Free use
+   ReInvent is free software. Anyone may use it for any purpose, personal or
+   professional. Files created with the software (measurements, sections,
+   exported models, reports) belong to the user and may be used without
+   restriction.
+
+2. Redistribution free of charge only
+   The software may be copied, shared and modified freely, but only free of
+   charge. Selling the software or a modified version of it, charging any fee
+   for it, or distributing it as part of a paid product or service is
+   prohibited. When sharing it, this notice must be included and the author
+   must be credited.
+
+3. No warranty
+   The software is provided “as is”, without warranty of any kind, express or
+   implied, including warranties of accuracy, reliability or fitness for a
+   particular purpose.
+
+4. No liability
+   To the fullest extent permitted by applicable law, the author accepts no
+   liability for any damage arising from the use of, or inability to use, the
+   software – including direct or indirect damage, data loss, damage resulting
+   from incorrect measurement, design or manufacturing, and any damage caused
+   to the user or to third parties.
+
+5. Verification
+   The user is responsible for verifying measurements, alignments and exported
+   data before using them for design, manufacturing or any decision.
+
+By using the software, the user accepts these terms.
