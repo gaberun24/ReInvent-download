@@ -1,5 +1,11 @@
 # ReInvent – változásnapló / changelog
 
+## 1.1.1 (2026-12-01)
+
+- Linux: az AppImage most már magától, a --no-sandbox kapcsoló nélkül is elindul (újabb Ubuntu és más disztribúciók).
+
+- Linux: the AppImage now starts by itself, without the --no-sandbox switch (newer Ubuntu and other distributions).
+
 ## 1.1.0 (2026-12-01)
 
 - Egyenes- és ívfelismerés a metszeteken: a kontúrt egyenesekre, ívekre és körökre bontja, közös csatlakozásokkal és érintőleges lekerekítésekkel. A DXF-be valódi LINE, ARC és CIRCLE kerül, így Fusionben azonnal méretezhető és kihúzható; az SVG-ben is valódi ívek vannak.
