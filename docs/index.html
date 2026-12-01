@@ -21,15 +21,16 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
 .app{display:grid;grid-template-columns:360px minmax(0,1fr);height:100vh}
 aside{overflow-y:auto;border-right:1px solid var(--line);background:var(--panel)}
-.head{display:flex;align-items:center;gap:10px;padding:14px 10px 2px 18px}
-.head img{width:30px;height:34px;flex:none;background:#16191c;border-radius:6px;padding:3px}
+.head{display:flex;align-items:center;gap:4px;padding:10px 8px 6px 14px}
+.head img{width:28px;height:32px;flex:none;background:#16191c;border-radius:6px;padding:3px;margin-right:6px}
 h1{font-size:20px;line-height:1.1;margin:0;flex:1}
 .icon{min-height:38px;width:38px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--mut)}
 .icon:hover{color:var(--ink)}
-.sub{color:var(--mut);font-size:13px;padding:2px 18px 12px;margin:0}
+.icon:disabled{opacity:.3}
 .tabs{display:flex;padding:0 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:2}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4px}
-.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mut);font-weight:500;min-height:38px;padding:4px 3px;font-size:13.5px;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:0;padding:0 4px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mut);font-weight:500;min-height:50px;padding:6px 1px 4px;font-size:12px;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px;overflow:hidden;text-overflow:ellipsis}
+.tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 ol.flist{list-style:none;margin:8px 0;padding:0;font-size:13px}
 ol.flist li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer}
 ol.flist li:hover{border-color:var(--mut)}
@@ -47,10 +48,27 @@ ol.flist .acts button{min-height:26px;padding:0 8px;font-size:12px}
 .aurow2{display:grid;grid-template-columns:minmax(0,1fr) 90px;align-items:center;gap:8px;margin:6px 0}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
-section.p{padding:14px 18px;border-top:1px solid var(--line)}
+section.p{padding:0;border-top:1px solid var(--line)}
+section.p>h2{margin:0;padding:0 6px 0 0;display:flex;align-items:center}
+section.p>h2 .sh{flex:1;display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:0;min-height:44px;padding:8px 6px 8px 14px;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);text-align:left}
+section.p>h2 .sh:hover{background:var(--in)}
+section.p>h2 .chev{flex:none;color:var(--mut);transition:transform .15s}
+section.p.closed>h2 .chev{transform:rotate(-90deg)}
+section.p>h2 .stt{margin-left:auto;font-size:12px;font-weight:400;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
+section.p>h2 .inf{flex:none;min-height:30px;width:30px;padding:0;border:0;background:none;color:var(--mut);display:grid;place-items:center;border-radius:50%}
+section.p>h2 .inf:hover,section.p.showhelp>h2 .inf{color:var(--acc)}
+section.p>.sb{padding:2px 18px 16px}
+section.p.closed>.sb{display:none}
+.hlp{display:none}
+section.p.showhelp .hlp,body.helpall .hlp{display:block}
+.amode{padding:12px 14px 10px}
+details.adv{margin:8px 0 2px}
+details.adv>summary{cursor:pointer;font-size:13px;color:var(--acc2);padding:4px 0;list-style-position:inside}
+.toolrow{display:flex;gap:6px;margin:0 0 8px}
+.toolrow button{display:flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px;font-size:13px}
+.toolrow button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .tabp section.p:first-child{border-top:0}
-section.p h2{font-size:15px;margin:0 0 10px;font-weight:600;display:flex;gap:8px;align-items:center}
-section.p h2 b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:12px}
+section.p h2 .sh b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -103,7 +121,14 @@ dialog legend{font-size:13px;font-weight:600;color:var(--ink);padding:0;margin-b
 .seg label:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:-3px}
 /* nézetek */
 .stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0}
-.stage.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stage.split{grid-template-columns:minmax(0,var(--sl,1fr)) minmax(0,var(--sr,1fr))}
+.app.noside{grid-template-columns:minmax(0,1fr)}.app.noside>aside{display:none}
+.sideopen{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:7;min-height:56px;width:18px;padding:0;border-radius:0 6px 6px 0;border:1px solid #3a4148;border-left:0;background:rgba(20,23,27,.9);color:#dfe3e8;display:grid;place-items:center}
+.sideopen:hover{background:#ff6a1f;border-color:#ff6a1f;color:#fff}
+.splitter{position:absolute;top:0;bottom:0;width:10px;margin-left:-5px;z-index:6;cursor:col-resize;touch-action:none}
+.splitter::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
+.splitter:hover::after,.splitter.drag::after,.splitter:focus-visible::after{background:#ff6a1f}
+.t2 #autoDraw.on{background:#2b6b55;border-color:#3d8f73;color:#fff}
 .view{position:relative;background:#1b1f24;min-height:0}
 canvas#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .view2{position:relative;background:#14171a;border-left:1px solid #2e343a;min-height:0}
@@ -117,10 +142,18 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
 .legend{position:absolute;left:12px;bottom:34px;color:#aab3bd;font-size:12px;line-height:1.6;pointer-events:none}
 .legend span{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .stage.split .legend{display:none}
+.stage.split #tbar{max-width:calc(100% - 20px)}
+.stage.split .vbar{top:auto;bottom:34px}
 .tbar{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;max-width:calc(100% - 300px)}
 .tbar.t2{max-width:calc(100% - 150px)}
 .tbar button{background:rgba(20,23,27,.85);color:#dfe3e8;border-color:#3a4148;min-height:34px;font-size:13px}
 .tbar button.on{background:#ff6a1f;border-color:#ff6a1f;color:#fff}
+#tbar>button{min-height:34px;width:36px;padding:0;display:grid;place-items:center}
+.tbar .tsep{width:1px;height:22px;background:#3a4148;margin:0 2px}
+.tbar .x2{width:34px;padding:0;display:grid;place-items:center}
+.mbox{position:absolute;top:54px;left:10px;background:rgba(20,23,27,.9);color:#dfe3e8;border:1px solid #3a4148;border-radius:6px;padding:8px 10px;font-size:13px;max-width:300px;font-variant-numeric:tabular-nums}
+.mbox b{font-size:17px;color:#f2d14b}
+.mbox .row{margin:6px 0 0}.mbox button{min-height:28px;font-size:12px;padding:2px 8px;background:#14171a;color:#dfe3e8;border-color:#3a4148}
 .tbar .snap{display:none;gap:6px;align-items:center;color:#aab3bd;font-size:12px;background:rgba(20,23,27,.85);border:1px solid #3a4148;border-radius:6px;padding:3px 8px}
 .tbar .snap.on{display:flex}
 .tbar .snap input{width:64px;padding:3px 6px;font-size:14px;background:#14171a;color:#e7eaee;border-color:#3a4148}
@@ -153,6 +186,15 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
 #splash .skip{color:#5d6670;font-size:12px}
 #splash .credit{color:#c9ced4;font-size:13px;margin-top:6px}
 .about{font-size:12px;color:var(--mut);margin:0 0 12px;text-align:left}
+label.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:32px;cursor:pointer}
+label.chk[hidden]{display:none}
+.updbar{position:absolute;right:12px;bottom:34px;z-index:6;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:10px 12px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.3);font-size:14px}
+.updbar[hidden]{display:none}
+.updbar .row{margin:8px 0 0}.updbar .row button{min-height:32px;font-size:13px}.updbar .row button.pri{width:auto;min-height:32px;font-size:13px}
+#ppOn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+ol.pts li button.mcon{font-size:12px;min-height:22px;padding:0 8px;margin-left:4px;vertical-align:1px;border:1px solid var(--line);border-radius:5px;background:var(--in);color:var(--acc2);white-space:nowrap}
+ol.pts li.conrow{gap:6px}ol.pts li.conrow input{width:90px;font-size:14px;padding:3px 6px}ol.pts li.conrow button{min-height:28px;padding:0 10px;border:1px solid var(--line);font-size:13px;color:var(--ink)}
+#newsBody h3{font-size:15px;margin:14px 0 4px}#newsBody h3:first-child{margin-top:0}#newsBody ul{margin:0;padding-left:20px;font-size:13px;line-height:1.55}
 @keyframes spIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes spBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}#splash,#splash .box{transition:none;animation:none}}
@@ -175,63 +217,59 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
   <div class="head">
     <img src="assets/logo-mark.svg" alt="">
     <h1>ReInvent</h1>
+    <button class="icon" id="undo" data-i18n-title="a.undoK" data-i18n-aria="a.undo" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+    <button class="icon" id="redo" data-i18n-title="a.redoK" data-i18n-aria="a.redo" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+    <button class="icon" id="sideHide" data-i18n-title="ui.sideHide" data-i18n-aria="ui.sideHide"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16"/><path d="M15 7l-5 5 5 5"/><path d="M10 12h10"/></svg></button>
     <button class="icon" id="setBtn" data-i18n-title="set.title" data-i18n-aria="set.title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
-  <p class="sub" data-i18n="sub"></p>
   <nav class="tabs" role="tablist" data-i18n-aria="tabs">
-    <button role="tab" data-tab="files" aria-selected="true" data-i18n="tab.files"></button>
-    <button role="tab" data-tab="prep" aria-selected="false" data-i18n="tab.prep"></button>
-    <button role="tab" data-tab="align" aria-selected="false" data-i18n="tab.align"></button>
-    <button role="tab" data-tab="sec" aria-selected="false" data-i18n="tab.sec"></button>
-    <button role="tab" data-tab="d2" aria-selected="false" data-i18n="tab.d2"></button>
-    <button role="tab" data-tab="cmp" aria-selected="false" data-i18n="tab.cmp"></button>
+    <button role="tab" data-tab="files" aria-selected="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="tab.files"></span></button><button role="tab" data-tab="prep" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span data-i18n="tab.prep"></span></button><button role="tab" data-tab="align" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V5M5 19h14M5 19l8-8"/><path d="M3 7l2-2 2 2M17 17l2 2-2 2"/></svg><span data-i18n="tab.align"></span></button><button role="tab" data-tab="sec" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 12l8 4 8-4" stroke-dasharray="2.5 2"/></svg><span data-i18n="tab.sec"></span></button><button role="tab" data-tab="cmp" aria-selected="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg><span data-i18n="tab.cmp"></span></button>
   </nav>
 
   <!-- ============ fájlok ============ -->
   <div class="tabp" data-tab="files">
-  <section class="p">
-    <h2><b>1</b><span data-i18n="f.s1"></span></h2>
+  <section class="p" data-s="f.folder">
+    <h2><span data-i18n="f.s1"></span></h2>
     <div class="row"><button class="pri" id="fDir" style="width:auto;flex:1" data-i18n="f.dir"></button><button id="fRescan" data-i18n="f.rescan" disabled></button></div>
     <div class="stats" id="fDirInfo"></div>
     <label class="ck"><input type="checkbox" id="fExpDir" checked> <span data-i18n="f.expDir"></span></label>
     <div class="row"><button id="prSave" data-i18n="pr.save"></button><button id="prLoad" data-i18n="pr.load"></button><input type="file" id="prFile" accept=".json,application/json" hidden></div>
     <p class="small" data-i18n="pr.help"></p>
-    <p class="small" data-i18n="f.dirHelp"></p>
+    <p class="small" id="fDirHelp" data-i18n="f.dirHelp"></p>
   </section>
-  <section class="p">
-    <h2><b>2</b><span data-i18n="f.s2"></span></h2>
+  <section class="p" data-s="f.models">
+    <h2><span data-i18n="f.s2"></span></h2>
     <div class="drop" id="drop" tabindex="0"><span data-i18n="a.drop"></span><input type="file" id="file" accept=".stl,.obj,.ply" multiple hidden></div>
     <ol class="flist" id="fList"></ol>
     <p class="small" data-i18n="f.listHelp"></p>
   </section>
-  <section class="p">
-    <h2><b>3</b><span data-i18n="f.s3"></span></h2>
+  <section class="p" data-s="f.active">
+    <h2><span data-i18n="f.s3"></span></h2>
     <div class="stats" id="stats" style="margin-top:0"></div>
-    <div class="row"><button id="exS" data-i18n="a.stl"></button><button id="exO">OBJ</button><button id="exP">PLY</button><button id="ex3">3MF</button></div>
-    <div class="row"><button class="pri" id="rpGo" data-i18n="rp.btn"></button></div>
-    <p class="small" data-i18n="rp.help"></p>
+    <label data-i18n="f.export"></label>
+    <div class="row" style="margin-top:2px"><button id="exS" data-i18n="a.stl"></button><button id="exO">OBJ</button><button id="exP">PLY</button><button id="ex3">3MF</button></div>
   </section>
   </div>
 
-  <!-- ============ 0. fül: utómunka ============ -->
+  <!-- ============ utómunka ============ -->
   <div class="tabp" data-tab="prep" hidden>
-  <section class="p">
-    <h2><b>1</b><span data-i18n="p.s1"></span></h2>
+  <section class="p" data-s="p.clean">
+    <h2><span data-i18n="p.s1"></span></h2>
     <div class="stats" id="pInfo" style="margin:0 0 8px"></div>
     <div class="aurow2"><label for="pIsl" data-i18n="p.isl"></label><input type="number" id="pIsl" value="1" min="0" step="0.5"></div>
     <div class="row"><button class="pri" id="pClean" data-i18n="p.clean"></button></div>
     <p class="small" data-i18n="p.cleanHelp"></p>
   </section>
-  <section class="p">
-    <h2><b>2</b><span data-i18n="p.s2"></span></h2>
-    <div class="seg" id="pTools"><label><input type="radio" name="ptool" value="nav" checked><span data-i18n="p.tNav"></span></label><label><input type="radio" name="ptool" value="rect"><span data-i18n="p.tRect"></span></label><label><input type="radio" name="ptool" value="lasso"><span data-i18n="p.tLasso"></span></label><label><input type="radio" name="ptool" value="conn"><span data-i18n="p.tConn"></span></label></div>
+  <section class="p" data-s="p.sel">
+    <h2><span data-i18n="p.s2"></span></h2>
+    <div class="toolrow" data-tools="rect lasso conn"></div>
     <label class="ck"><input type="checkbox" id="pVis" checked> <span data-i18n="p.vis"></span></label>
     <div class="stats" id="pSelInfo"></div>
     <div class="row"><button id="pInv" data-i18n="p.inv"></button><button id="pClr" data-i18n="p.clr"></button><button id="pDel" data-i18n="p.del"></button></div>
     <p class="small" data-i18n="p.selHelp"></p>
   </section>
-  <section class="p">
-    <h2><b>3</b><span data-i18n="p.s3"></span></h2>
+  <section class="p" data-s="p.cut" data-closed>
+    <h2><span data-i18n="p.s3"></span></h2>
     <div class="g2">
       <div><label for="pk" data-i18n="a.plane"></label><select id="pk"><option value="z" data-i18n="s.kz"></option><option value="y" data-i18n="s.ky"></option><option value="x" data-i18n="s.kx"></option><option value="c" data-i18n="s.kc"></option></select></div>
       <div><label for="po" data-i18n="s.pos"></label><input type="number" id="po" class="len" step="0.1"></div>
@@ -242,8 +280,8 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
     <div class="stats" id="pCutInfo"></div>
     <div class="row"><button class="pri" id="pCut" data-i18n="p.cut"></button></div>
   </section>
-  <section class="p">
-    <h2><b>4</b><span data-i18n="h.s"></span></h2>
+  <section class="p" data-s="p.holes" data-closed>
+    <h2><span data-i18n="h.s"></span></h2>
     <div class="row"><button id="hFind" data-i18n="h.find"></button></div>
     <div class="stats" id="hInfo"></div>
     <ol class="pts" id="hList"></ol>
@@ -251,21 +289,21 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
     <div class="row"><button class="pri" id="hSmall" style="width:auto;flex:1" data-i18n="h.small"></button><button id="hSel" data-i18n="h.sel"></button></div>
     <p class="small" data-i18n="h.help"></p>
   </section>
-  <section class="p">
-    <h2><b>5</b><span data-i18n="n.s"></span></h2>
+  <section class="p" data-s="p.norm" data-closed>
+    <h2><span data-i18n="n.s"></span></h2>
     <div class="row"><button id="nOrient" data-i18n="n.orient"></button><button id="nFlip" data-i18n="n.flip"></button></div>
     <p class="small" data-i18n="n.help"></p>
   </section>
-  <section class="p">
-    <h2><b>6</b><span data-i18n="sm.s"></span></h2>
+  <section class="p" data-s="p.smooth" data-closed>
+    <h2><span data-i18n="sm.s"></span></h2>
     <div class="aurow2"><label for="smIt" data-i18n="sm.it"></label><input type="number" id="smIt" value="5" min="1" max="200" step="1"></div>
     <label class="ck"><input type="checkbox" id="smSel"> <span data-i18n="sm.sel"></span></label>
     <label class="ck"><input type="checkbox" id="smBorder" checked> <span data-i18n="sm.border"></span></label>
     <div class="row"><button class="pri" id="smGo" data-i18n="sm.go"></button></div>
     <p class="small" data-i18n="sm.help"></p>
   </section>
-  <section class="p">
-    <h2><b>7</b><span data-i18n="p.s4"></span></h2>
+  <section class="p" data-s="p.reduce" data-closed>
+    <h2><span data-i18n="p.s4"></span></h2>
     <div class="g2">
       <div><label for="pPct" data-i18n="p.pct"></label><input type="number" id="pPct" value="25" min="1" max="100" step="5"></div>
       <div><label for="pErr" data-i18n="p.err"></label><input type="number" id="pErr" class="len" value="0.05" min="0" step="0.01"></div>
@@ -274,14 +312,14 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
     <div class="stats" id="pDecInfo"></div>
     <div class="row"><button class="pri" id="pDec" data-i18n="p.dec"></button></div>
   </section>
-  <section class="p">
-    <h2><b>8</b><span data-i18n="p.s5"></span></h2>
+  <section class="p" data-s="p.check" data-closed>
+    <h2><span data-i18n="p.s5"></span></h2>
     <p class="small" style="margin-top:0" data-i18n="p.chkHelp"></p>
     <div class="g2">
       <div><label for="pTol" data-i18n="c.tol"></label><input type="number" id="pTol" class="len" value="0.02" min="0" step="0.01"></div>
       <div><label for="pRange" data-i18n="c.range"></label><input type="number" id="pRange" class="len" value="0.2" min="0" step="0.05"></div>
     </div>
-    <div class="row"><button id="pChk" data-i18n="p.chk"></button><button id="pUndo" data-i18n="a.undo" disabled></button></div>
+    <div class="row"><button id="pChk" data-i18n="p.chk"></button></div>
     <div id="pChkOut" hidden>
       <canvas id="pHist" style="width:100%;height:96px;display:block;margin:6px 0"></canvas>
       <div class="fit" id="pChkStats"></div>
@@ -289,12 +327,15 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
   </section>
   </div>
 
-  <!-- ============ 1. fül: illesztés ============ -->
+  <!-- ============ illesztés ============ -->
   <div class="tabp" data-tab="align" hidden>
-  <section class="p">
-    <h2><b>1</b><span data-i18n="au.title"></span></h2>
+  <div class="amode">
+    <div class="seg" id="aMode"><label><input type="radio" name="amode" value="auto"><span data-i18n="am.auto"></span></label><label><input type="radio" name="amode" value="face"><span data-i18n="am.face"></span></label><label><input type="radio" name="amode" value="man"><span data-i18n="am.man"></span></label></div>
+  </div>
+  <section class="p" data-s="a.auto" data-amode="auto">
+    <h2><span data-i18n="au.title"></span></h2>
     <p class="small" style="margin-top:0" data-i18n="au.help"></p>
-    <div class="row"><button id="auFind" data-i18n="au.find"></button></div>
+    <div class="row"><button class="pri" id="auFind" data-i18n="au.find"></button></div>
     <div id="auBox" hidden>
       <div class="aurow"><label for="auZ" style="color:#3d8bfd">Z</label><select id="auZ"></select></div>
       <div class="aurow"><label for="auX" style="color:#ff5a5a">X</label><select id="auX"></select></div>
@@ -304,20 +345,20 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
       <div class="row"><button class="pri" id="auGo" data-i18n="au.go"></button></div>
     </div>
   </section>
-
-  <section class="p">
-    <h2><b>2</b><span data-i18n="a.s2"></span></h2>
+  <section class="p" data-s="a.pts" data-amode="face">
+    <h2><b>1</b><span data-i18n="a.s2"></span></h2>
+    <div class="toolrow" data-tools="sel"></div>
     <label class="ck"><input type="radio" name="pm" value="v" checked> <span data-i18n="a.pmV"></span></label>
     <label class="ck"><input type="radio" name="pm" value="s"> <span data-i18n="a.pmS"></span></label>
     <ol class="pts" id="pts"></ol>
     <div class="row"><button id="popPt" data-i18n="b.popLast"></button><button id="clrPt" data-i18n="b.clearAll"></button></div>
     <div class="fit" id="fit"></div>
   </section>
-
-  <section class="p">
-    <h2><b>3</b><span data-i18n="a.s3"></span></h2>
-    <div class="g3">
-      <div><label for="tp" data-i18n="a.plane"></label><select id="tp"><option value="z">XY (Z)</option><option value="y">XZ (Y)</option><option value="x">YZ (X)</option></select></div>
+  <section class="p" data-s="a.target" data-amode="face">
+    <h2><b>2</b><span data-i18n="a.s3"></span></h2>
+    <div><label for="tp" data-i18n="a.plane"></label><select id="tp"><option value="z">XY (Z)</option><option value="y">XZ (Y)</option><option value="x">YZ (X)</option></select></div>
+    <details class="adv"><summary data-i18n="a.more"></summary>
+    <div class="g2">
       <div><label for="off" data-i18n="a.off"></label><input type="number" id="off" class="len" value="0" step="0.1"></div>
       <div><label for="rot" data-i18n="a.rot"></label><input type="number" id="rot" value="0" step="1"></div>
     </div>
@@ -331,12 +372,12 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
     </div>
     <label class="ck"><input type="checkbox" id="edge"> <span data-i18n="a.edge"></span></label>
     <label class="ck"><input type="checkbox" id="flip"> <span data-i18n="a.flip"></span></label>
+    </details>
     <div class="row"><button class="pri" id="go" disabled data-i18n="a.go"></button></div>
-    <div class="row"><button id="undo" disabled data-i18n="a.undo"></button><button id="reset" disabled data-i18n="a.reset"></button></div>
   </section>
-
-  <section class="p">
-    <h2><b>4</b><span data-i18n="a.s4"></span></h2>
+  <section class="p" data-s="a.man" data-amode="man">
+    <h2><span data-i18n="a.s4"></span></h2>
+    <div class="toolrow" data-tools="move rot"></div>
     <label data-i18n="a.move"></label>
     <div class="g3"><input type="number" id="tx" class="len" value="0" step="0.1" aria-label="X"><input type="number" id="ty" class="len" value="0" step="0.1" aria-label="Y"><input type="number" id="tz" class="len" value="0" step="0.1" aria-label="Z"></div>
     <div class="row"><button id="doT" data-i18n="a.doT"></button></div>
@@ -346,26 +387,20 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
       <div><label for="rp" data-i18n="a.piv"></label><select id="rp"><option value="c" data-i18n="a.pivC"></option><option value="o" data-i18n="a.pivO"></option></select></div>
     </div>
     <div class="row"><button id="doR" data-i18n="a.doR"></button><button id="ground" data-i18n="a.ground"></button><button id="yup">Y-up → Z-up</button></div>
+    <p class="small" data-i18n="a.manHelp"></p>
   </section>
-
-  <section class="p">
-    <h2><b>5</b><span data-i18n="a.s5"></span></h2>
-    <div class="meas" id="meas"></div>
-    <div class="row"><button id="clrM" data-i18n="a.clrM"></button><button id="mToSel" data-i18n="a.mToSel"></button></div>
-  </section>
-
-  <section class="p">
-    <h2><b>6</b><span data-i18n="a.s6m"></span></h2>
+  <section class="p" data-s="a.mat" data-closed>
+    <h2><span data-i18n="a.s6m"></span></h2>
     <label data-i18n="a.mat"></label>
     <pre id="mat"></pre>
-    <button id="cpM" data-i18n="a.cpM"></button>
+    <div class="row"><button id="cpM" data-i18n="a.cpM"></button><button id="reset" disabled data-i18n="a.reset"></button></div>
   </section>
   </div>
 
-  <!-- ============ 2. fül: metszetek ============ -->
+  <!-- ============ metszetek (a 2D nézettel és az exporttal együtt) ============ -->
   <div class="tabp" data-tab="sec" hidden>
-  <section class="p">
-    <h2><b>1</b><span data-i18n="s.s1"></span></h2>
+  <section class="p" data-s="s.plane">
+    <h2><span data-i18n="s.s1"></span></h2>
     <div class="g2">
       <div><label for="sk" data-i18n="a.plane"></label><select id="sk"><option value="z" data-i18n="s.kz"></option><option value="y" data-i18n="s.ky"></option><option value="x" data-i18n="s.kx"></option><option value="c" data-i18n="s.kc"></option></select></div>
       <div><label for="so" data-i18n="s.pos"></label><input type="number" id="so" class="len" step="0.1"></div>
@@ -375,8 +410,8 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
     <div class="row"><button class="pri" id="secAdd" data-i18n="s.add"></button></div>
     <p class="small" data-i18n="s.help"></p>
   </section>
-  <section class="p">
-    <h2><b>2</b><span data-i18n="s.s2"></span></h2>
+  <section class="p" data-s="s.series" data-closed>
+    <h2><span data-i18n="s.s2"></span></h2>
     <div class="g3">
       <div><label for="sf" data-i18n="s.from"></label><input type="number" id="sf" class="len" step="0.1"></div>
       <div><label for="st" data-i18n="s.to"></label><input type="number" id="st" class="len" step="0.1"></div>
@@ -385,32 +420,32 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
     <div class="row"><button id="serAdd" data-i18n="s.serAdd"></button></div>
     <p class="small" data-i18n="s.serHelp"></p>
   </section>
-  <section class="p">
-    <h2><b>3</b><span data-i18n="s.s3"></span></h2>
+  <section class="p" data-s="s.list">
+    <h2><span data-i18n="s.s3"></span></h2>
     <ol class="secs" id="secList"></ol>
-    <div class="row"><button id="secClr" data-i18n="b.clearAll"></button></div>
+    <div class="row"><button id="v2Btn" data-i18n="d.open2"></button><button id="secClr" data-i18n="b.clearAll"></button></div>
     <p class="small" data-i18n="s.listHelp"></p>
   </section>
-  </div>
-
-  <!-- ============ 3. fül: 2D és DXF ============ -->
-  <div class="tabp" data-tab="d2" hidden>
-  <section class="p">
-    <h2><b>1</b><span data-i18n="d.s1"></span></h2>
-    <select id="secSel" data-i18n-aria="d.s1"></select>
-    <div class="stats" id="secInfo"></div>
+  <section class="p" data-s="s.m2">
+    <h2><span data-i18n="d.s2"></span></h2>
+    <select id="secSel" data-i18n-aria="d.s1" hidden></select>
+    <div class="stats" id="secInfo" style="margin-top:0"></div>
     <div class="fit warn" id="staleNote" hidden><span data-i18n="d.stale"></span>
       <div class="row"><button id="clrStale" data-i18n="d.clrStale"></button><button id="keepStale" data-i18n="d.keepStale"></button></div></div>
-  </section>
-  <section class="p">
-    <h2><b>2</b><span data-i18n="d.s2"></span></h2>
-    <p class="small" style="margin-top:0" data-i18n="d.keys"></p>
+    <p class="small" data-i18n="d.keys"></p>
     <label class="ck"><input type="checkbox" id="snap2" checked> <span data-i18n="d.snap"></span></label>
     <ol class="pts" id="mlist"></ol>
     <div class="row"><button id="m2pop" data-i18n="b.popLast"></button><button id="m2clr" data-i18n="b.clearAll"></button></div>
   </section>
-  <section class="p">
-    <h2><b>3</b><span data-i18n="d.s3"></span></h2>
+  <section class="p" data-s="s.rec">
+    <h2><span data-i18n="r.s"></span></h2>
+    <label class="ck"><input type="checkbox" id="recOn" checked> <span data-i18n="r.on"></span></label>
+    <div class="aurow2"><label for="recTol" data-i18n="r.tol"></label><input type="number" id="recTol" class="len" value="0.15" min="0.005" step="0.05"></div>
+    <div class="stats" id="recInfo"></div>
+    <p class="small" data-i18n="r.help"></p>
+  </section>
+  <section class="p" data-s="s.exp">
+    <h2><span data-i18n="d.s3"></span></h2>
     <div class="g3">
       <div><label for="tol" data-i18n="d.tol"></label><input type="number" id="tol" class="len" value="0.02" min="0" step="0.01"></div>
       <div><label for="txh" data-i18n="d.txh"></label><input type="number" id="txh" class="len" value="0" min="0" step="0.5"></div>
@@ -422,13 +457,15 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
     <div class="row"><button id="dxAll" style="width:100%" data-i18n="d.all"></button></div>
     <div class="row"><button id="svOne" data-i18n="sv.one"></button><button id="svAll" style="flex:1" data-i18n="sv.all"></button></div>
     <div class="row"><button id="csvM" style="width:100%" data-i18n="sv.csv"></button></div>
+    <div class="row"><button id="rpGo" style="width:100%" data-i18n="rp.btn"></button></div>
     <p class="small" data-i18n="d.help2"></p>
+    <p class="small" data-i18n="rp.help"></p>
   </section>
   </div>
 
-  <!-- ============ 4. fül: összevetés ============ -->
+  <!-- ============ összevetés ============ -->
   <div class="tabp" data-tab="cmp" hidden>
-  <section class="p">
+  <section class="p" data-s="c.ref">
     <h2><b>1</b><span data-i18n="c.s1"></span></h2>
     <p class="small" style="margin-top:0" data-i18n="c.help1"></p>
     <div class="drop" id="refDrop" tabindex="0" style="margin-top:8px"><span data-i18n="c.drop"></span><input type="file" id="refFile" accept=".stl,.obj,.ply" hidden></div>
@@ -436,14 +473,27 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
     <label class="ck"><input type="checkbox" id="refVis" checked> <span data-i18n="c.vis"></span></label>
     <div class="row"><button id="refDel" data-i18n="c.del"></button></div>
   </section>
-  <section class="p">
+  <section class="p" data-s="c.fit">
     <h2><b>2</b><span data-i18n="c.s2"></span></h2>
     <p class="small" style="margin-top:0" data-i18n="c.help2"></p>
     <label class="ck"><input type="checkbox" id="icpCoarse" checked> <span data-i18n="c.coarse"></span></label>
+    <label for="icpRegion" data-i18n="c.region"></label>
+    <select id="icpRegion"><option value="all" data-i18n="c.regAll"></option><option value="sel" data-i18n="c.regSel"></option><option value="unsel" data-i18n="c.regUnsel"></option></select>
+    <div class="toolrow" data-tools="rect lasso conn"></div>
+    <p class="small" data-i18n="c.regHelp"></p>
     <div class="row"><button class="pri" id="icpGo" data-i18n="c.fit"></button></div>
+    <div class="row"><button id="icpNext" data-i18n="c.next" disabled></button></div>
     <div class="fit" id="icpInfo" hidden></div>
+
   </section>
-  <section class="p">
+  <section class="p" data-s="c.pp" data-closed>
+    <h2><span data-i18n="c.ppT"></span></h2>
+    <p class="small" style="margin-top:0" data-i18n="c.ppHelp"></p>
+    <div class="row"><button id="ppOn" data-i18n="c.ppOn" aria-pressed="false"></button><button id="ppClr" data-i18n="c.ppClr" disabled></button></div>
+    <p class="small" id="ppInfo" aria-live="polite"></p>
+    <div class="row"><button class="pri" id="ppGo" data-i18n="c.ppGo" disabled></button></div>
+  </section>
+  <section class="p" data-s="c.dev">
     <h2><b>3</b><span data-i18n="c.s3"></span></h2>
     <div class="g2">
       <div><label for="devTol" data-i18n="c.tol"></label><input type="number" id="devTol" class="len" value="0.1" min="0" step="0.05"></div>
@@ -457,7 +507,7 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
     </div>
     <p class="small" data-i18n="c.help3"></p>
   </section>
-  <section class="p">
+  <section class="p" data-s="c.rep">
     <h2><b>4</b><span data-i18n="cr.s"></span></h2>
     <div class="aurow2"><label for="accPct" data-i18n="cr.acc"></label><input type="number" id="accPct" value="95" min="0" max="100" step="1"></div>
     <label class="ck"><input type="checkbox" id="coAdd" checked> <span data-i18n="cr.coAdd"></span></label>
@@ -470,14 +520,17 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
 </aside>
 
 <div class="stage" id="stage">
+<button class="sideopen" id="sideShow" data-i18n-title="ui.sideShow" data-i18n-aria="ui.sideShow" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<div class="splitter" id="splitter" role="separator" aria-orientation="vertical" data-i18n-aria="ui.split" tabindex="0" hidden></div>
 <div class="view" id="view">
   <canvas id="cv" tabindex="-1"></canvas>
   <canvas id="selCv" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
   <div class="tbar" id="tbar" role="toolbar" data-i18n-aria="v.tools">
-    <button data-t="sel" class="on" title="Q" data-i18n="v.sel"></button><button data-t="meas" title="M" data-i18n="v.meas"></button><button data-t="move" title="W" data-i18n="v.move"></button><button data-t="rot" title="E" data-i18n="v.rot"></button>
+    <button data-t="nav" data-i18n-title="v.nav" data-i18n-aria="v.nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4"/><path d="M12 3v18" stroke-dasharray="2.5 2"/><circle cx="12" cy="12" r="1.6"/></svg></button><button data-t="sel" data-i18n-title="v.sel" data-i18n-aria="v.sel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button><button data-t="meas" data-i18n-title="v.meas" data-i18n-aria="v.meas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button><i class="tsep"></i><button data-t="rect" data-i18n-title="v.rect" data-i18n-aria="v.rect"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="3 2.5"/></svg></button><button data-t="lasso" data-i18n-title="v.lasso" data-i18n-aria="v.lasso"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c5 0 9 2.4 9 5.5S17 15 12 15 3 12.6 3 9.5 7 4 12 4z" stroke-dasharray="3 2.5"/><path d="M7 14c-1.5 2-.5 4.5 2 5"/></svg></button><button data-t="conn" data-i18n-title="v.conn" data-i18n-aria="v.conn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></button><i class="tsep tmv"></i><button data-t="move" data-i18n-title="v.move" data-i18n-aria="v.move" class="tmv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><button data-t="rot" data-i18n-title="v.rot" data-i18n-aria="v.rot" class="tmv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>
     <span class="snap" id="snapT"><span data-i18n="v.stepU"></span> <input type="number" id="snT" class="len" value="0" min="0" step="0.5" data-i18n-aria="v.snT"> <span data-i18n="v.free"></span></span>
     <span class="snap" id="snapR"><span data-i18n="v.stepD"></span> <input type="number" id="snR" value="0" min="0" step="1" data-i18n-aria="v.snR"> <span data-i18n="v.free"></span></span>
   </div>
+  <div class="mbox" id="mbox" hidden><div id="meas"></div><div class="row"><button id="clrM" data-i18n="a.clrM"></button><button id="mToSel" data-i18n="a.mToSel"></button></div></div>
   <div class="mlabel" id="mlabel"></div>
   <div class="empty2" id="empty3" data-i18n-html="f.emptyView" hidden></div>
   <div id="coLbl" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
@@ -488,12 +541,13 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
 <div class="view2" id="view2" hidden>
   <canvas id="cv2"></canvas>
   <div class="tbar t2" role="toolbar" data-i18n-aria="m.tools">
-    <button data-m="dist" class="on" title="D" data-i18n="m.dist"></button><button data-m="h" title="H" data-i18n="m.h"></button><button data-m="v" title="V" data-i18n="m.v"></button><button data-m="circ" title="C" data-i18n="m.circ"></button><button data-m="ang" title="A" data-i18n="m.ang"></button><button id="fit2" title="F" data-i18n="m.fit"></button>
+    <button data-m="dist" class="on" title="D" data-i18n="m.dist"></button><button data-m="h" title="H" data-i18n="m.h"></button><button data-m="v" title="V" data-i18n="m.v"></button><button data-m="circ" title="C" data-i18n="m.circ"></button><button data-m="ang" title="A" data-i18n="m.ang"></button><button id="fit2" title="F" data-i18n="m.fit"></button><button id="autoDraw" class="on" data-i18n="m.auto" data-i18n-title="m.autoT" aria-pressed="true"></button><button id="close2" class="x2" data-i18n-title="d.close2" data-i18n-aria="d.close2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="empty2" id="empty2" data-i18n-html="m.empty"></div>
   <div class="hint" id="status2"></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div class="updbar" id="updBar" role="status" hidden><span id="updMsg"></span><div class="row"><button class="pri" id="updGo"></button><button id="updNews" data-i18n="nw.title"></button><button id="updLater" data-i18n="up.later"></button></div></div>
 </div>
 </div>
 
@@ -510,8 +564,24 @@ canvas#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-
       <p class="small" data-i18n="set.fileUnitHelp"></p></fieldset>
     <fieldset><legend data-i18n="set.theme"></legend>
       <div class="seg"><label><input type="radio" name="theme" value="auto"><span data-i18n="set.auto"></span></label><label><input type="radio" name="theme" value="light"><span data-i18n="set.light"></span></label><label><input type="radio" name="theme" value="dark"><span data-i18n="set.dark"></span></label></div></fieldset>
+    <fieldset><legend data-i18n="set.help"></legend>
+      <label class="chk"><input type="checkbox" id="helpAll"><span data-i18n="set.helpAll"></span></label></fieldset>
+    <fieldset><legend data-i18n="set.upd"></legend>
+      <p class="small" style="margin:0 0 6px" id="verLine"></p>
+      <label class="chk" id="updAutoRow"><input type="checkbox" id="updAuto"><span data-i18n="set.updAuto"></span></label>
+      <div class="row"><button type="button" id="updCheck" data-i18n="set.updCheck"></button><button type="button" id="newsBtn" data-i18n="nw.title"></button></div>
+      <p class="small" id="updStatus" aria-live="polite"></p>
+      <p class="small" id="updPriv" data-i18n="set.updPriv"></p></fieldset>
     <p class="about"><b>ReInvent</b> · <span data-i18n="f.credit"></span> · <a href="#" id="legalBtn" data-i18n="lg.title" style="color:var(--acc2)"></a></p>
     <div class="row" style="justify-content:flex-end;margin:0"><button class="pri" value="ok" style="width:auto;padding:6px 22px" data-i18n="set.done"></button></div>
+  </form>
+</dialog>
+
+<dialog id="newsDlg" aria-labelledby="newsTitle" style="width:min(560px,calc(100vw - 32px))">
+  <form method="dialog">
+    <h2 id="newsTitle"></h2>
+    <div id="newsBody" style="max-height:60vh;overflow-y:auto"></div>
+    <div class="row" style="justify-content:flex-end;margin:12px 0 0"><button class="pri" value="ok" style="width:auto;padding:6px 22px" data-i18n="set.done"></button></div>
   </form>
 </dialog>
 
@@ -545,7 +615,8 @@ const DEBUG=new URLSearchParams(location.search).has('debug');
    Belül minden hossz mm. A felület (kijelzés, beírás, DXF) a beállított egységben.
    ===================================================================== */
 const S={lang:'en',unit:'mm',fileUnit:'mm',theme:'auto'};   // alapból angol; a választott nyelv megmarad
-try{Object.assign(S,JSON.parse(localStorage.getItem('reinvent.settings')||'{}'));}catch(_){}
+let OLD_USER=false;   // volt már beállítás (pl. 1.0-ból frissített), akkor is, ha a verziót még nem tárolta
+try{const raw=localStorage.getItem('reinvent.settings');OLD_USER=raw!==null;Object.assign(S,JSON.parse(raw||'{}'));}catch(_){}
 const saveS=()=>{try{localStorage.setItem('reinvent.settings',JSON.stringify(S));}catch(_){}};
 const uL=()=>S.unit==='in'?'in':'mm';
 const UF=()=>S.unit==='in'?1/25.4:1;
@@ -565,7 +636,7 @@ const STR={
  'set.fileUnitHelp':['Az STL nem tárol mértékegységet, a szkennerek szinte mindig mm-ben mentenek. A következő betöltéstől érvényes, és a mesh exportja is ebben készül.','STL files store no unit; scanners almost always save in mm. Applies from the next load, and mesh export uses the same unit.'],
  'set.theme':['Megjelenés','Appearance'],'set.auto':['Rendszer','System'],'set.light':['Világos','Light'],'set.dark':['Sötét','Dark'],'set.done':['Kész','Done'],
  'a.s1':['Betöltés','Load'],'a.drop':['STL, OBJ vagy PLY: húzd ide (akár többet), vagy kattints','STL, OBJ or PLY: drop one or more here, or click'],'a.s6m':['Mátrix','Matrix'],
- 'a.s2':['Pontok kijelölése','Pick points'],'a.pmV':['Legközelebbi vertex','Nearest vertex'],'a.pmS':['Pont a felületen (kattintás helye)','Point on the surface (where you click)'],
+ 'a.s2':['Pontok a felületen','Points on the face'],'a.pmV':['Legközelebbi vertex','Nearest vertex'],'a.pmS':['Pont a felületen (kattintás helye)','Point on the surface (where you click)'],
  'b.popLast':['Utolsó törlése','Remove last'],'b.clearAll':['Mind törlése','Clear all'],
  'a.s3':['Cél és illesztés','Target and align'],'a.plane':['Sík','Plane'],'a.off':['Eltolás ({u})','Offset ({u})'],'a.rot':['Forg. (°)','Rot. (°)'],
  'a.hm':['Mi kerüljön a síkra','What goes on the plane'],'a.hmPlane':['A kijelölt lap','The picked face'],'a.hmLow':['A mesh legalsó pontja','Lowest point of the mesh'],
@@ -581,25 +652,25 @@ const STR={
  'a.mat':['Összesített mátrix az eredetihez képest (sorfolytonos, eltolás: {u})','Total matrix relative to the original (row-major, translation in {u})'],'a.cpM':['Mátrix másolása','Copy matrix'],
  's.s1':['Metszősík','Section plane'],'s.kz':['XY sík (Z = …)','XY plane (Z = …)'],'s.ky':['XZ sík (Y = …)','XZ plane (Y = …)'],'s.kx':['YZ sík (X = …)','YZ plane (X = …)'],'s.kc':['Kijelölt pontok síkja','Plane of picked points'],
  's.pos':['Hely ({u})','Position ({u})'],'s.range':['A metszősík helye','Section plane position'],'s.add':['Metszet hozzáadása','Add section'],
- 's.help':['Húzd a csúszkát, írd be a helyet, vagy kattints a mesh-re. A „Kijelölt pontok síkja” az Illesztés fülön kijelölt pontokra illesztett sík, a normálja mentén eltolva.','Drag the slider, type a position, or click the mesh. “Plane of picked points” is the plane fitted to the points picked on the Align tab, offset along its normal.'],
+ 's.help':['Húzd a csúszkát, írd be a helyet, vagy kattints a modellre (Nézet eszközzel). A „Kijelölt pontok síkja” a Pontok eszközzel (Q) kijelölt pontokra illesztett sík, a normálja mentén eltolva.','Drag the slider, type a position, or click the model (with the View tool). “Plane of picked points” is the plane fitted to the points picked with the Points tool (Q), offset along its normal.'],
  's.s2':['Sorozat','Series'],'s.from':['Tól','From'],'s.to':['Ig','To'],'s.step':['Lépés','Step'],'s.serAdd':['Sorozat hozzáadása','Add series'],
  's.serHelp':['A fenti síktípussal, a megadott lépésközzel. Az üres metszeteket kihagyja.','Uses the plane type above with the given step. Empty sections are skipped.'],
- 's.s3':['Metszetek','Sections'],'s.listHelp':['Kattints a nevére a 2D nézethez. A pipa a 3D láthatóságot kapcsolja.','Click a name to open it in 2D. The checkbox toggles 3D visibility.'],
+ 's.s3':['Metszetek','Sections'],'s.listHelp':['Kattints a nevére: megnyílik a 2D nézetben. A pipa a 3D láthatóságot kapcsolja.','Click a name to open it in the 2D view. The checkbox toggles 3D visibility.'],
  'd.s1':['Metszet','Section'],
  'd.stale':['A mesh elmozdult a mérések óta: a kontúr újra lett számolva, a mérések a régi helyükön maradtak.','The mesh moved since these measurements: the contour was recomputed, the measurements stayed where they were.'],
  'd.clrStale':['Mérések törlése','Delete measurements'],'d.keepStale':['Megtartom','Keep them'],
- 'd.s2':['Mérések','Measurements'],
- 'd.keys':['Eszközök a 2D nézet tetején. Billentyűk: D távolság · H vízszintes · V függőleges · C kör/Ø · A szög · F teljes nézet · Esc vagy jobb klikk: mégse · Ctrl+Z vissza. Lerakott mérés törlése: jobb klikk rajta.','Tools are at the top of the 2D view. Keys: D distance · H horizontal · V vertical · C circle/Ø · A angle · F fit view · Esc or right-click: cancel · Ctrl+Z undo. Delete a placed measurement: right-click on it.'],
+ 'd.s2':['Mérés 2D-ben','Measure in 2D'],
+ 'd.keys':['Eszközök a 2D nézet tetején. Billentyűk: D távolság · H vízszintes · V függőleges · C kör/Ø · A szög · F teljes nézet · Esc vagy jobb klikk: mégse · Ctrl+Z vissza. Lerakott mérés törlése: jobb klikk rajta. Shift+kattintás egy felismert ívre/körre (Kör eszköz) vagy egyenesre (Távolság, Vízszintes, Függőleges): azonnali mérés, kerek méret javaslattal; a Kör eszköznél az ugyanarra a körre eső összes ív együtt (pl. küllők közötti gyűrű). Ctrl+kattintás: ívek kézi válogatása, Enter: mérés. A körmérés sorában a Kényszerít gomb pontos átmérőt ad a csoportnak (2D, DXF, SVG).','Tools are at the top of the 2D view. Keys: D distance · H horizontal · V vertical · C circle/Ø · A angle · F fit view · Esc or right-click: cancel · Ctrl+Z undo. Delete a placed measurement: right-click on it. Shift+click a recognized arc/circle (Circle tool) or line (Distance, Horizontal, Vertical): instant measurement with a suggested round size; with the Circle tool all arcs on the same circle are measured together (e.g. a ring cut by spokes). Ctrl+click: pick arcs by hand, Enter: measure. The Constrain button in a circle measurement’s row gives the group an exact diameter (2D, DXF, SVG).'],
  'd.snap':['Fogás: csúcs, kontúr, körközéppont','Snap: vertex, contour, circle center'],
- 'd.s3':['DXF export','DXF export'],'d.tol':['Egyszerűsítés ({u})','Simplify ({u})'],'d.txh':['Szöveg ({u})','Text ({u})'],'d.dec':['Tizedes','Decimals'],
+ 'd.s3':['Export','Export'],'d.tol':['Egyszerűsítés ({u})','Simplify ({u})'],'d.txh':['Szöveg ({u})','Text ({u})'],'d.dec':['Tizedes','Decimals'],
  'd.help1':['Egyszerűsítés: a kontúr legfeljebb ennyivel térhet el a szkentől (0 = nyers). Szövegmagasság: 0 = automatikus.','Simplify: the contour may deviate from the scan by at most this much (0 = raw). Text height: 0 = automatic.'],
  'd.dxM':['Mérések a DXF-ben','Measurements in the DXF'],'d.one':['Ez a metszet → DXF','This section → DXF'],'d.all':['Összes metszet DXF-ben (ZIP)','All sections as DXF (ZIP)'],
  'd.help2':['2D DXF (R12) a metszet síkjának koordinátáiban, egység: {u}. Rétegek: KONTUR, MERET, ILLESZTETT (illesztett körök). Fusion 360: Insert → Insert DXF, válaszd a metszettel azonos síkot és a(z) {u} egységet. Ha Fusionben Z felfelé van beállítva (Preferences → General → Default modeling orientation), az XY metszet pontosan az XY síkra kerül.','2D DXF (R12) in the section plane’s coordinates, unit: {u}. Layers: CONTOUR, DIMENSIONS, FITTED (fitted circles). Fusion 360: Insert → Insert DXF, pick the same plane as the section and {u}. If Fusion is set to Z up (Preferences → General → Default modeling orientation), an XY section lands exactly on the XY plane.'],
- 'v.tools':['Eszközök','Tools'],'v.sel':['Kijelölés','Select'],'v.meas':['Mérés','Measure'],'v.move':['Mozgatás','Move'],'v.rot':['Forgatás','Rotate'],
+ 'v.tools':['Eszközök','Tools'],'v.sel':['Pontok kijelölése (Q)','Pick points (Q)'],'v.meas':['Mérés (M)','Measure (M)'],'v.move':['Mozgatás (W)','Move (W)'],'v.rot':['Forgatás (E)','Rotate (E)'],
  'v.stepU':['Lépés ({u})','Step ({u})'],'v.stepD':['Lépés (°)','Step (°)'],'v.free':['0 = szabad','0 = free'],'v.snT':['Mozgatási lépés','Move step'],'v.snR':['Forgatási lépés fokban','Rotation step in degrees'],
  'lg.sel':['kijelölt pont','picked point'],'lg.fit':['illesztett sík + irány','fitted plane + direction'],'lg.target':['célsík','target plane'],'lg.meas':['mérés','measurement'],'lg.sec':['metszet','section'],'lg.act':['aktív metszet','active section'],
  'vw.top':['Felül','Top'],'vw.front':['Elöl','Front'],'vw.side':['Oldal','Side'],'vw.iso':['Izo','Iso'],
- 'hint.align':['Bal gomb: forgat · jobb: mozgat · görgő: zoom · Q kijelölés · M mérés · W mozgatás · E forgatás · Enter: illesztés · Ctrl+Z: vissza','Left: orbit · right: pan · wheel: zoom · Q select · M measure · W move · E rotate · Enter: align · Ctrl+Z: undo'],
+ 'hint.align':['Bal: forgat · jobb: mozgat · görgő: zoom · eszközök fent: Q pontok · M mérés · W mozgatás · E forgatás','Left: orbit · right: pan · wheel: zoom · tools at the top: Q points · M measure · W move · E rotate'],
  'hint.sec':['Kattints a mesh-re: oda kerül a metszősík · Enter: metszet hozzáadása · bal: forgat · jobb: mozgat','Click the mesh to place the section plane · Enter: add section · left: orbit · right: pan'],
  'hint.d2':['Bal: forgat · jobb: mozgat · görgő: zoom','Left: orbit · right: pan · wheel: zoom'],
  'm.tools':['2D mérőeszközök','2D measuring tools'],'m.dist':['Távolság','Distance'],'m.h':['Vízszintes','Horizontal'],'m.v':['Függőleges','Vertical'],'m.circ':['Kör Ø','Circle Ø'],'m.circN':['Kör','Circle'],'m.ang':['Szög','Angle'],'m.fit':['Teljes nézet','Fit view'],
@@ -619,7 +690,7 @@ const STR={
  'stats.fileIn':[' · a fájl inch-ben',' · file in inches'],
  'meas.two':['Távolság: <b>{0}</b> {u}<br>ΔX {1} · ΔY {2} · ΔZ {3}<br>Vízszintes (XY): {4}<br><small>Jobb klikk a vonalon: törlés</small>','Distance: <b>{0}</b> {u}<br>ΔX {1} · ΔY {2} · ΔZ {3}<br>Horizontal (XY): {4}<br><small>Right-click on the line: delete</small>'],
  'meas.one':['1. pont: {0}. Kattints a másodikra (jobb klikk: mégse).','Point 1: {0}. Click the second one (right-click: cancel).'],
- 'meas.start':['Válaszd a Mérés eszközt (M), és kattints két pontra. A pontfogás a 2. lépés beállítását követi.','Choose the Measure tool (M) and click two points. Snapping follows the setting in step 2.'],
+ 'meas.start':['Kattints két pontra a modellen.','Click two points on the model.'],
  'aria.delPt':['Pont törlése','Remove point'],'aria.delMeas':['Mérés törlése','Delete measurement'],
  'toast.copied':['Mátrix a vágólapon','Matrix copied'],'toast.copyFail':['Másolás nem engedélyezett, jelöld ki kézzel','Copying is not allowed, select it manually'],
  'toast.saved':['Mentve: {0}','Saved: {0}'],'toast.saveCancel':['Mentés megszakítva','Save cancelled'],'toast.saveFail':['Mentés nem sikerült ({0})','Save failed ({0})'],
@@ -675,8 +746,27 @@ const STR={
  'c.none':['Nincs betöltött referencia.','No reference loaded.'],
  'c.loadedRef':['Referencia betöltve: {0}','Reference loaded: {0}'],
  'c.s2':['Best-fit illesztés','Best-fit alignment'],
+ 'c.region':['Az illesztéshez használt rész','Part of the scan used for fitting'],
+ 'c.regAll':['Az egész szken','The whole scan'],'c.regSel':['Csak a kijelölt rész','Only the selected area'],'c.regUnsel':['A kijelölt rész nélkül','Everything except the selection'],
+ 'c.regHelp':['Törött vagy ráragasztott résznél: jelöld ki (Doboz, Lasszó, Darab), és itt hagyd ki, vagy csak azt használd.','For a broken or glued-on part: select it (Box, Lasso, Piece) and leave it out here, or use only that.'],
+ 'c.regEmpty':['Nincs kijelölés a szkenen: jelölj ki a Doboz, Lasszó vagy Darab eszközzel.','Nothing is selected on the scan: select with the Box, Lasso or Piece tool.'],
+ 'c.next':['Másik megoldás','Next solution'],
+ 'c.sol':['{0}. megoldás / {1}','Solution {0} of {1}'],
+ 'c.noOther':['Nincs másik, lényegesen eltérő megoldás.','There is no other, clearly different solution.'],
+ 'c.stale2':['A szken vagy a referencia azóta változott, illessz újra.','The scan or reference has changed since, run the fit again.'],
+ 'c.fitProg':['Illesztés… {0}%','Aligning… {0}%'],
+ 'c.ppT':['Illesztés pontpárokkal','Align by point pairs'],
+ 'c.ppHelp':['Ha az automatikus nem találja meg: jelölj ki legalább 3 egymásnak megfelelő pontot, felváltva a szkenen és a referencián, egymástól távol. Jobb klikk: az utolsó pont törlése.','If the automatic fit fails: pick at least 3 matching points, alternating between the scan and the reference, far apart. Right-click removes the last point.'],
+ 'c.ppOn':['Pontok kijelölése','Pick points'],'c.ppOff':['Kijelölés vége','Stop picking'],'c.ppClr':['Pontok törlése','Clear points'],
+ 'c.ppGo':['Illesztés a pontpárokkal','Align by the point pairs'],
+ 'c.ppScan':['Kattints a szkenen a(z) {0}. pontra.','Click point {0} on the scan.'],
+ 'c.ppRef':['Kattints a referencián a(z) {0}. pontra (a szken most halványabb).','Click point {0} on the reference (the scan is faded now).'],
+ 'c.ppCount':['{0} pontpár kész.','{0} point pair{s0} done.'],
+ 'c.ppNeed':['Legalább 3 pontpár kell.','At least 3 point pairs are needed.'],
+ 'c.ppBad':['A pontpárok nem illenek össze (eltérés {0} {u}). Ellenőrizd a sorrendet.','The point pairs do not match (error {0} {u}). Check their order.'],
+ 'c.ppDone':['Pontpárokkal illesztve, majd finomítva: RMS {0} {u}','Aligned by point pairs and refined: RMS {0} {u}'],
  'c.help2':['A szkent a referenciára illeszti (legközelebbi pontok, ICP). Ctrl+Z-vel visszavonható.','Aligns the scan to the reference (closest points, ICP). Undo with Ctrl+Z.'],
- 'c.coarse':['Durva előillesztés is (súlypont és főtengelyek), ha a két modell messze van egymástól','Coarse pre-alignment too (centroid and principal axes) when the models are far apart'],
+ 'c.coarse':['Durva előillesztés is (főtengelyek és felületjellemzők alapján), ha a két modell messze van egymástól, vagy az egyik csonka','Coarse pre-alignment too (from principal axes and surface features) when the models are far apart or one is incomplete'],
  'c.fit':['Best-fit illesztés','Best-fit align'],'c.fitting':['Illesztés folyamatban…','Aligning…'],
  'c.fitDone':['Illesztve: RMS {0} {u}, {1} pont, {2} iteráció','Aligned: RMS {0} {u}, {1} points, {2} iterations'],
  'c.needRef':['Előbb tölts be referenciát.','Load a reference first.'],
@@ -691,6 +781,75 @@ const STR={
  'c.here':['Eltérés itt: {0} {u}','Deviation here: {0} {u}'],'c.far':['Itt nincs közeli referencia felület.','No reference surface nearby.'],
  'hint.cmp':['Kattints a szkenre: eltérés azon a ponton · bal: forgat · jobb: mozgat · görgő: zoom','Click the scan: deviation at that point · left: orbit · right: pan · wheel: zoom'],
  'lg.ref':['referencia','reference'],
+ 'ui.sideHide':['Menü becsukása','Hide the side panel'],'ui.sideShow':['Menü kinyitása','Show the side panel'],'ui.split':['A 3D és a 2D nézet közti választó (húzd, vagy nyilakkal; dupla kattintás: középre)','Divider between the 3D and 2D views (drag, or use the arrow keys; double-click: center)'],
+ 'm.auto':['Auto rajz','Auto draw'],'m.autoT':['Felismert egyenesek, ívek és körök mutatása (és a DXF/SVG is ezekből készül)','Show recognized lines, arcs and circles (DXF/SVG are made from them too)'],
+ 'm.grpTxt':['Ø {0} (R {1}), {2} ívre ({3} pont) illesztve, eltérés ±{4}','Ø {0} (R {1}), fitted to {2} arc{s2} ({3} points), deviation ±{4}'],
+ 'm.consTxt':[' · kényszerítve: Ø{0}',' · constrained: Ø{0}'],
+ 'm.conOn':['Kényszerít','Constrain'],'m.conOff':['Feloldás','Release'],'m.conOk':['OK','OK'],'m.conCancel':['Mégse','Cancel'],
+ 'm.conAria':['Kényszerített átmérő','Constrained diameter'],'m.conBad':['Adj meg egy pozitív átmérőt.','Enter a positive diameter.'],
+ 'm.pickInfo':['{0} ív kijelölve · Ctrl+kattintás: még egy / ki · Enter: mérés · Esc: mégse','{0} arc{s0} picked · Ctrl+click: add / remove · Enter: measure · Esc: cancel'],
+ 'm.nom':[' · javasolt: {0}',' · suggested: {0}'],
+ 'm.qCirc':['Shift+kattintás: az összes ugyanarra a körre eső ív együtt · Ctrl+kattintás: ívek kézi válogatása, Enter: mérés','Shift+click: all arcs on the same circle together · Ctrl+click: pick arcs by hand, Enter: measure'],
+ 'm.qLine':['Shift+kattintás egy felismert egyenesre: a hossza','Shift+click a recognized line: its length'],
+ 'r.s':['Egyenesek és ívek','Lines and arcs'],
+ 'r.on':['Egyenesek, ívek és körök felismerése (2D nézet, DXF, SVG)','Recognize lines, arcs and circles (2D view, DXF, SVG)'],
+ 'r.tol':['Eltérés a szkentől legfeljebb ({u})','Max deviation from the scan ({u})'],
+ 'r.info':['{0} egyenes · {1} ív · {2} kör · legnagyobb eltérés {3} {u}','{0} line{s0} · {1} arc{s1} · {2} circle{s2} · max deviation {3} {u}'],
+ 'r.infoP':[' · {0} szakasz törtvonal maradt (piros)',' · {0} part{s0} left as polyline (red)'],
+ 'r.help':['A kontúrt egyenesekre, ívekre és körökre bontja; a csatlakozások közösek, a lekerekítések érintőlegesek. A DXF-be így valódi LINE, ARC és CIRCLE kerül, Fusionben azonnal méretezhető és kihúzható. Zajos szkennél növeld a tűrést (kb. a zaj 3-szorosa); ahol nem illeszthető, piros törtvonal marad.','Splits the contour into lines, arcs and circles with shared joints and tangent fillets. The DXF then gets real LINE, ARC and CIRCLE entities that Fusion can dimension and extrude right away. For a noisy scan raise the tolerance (about 3× the noise); parts that don’t fit stay as a red polyline.'],
+ 'snap.joint':['csatlakozás','joint'],
+ 'st.dev':['{0}% tűrésen belül','{0}% within tolerance'],
+ 'st.models':['{0} modell','{0} model{s0}'],
+ 'st.co':['{0} pont','{0} point{s0}'],
+ 'st.secs':['{0} metszet','{0} section{s0}'],
+ 'st.moved':['elmozdítva','moved'],
+ 'st.pts':['{0} pont','{0} point{s0}'],
+ 'st.holes':['{0} lyuk','{0} hole{s0}'],
+ 'st.tris':['{0} háromszög','{0} triangles'],
+ 'st.sel':['{0} kijelölve','{0} selected'],
+ 'set.helpAll':['A súgószövegek mindig látszanak (egyébként az (i) gombbal nyithatók)','Always show help texts (otherwise open them with the (i) button)'],
+ 'set.help':['Súgó','Help'],
+ 'ui.help':['Súgó','Help'],
+ 'f.export':['Mentés más formátumban','Save in another format'],
+ 'd.close2':['2D nézet bezárása','Close the 2D view'],
+ 'd.open2':['2D nézet','2D view'],
+ 'a.manHelp':['Egérrel is mozgathatod és forgathatod a fenti gombokkal vagy a nézet eszközsorán (W, E).','You can also move and rotate with the mouse: the buttons above or the view toolbar (W, E).'],
+ 'a.more':['További beállítások','More options'],
+ 'am.man':['Kézi','Manual'],
+ 'am.face':['Felület alapján','By a face'],
+ 'am.auto':['Automatikus','Automatic'],
+ 'hint.t.rot':['Forgatás: húzd a köríveket · lépésköz a mezőben · Ctrl+Z: vissza · Esc: vissza a nézethez','Rotate: drag the rings · step size in the box · Ctrl+Z: undo · Esc: back to view'],
+ 'hint.t.move':['Mozgatás: húzd a nyilakat · lépésköz a mezőben · Ctrl+Z: vissza · Esc: vissza a nézethez','Move: drag the arrows · step size in the box · Ctrl+Z: undo · Esc: back to view'],
+ 'hint.t.conn':['Darab: kattints egy összefüggő részre · Shift: hozzáad · Ctrl: elvesz · Delete: törlés · Esc: kijelölés ki','Piece: click a connected part · Shift: add · Ctrl: subtract · Delete: delete · Esc: deselect'],
+ 'hint.t.lasso':['Lasszó: rajzolj körbe a bal gombbal · Shift: hozzáad · Ctrl: elvesz · forgatás: középső gomb · Delete: törlés · Esc: kijelölés ki','Lasso: draw around with the left button · Shift: add · Ctrl: subtract · orbit: middle button · Delete: delete · Esc: deselect'],
+ 'hint.t.rect':['Doboz: húzd a bal gombbal · Shift: hozzáad · Ctrl: elvesz · forgatás: középső gomb · Delete: törlés · Esc: kijelölés ki','Box: drag with the left button · Shift: add · Ctrl: subtract · orbit: middle button · Delete: delete · Esc: deselect'],
+ 'hint.t.meas':['Mérés: kattints két pontra · jobb klikk a vonalon: törlés · Esc: vissza a nézethez','Measure: click two points · right-click the line: delete · Esc: back to view'],
+ 'hint.t.sel':['Pontok: kattints a felületre · egy pontra kattintva törlöd · Delete: az utolsó törlése · Esc: vissza a nézethez','Points: click the surface · click a point to remove it · Delete: remove the last · Esc: back to view'],
+ 'tl.rot':['Forgatás','Rotate'],
+ 'tl.move':['Mozgatás','Move'],
+ 'tl.conn':['Darab','Piece'],
+ 'tl.lasso':['Lasszó','Lasso'],
+ 'tl.rect':['Doboz','Box'],
+ 'tl.sel':['Pontok kijelölése','Pick points'],
+ 'v.conn':['Összefüggő darab kijelölése (P)','Select a connected piece (P)'],
+ 'v.lasso':['Kijelölés lasszóval (L)','Lasso select (L)'],
+ 'v.rect':['Kijelölés dobozzal (B)','Box select (B)'],
+ 'v.nav':['Nézet: forgatás, kattintás = a fül alapművelete (N, Esc)','View: orbit, a click does the tab’s main action (N, Esc)'],
+ 'a.redoK':['Újra (Ctrl+Y)','Redo (Ctrl+Y)'],
+ 'a.redo':['Újra','Redo'],
+ 'a.undoK':['Visszavonás (Ctrl+Z)','Undo (Ctrl+Z)'],
+ 'set.upd':['Verzió és frissítés','Version and updates'],
+ 'set.updAuto':['Indításkor nézze meg, van-e új verzió','Check for a new version at startup'],
+ 'set.updCheck':['Keresés most','Check now'],
+ 'set.updPriv':['Ilyenkor a program csak a legújabb verzió számát kéri le a GitHubtól, adatot nem küld. A telepített Windows- és Linux-változat a frissítést magától letölti, és a következő indításkor települ; a hordozható és a macOS-változat csak szól, és a letöltési oldalra visz.','The app only asks GitHub for the latest version number and sends no data. The installed Windows and Linux versions download the update by themselves and install it at the next start; the portable and macOS versions just tell you and take you to the download page.'],
+ 'nw.title':['Újdonságok','What\'s new'],'nw.titleV':['Újdonságok – ReInvent {0}','What\'s new in ReInvent {0}'],
+ 'up.checking':['Keresés…','Checking…'],'up.none':['Ez a legújabb verzió ({0}).','You have the latest version ({0}).'],
+ 'up.avail':['Új verzió: {0}, letöltés…','New version {0}, downloading…'],'up.dl':['Letöltés: {0}%','Downloading: {0}%'],
+ 'up.ready':['Letöltve: ReInvent {0}. A következő indításkor települ.','ReInvent {0} is downloaded. It installs at the next start.'],
+ 'up.notify':['Elérhető: ReInvent {0}.','ReInvent {0} is available.'],
+ 'up.err':['Nem sikerült a keresés: {0}','Update check failed: {0}'],'up.offline':['Nem sikerült elérni a GitHubot (nincs internet?).','Could not reach GitHub (no internet connection?).'],'up.dev':['Fejlesztői futtatás, itt nincs frissítés.','Development run, no updates here.'],
+ 'up.restart':['Újraindítás most','Restart now'],'up.download':['Letöltési oldal','Download page'],'up.later':['Később','Later'],
+ 'up.confirm':['Az újraindítás bezárja a nyitott modelleket, a nem mentett munka elvész. Folytatod?','Restarting closes the open models and unsaved work is lost. Continue?'],
  'tab.prep':['Utómunka','Cleanup'],
  'lg.title':['Jogi nyilatkozat','Legal notice'],
  'lg.text':['<p><b>ReInvent</b> · Szerző: Hájas Gábor · © 2026 Hájas Gábor</p><p><b>1. Ingyenes használat.</b> A ReInvent ingyenes szoftver. Bárki szabadon használhatja bármilyen célra, magáncélra és munkájához is. A szoftverrel készített fájlok (mérések, metszetek, exportált modellek, jegyzőkönyvek) a felhasználóéi, azokat korlátozás nélkül felhasználhatja.</p><p><b>2. Továbbadás csak ingyen.</b> A szoftver szabadon másolható, továbbadható és módosítható, de kizárólag ingyenesen. Tilos a szoftvert vagy annak módosított változatát eladni, érte bármilyen díjat kérni, illetve fizetős termék vagy szolgáltatás részeként terjeszteni. Továbbadáskor ezt a nyilatkozatot is mellékelni kell, és a szerző nevét fel kell tüntetni.</p><p><b>3. Garancia kizárása.</b> A szoftver „ahogy van” állapotban, mindenféle kifejezett vagy hallgatólagos garancia nélkül érhető el, ideértve a pontosságra, a megbízhatóságra és egy adott célra való alkalmasságra vonatkozó garanciát is.</p><p><b>4. Felelősség kizárása.</b> A szerző semmilyen felelősséget nem vállal a szoftver használatából vagy használhatatlanságából eredő bármilyen kárért – ideértve a közvetlen és közvetett károkat, az adatvesztést, a hibás mérésből, hibás tervezésből vagy gyártásból eredő károkat, valamint a felhasználónak vagy harmadik személynek okozott bármilyen kárt –, a vonatkozó jogszabályok által megengedett legteljesebb mértékben.</p><p><b>5. Ellenőrzés.</b> A mérések, illesztések és exportált adatok helyességét a felhasználó köteles ellenőrizni, mielőtt azokat tervezéshez, gyártáshoz vagy bármilyen döntéshez felhasználja.</p><p>A szoftver használatával a felhasználó elfogadja ezeket a feltételeket.</p>',
@@ -774,7 +933,7 @@ const STR={
  'p.vis':['Csak a látható felület','Visible surface only'],
  'p.selInfo':['{0} háromszög kijelölve','{0} triangle{s0} selected'],
  'p.inv':['Fordított','Invert'],'p.clr':['Kijelölés ki','Deselect'],'p.del':['Törlés','Delete'],
- 'p.selHelp':['Téglalap és lasszó: bal gombbal húzd, forgatás ilyenkor a középső gombbal. Darab: kattints egy összefüggő részre. Shift: hozzáad, Ctrl: elvesz. Delete: törlés, Esc: kijelölés ki.','Box and lasso: drag with the left button; rotate with the middle button meanwhile. Piece: click a connected part. Shift: add, Ctrl: subtract. Delete: delete, Esc: deselect.'],
+ 'p.selHelp':['Kijelölés a nézet eszközsorával vagy a fenti gombokkal. Shift: hozzáad, Ctrl: elvesz. Delete: törlés, Esc: kijelölés ki. A kijelölést a simítás és az összevetés illesztése is használhatja.','Select with the view toolbar or the buttons above. Shift: add, Ctrl: subtract. Delete: delete, Esc: deselect. Smoothing and the comparison fit can use the selection too.'],
  'p.deleted':['{0} háromszög törölve','{0} triangle{s0} deleted'],
  'p.s3':['Vágás síkkal','Plane cut'],
  'p.side':['Melyik oldal maradjon','Which side to keep'],
@@ -795,7 +954,7 @@ const STR={
  'p.chkHelp':['Mennyit tér el a mostani háló a betöltéskoritól (csökkentés, vágás után). Piros: kifelé, kék: befelé, zöld: tűrésen belül.','How far the current mesh is from the one loaded (after reduction or cuts). Red: outward, blue: inward, green: within tolerance.'],
  'p.chk':['Eltérés az eredetitől','Deviation from original'],
  'p.busy':['Számolás…','Working…'],
- 'hint.prep':['Nézet: bal gomb forgat · kijelölésnél: középső forgat · jobb: mozgat · görgő: zoom · Delete: törlés · Esc: kijelölés ki','View: left orbits · while selecting: middle orbits · right: pan · wheel: zoom · Delete: delete · Esc: deselect']
+ 'hint.prep':['Bal: forgat · jobb: mozgat · görgő: zoom · kijelölés: B doboz · L lasszó · P darab','Left: orbit · right: pan · wheel: zoom · selecting: B box · L lasso · P piece']
 };
 function t(k,...a){
   const e=STR[k];if(!e){if(DEBUG)console.warn('i18n hiányzik:',k);return k;}
@@ -836,7 +995,9 @@ let mesh=null, geo=null, baseName='mesh', diag=100, meshScale=1;
 let orig=null, origN=null;   // betöltéskori pozíciók / normálok: minden transzformáció ebből számol
 let sel=[];           // {p:Vector3, n:Vector3|null}  n = a kattintott háromszög normálja
 let meas=[];          // 3D mérőpontok (Vector3)
-let tool='sel';
+let tool='nav';
+const tabTool={files:'nav',prep:'nav',align:'nav',sec:'nav',cmp:'nav'};   // fülenként az utoljára használt eszköz
+const SELT=['rect','lasso','conn'];
 overlay.matrixAutoUpdate=false;
 const hist=[];        // korábbi összesített mátrixok (visszavonáshoz)
 const total=new M4(); // eredeti → aktuális
@@ -868,7 +1029,7 @@ function setGeometry(g,name,scale=1){
   const hasCol=!!g.attributes.color;
   const mat=new THREE.MeshStandardMaterial({color:hasCol?0xffffff:0xb9c2cc,vertexColors:hasCol,roughness:.75,metalness:.05,side:THREE.DoubleSide,flatShading:true});
   mesh=new THREE.Mesh(g,mat);mesh.matrixAutoUpdate=false;scene.add(mesh);
-  sel=[];meas=[];hist.length=0;total.identity();geoVer++;
+  sel=[];meas=[];hist.length=0;fut.length=0;total.identity();geoVer++;
   dev=null;prepDev=null;origColor=null;$('devOut').hidden=true;$('pChkOut').hidden=true;callouts=[];drawCallouts();
   loadGeo={pos:orig,idx:g.index.array};selT=null;selCount=0;clearGroup(selGrp);compCache=null;resetHoles();
   secs.length=0;activeSec=null;prev=null;m2.pts=[];auReset();
@@ -876,7 +1037,7 @@ function setGeometry(g,name,scale=1){
   $('tol').value=num(niceStep(toU(diag)/5000),6);
   secRange(true);renderSecList();drawSections3D();
   if(tab==='sec')updatePrev();
-  if(tab==='d2'){fit2();status2();}
+  if(is2D()){fit2();status2();}
 }
 /* Az STL és az OBJ háromszögenként külön csúcsokat ad: a pontosan egyező csúcsokat összevonjuk.
    Harmad annyi memória, gyorsabb metszés, és a háló topológiája is megvan. */
@@ -994,7 +1155,8 @@ cv.addEventListener('pointerup',e=>{
   // jobb klikk (húzás nélkül) mérés közben: a félkész mérés törlése
   // kész mérésen (a két pont közti szakasz 10 px-en belül): a mérés törlése
   if(btn===2){
-    if(moved||tab!=='align')return;
+    if(!moved&&tab==='cmp'&&pairs.on){pairUndo();return;}
+    if(moved)return;
     if(tool==='meas'&&meas.length===1){meas=[];refresh();return;}
     if(meas.length===2){
       const rc=cv.getBoundingClientRect(),sx=e.clientX-rc.left,sy=e.clientY-rc.top;
@@ -1006,21 +1168,21 @@ cv.addEventListener('pointerup',e=>{
     return;
   }
   if(btn!==0)return;
-  if(moved||tab==='d2')return;
-  if(tab==='align'&&(tool==='move'||tool==='rot'))return;
+  if(moved||tool==='move'||tool==='rot'||tool==='rect'||tool==='lasso')return;
   const rc=cv.getBoundingClientRect();
   const sx=e.clientX-rc.left,sy=e.clientY-rc.top;
-  if(tab==='align'&&tool==='sel')for(let i=0;i<sel.length;i++){
+  if(tool==='sel')for(let i=0;i<sel.length;i++){
     const q=sel[i].p.clone().project(camera);
     const px=(q.x+1)/2*rc.width,py=(1-q.y)/2*rc.height;
     if(q.z<1&&Math.hypot(px-sx,py-sy)<9){sel.splice(i,1);refresh();return;}
   }
   ray.setFromCamera(new THREE.Vector2(sx/rc.width*2-1,-(sy/rc.height)*2+1),camera);
+  if(tab==='cmp'&&pairs.on){pairClick();return;}
   const hit=ray.intersectObject(mesh,false)[0];
   if(!hit)return;
-  if(tab==='sec'){secPick(hit.point);return;}
-  if(tab==='cmp'){cmpPick(hit.point);return;}
-  if(tab==='prep'){if(ptool==='conn')connPick(hit,selMode(e));return;}
+  if(tool==='conn'){connPick(hit,selMode(e));return;}
+  // Nézet eszköz: a kattintás a fül alapművelete
+  if(tool==='nav'){if(tab==='sec')secPick(hit.point);else if(tab==='cmp')cmpPick(hit.point);return;}
   let p=hit.point.clone();
   if(document.querySelector('input[name=pm]:checked').value==='v'&&hit.face){
     const pos=geo.attributes.position;let best=Infinity;
@@ -1055,14 +1217,28 @@ function applySnap(){
   tc.setTranslationSnap(st>0?st:null);tc.setRotationSnap(r>0?r*Math.PI/180:null);
 }
 function setTool(k){
-  tool=k;
-  document.querySelectorAll('#tbar button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
+  if((k==='move'||k==='rot')&&tab!=='align')k='nav';
+  tool=k;tabTool[tab]=k;
+  document.querySelectorAll('#tbar button[data-t],.toolrow button[data-t]').forEach(b=>{const on=b.dataset.t===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   $('snapT').classList.toggle('on',k==='move');$('snapR').classList.toggle('on',k==='rot');
   if(tab==='align'&&(k==='move'||k==='rot')){placePivot();tc.attach(pivot);tc.setMode(k==='move'?'translate':'rotate');}
   else tc.detach();
   applySnap();
+  const drg=k==='rect'||k==='lasso';
+  controls.mouseButtons={LEFT:drg?-1:THREE.MOUSE.ROTATE,MIDDLE:drg?THREE.MOUSE.ROTATE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};
+  cv.style.cursor=drg||k==='sel'||k==='meas'||k==='conn'?'crosshair':'';
+  updVis();updHint();
 }
-document.querySelectorAll('#tbar button[data-t]').forEach(b=>b.onclick=()=>setTool(b.dataset.t));
+/* mi látszik a 3D nézetben az aktív fül és eszköz szerint */
+function updVis(){
+  overlay.visible=tab==='align'||tab==='sec'||tab==='prep'||tool==='sel'||tool==='meas';
+  selGrp.visible=tab==='prep'||tab==='cmp'||SELT.includes(tool);
+  document.querySelectorAll('#tbar .tmv').forEach(b=>b.hidden=tab!=='align');
+  $('tbar').hidden=!geo;
+  $('mbox').hidden=!(geo&&(tool==='meas'||meas.length));
+}
+function updHint(){$('hint').textContent=geo&&tool!=='nav'?t('hint.t.'+tool):t('hint.'+(is2D()?'d2':tab));}
+document.querySelectorAll('#tbar button[data-t]').forEach(b=>b.onclick=()=>setTool(tool===b.dataset.t&&b.dataset.t!=='nav'?'nav':b.dataset.t));
 $('snT').oninput=applySnap;$('snR').oninput=applySnap;
 
 /* ---------- síkillesztés ---------- */
@@ -1154,7 +1330,7 @@ function computeAlign(){
    így a visszavonás és az eredeti állapot pontos, nem halmoz float32 hibát. */
 function setTotal(T,record=true){
   if(!geo)return;
-  if(record)hist.push(total.clone());
+  if(record){hist.push(total.clone());fut.length=0;}
   const D=T.clone().multiply(total.clone().invert());
   total.copy(T);
   const p=geo.attributes.position.array,e=total.elements;
@@ -1177,6 +1353,7 @@ function setTotal(T,record=true){
   sel.forEach(s=>{s.p.applyMatrix4(D);if(s.n)s.n.applyMatrix3(nmD).normalize();});
   callouts.forEach(c=>c.p.applyMatrix4(D));if(callouts.length)drawCallouts();
   meas.forEach(q=>q.applyMatrix4(D));
+  if(pairs.s.length){pairs.s.forEach(q=>q.applyMatrix4(D));drawPairs();}
   geoVer++;
   if(auC.length)auReset();   // a megtalált síkok a régi helyzetre vonatkoztak
   clearDev(true);            // az eltérés a régi helyzetre vonatkozott
@@ -1191,7 +1368,13 @@ $('go').onclick=()=>{
   apply(r.M);toast(t('toast.aligned',L(r.f.rms,4)));
 };
 /* a visszavonási verem mátrixokat (mozgatás) és háló-pillanatképeket (utómunka) is tartalmaz */
-$('undo').onclick=()=>{const T=hist.pop();if(!T)return;if(T.geo)restoreGeo(T);else setTotal(T,false);};
+/* visszavonás / újra: a hist-ben mátrixok és háló-pillanatképek; minden új művelet törli az „újra” vermet */
+const fut=[];
+const curState=T=>T.geo?{geo:true,orig,origN,index:geo.index.array}:total.clone();
+function doUndo(){const T=hist.pop();if(!T||!geo)return;fut.push(curState(T));if(T.geo)restoreGeo(T);else setTotal(T,false);refresh();}
+function doRedo(){const T=fut.pop();if(!T||!geo)return;hist.push(curState(T));if(T.geo)restoreGeo(T);else setTotal(T,false);refresh();}
+$('undo').onclick=doUndo;
+$('redo').onclick=doRedo;
 $('reset').onclick=()=>{if(!isIdent(total))setTotal(new M4());};
 $('doT').onclick=()=>{const v=new V3(readL('tx'),readL('ty'),readL('tz'));if(v.lengthSq())apply(new M4().makeTranslation(v.x,v.y,v.z));};
 $('doR').onclick=()=>{
@@ -1209,29 +1392,36 @@ for(const id of ['tp','off','rot','hm','cm','edge','flip'])$(id).addEventListene
 
 /* ---------- billentyűk ---------- */
 addEventListener('keydown',e=>{
-  if($('setDlg').open||$('legalDlg').open)return;
+  if($('setDlg').open||$('legalDlg').open||$('newsDlg').open)return;
   const tg=e.target;
   if(tg.closest&&tg.closest('input,select,textarea'))return;
   // gombon / ejtőzónán az Enter és a törlés a fókuszban lévő elemé, nem globális parancs
   const onCtl=!!(tg.closest&&tg.closest('button,a,.drop'));
   const k=e.key.toLowerCase();
-  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();if(tab==='d2')m2Undo();else $('undo').click();return;}
+  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();if(e.shiftKey)doRedo();else if(is2D())m2Undo();else doUndo();return;}
+  if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();doRedo();return;}
   if((e.ctrlKey||e.metaKey)&&k==='s'){e.preventDefault();saveProject();return;}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
-  if(tab==='align'){
-    if(e.key==='Enter'){if(!onCtl&&!$('go').disabled)$('go').click();}
-    else if(e.key==='Backspace'||e.key==='Delete'){if(!onCtl){e.preventDefault();sel.pop();refresh();}}
-    else{const m={q:'sel',m:'meas',w:'move',e:'rot',escape:'sel'}[k];if(m)setTool(m);}
-  } else if(tab==='prep'){
-    if((e.key==='Delete'||e.key==='Backspace')&&!onCtl){e.preventDefault();deleteSel();}
-    else if(e.key==='Escape'){selT=null;drawSel();}
-  } else if(tab==='sec'){
-    if(e.key==='Enter'&&!onCtl)$('secAdd').click();
-  } else if(tab==='d2'){
-    if(e.key==='Escape'){m2.pts=[];status2();draw2();}
-    else if((e.key==='Backspace'||e.key==='Delete')&&!onCtl){e.preventDefault();m2Undo();}
-    else{const m={d:'dist',h:'h',v:'v',c:'circ',a:'ang'}[k];if(m)set2Tool(m);else if(k==='f')fit2();}
+  if(is2D()){
+    if(e.key==='Enter'&&m2.pick.length&&!onCtl){const p=m2.pick;m2.pick=[];measureGroup(activeSec,p);return;}
+    if(e.key==='Escape'){m2.pts=[];m2.pick=[];status2();draw2();return;}
+    if((e.key==='Backspace'||e.key==='Delete')&&!onCtl){e.preventDefault();m2Undo();return;}
+    const m={d:'dist',h:'h',v:'v',c:'circ',a:'ang'}[k];if(m){set2Tool(m);return;}if(k==='f'){fit2();return;}
   }
+  if(e.key==='Enter'){if(onCtl)return;if(tab==='align'&&!$('go').disabled)$('go').click();else if(tab==='sec')$('secAdd').click();return;}
+  if(e.key==='Backspace'||e.key==='Delete'){
+    if(onCtl)return;
+    if((tab==='prep'||SELT.includes(tool))&&selCount){e.preventDefault();deleteSel();}
+    else if(tool==='sel'&&sel.length){e.preventDefault();sel.pop();refresh();}
+    return;
+  }
+  if(e.key==='Escape'){
+    if(tool==='meas'&&meas.length===1){meas=[];refresh();}
+    else if(SELT.includes(tool)&&selT){selT=null;drawSel();}
+    else setTool('nav');
+    return;
+  }
+  const tk={n:'nav',q:'sel',m:'meas',b:'rect',l:'lasso',p:'conn',w:'move',e:'rot'}[k];if(tk&&geo)setTool(tk);
 });
 
 /* ---------- megjelenítés ---------- */
@@ -1271,8 +1461,9 @@ function refresh(){
   if(!geo){
     rebuildHelpers();clearGroup(overlay);$('pts').innerHTML='';$('fit').textContent=t('fit.start');$('go').disabled=true;
     $('stats').textContent=t('f.none');$('meas').textContent=t('meas.start');$('mat').textContent='';
-    $('undo').disabled=$('pUndo').disabled=$('reset').disabled=true;mlabel.style.display='none';
+    $('undo').disabled=$('redo').disabled=$('reset').disabled=true;mlabel.style.display='none';
     if(tab==='prep'){$('pInfo').textContent='';$('pDecInfo').textContent='';}
+    updVis();updHint();
     return;
   }
   rebuildHelpers();drawOverlay();
@@ -1282,8 +1473,9 @@ function refresh(){
   $('stats').textContent=t('stats',baseName,geo.attributes.position.count.toLocaleString(loc()),Math.round(tris).toLocaleString(loc()),L(s.x,2),L(s.y,2),L(s.z,2),L(b.min.z,3))+(meshScale!==1?t('stats.fileIn'):'');
   const e=total.elements;
   $('mat').textContent=[0,1,2,3].map(r=>[0,1,2,3].map(c=>{let v=e[c*4+r];if(c===3&&r<3)v=toU(v);return fmt(v,6).padStart(12);}).join(' ')).join('\n');
-  $('undo').disabled=$('pUndo').disabled=!hist.length;$('reset').disabled=isIdent(total);
+  $('undo').disabled=!hist.length;$('redo').disabled=!fut.length;$('reset').disabled=isIdent(total);
   if(tab==='prep')prepInfo();
+  updVis();
   const me=$('meas');
   if(meas.length===2){
     const d=meas[1].clone().sub(meas[0]);
@@ -1534,7 +1726,7 @@ function drawSections3D(){
   clearGroup(secGrp);if(!geo)return;
   for(const s of secs){
     if(!s.vis)continue;ensureSec(s);
-    const act=s===activeSec&&tab==='d2';
+    const act=s===activeSec&&is2D();
     secGrp.add(secLines(s.P,s.polys,act?ACT_COL:SEC_COL,act?1:.85));
   }
   if(tab==='sec'&&prev){secGrp.add(secLines(prev.P,prev.polys,ACT_COL,1));secGrp.add(planeQuad(prev.P));}
@@ -1600,7 +1792,7 @@ function renderSecList(){
 $('secList').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   const s=secs.find(x=>x.id===+(b.dataset.open||b.dataset.del));if(!s)return;
-  if(b.dataset.open){activeSec=s;m2.pts=[];setTab('d2');return;}
+  if(b.dataset.open){activeSec=s;m2.pts=[];m2.pick=[];renderSecList();open2D(true);return;}
   if(s.meas.length&&!confirm(t('sec.delConfirm',secName(s),s.meas.length)))return;
   secs.splice(secs.indexOf(s),1);if(activeSec===s)activeSec=secs[0]||null;
   renderSecList();drawSections3D();
@@ -1617,7 +1809,7 @@ $('secClr').onclick=()=>{
    ===================================================================== */
 const cv2=$('cv2'),ctx=cv2.getContext('2d'),view2=$('view2');
 const v2={cx:0,cy:0,sc:1,w:0,h:0,dpr:1};
-const m2={tool:'dist',pts:[],hover:null,mouse:null,hoverM:-1};
+const m2={tool:'dist',pts:[],hover:null,mouse:null,hoverM:-1,pick:[]};
 let d2req=0;
 function draw2(){if(!d2req)d2req=requestAnimationFrame(()=>{d2req=0;render2();});}
 function resize2(){const r=view2.getBoundingClientRect();if(!r.width||!r.height)return;v2.dpr=Math.min(devicePixelRatio||1,2);v2.w=r.width;v2.h=r.height;cv2.width=Math.round(v2.w*v2.dpr);cv2.height=Math.round(v2.h*v2.dpr);draw2();}
@@ -1661,6 +1853,7 @@ function dimPrims(m,H,dec){
     return {L:Ls,C,A,T,val};
   }
   if(m.t==='circ'){
+    const mr=m.cons?m.cons.r:m.r;m={...m,r:mr};   // kényszerített méretnél a rajz és a felirat a megadott átmérő
     C.push({x:m.x,y:m.y,r:m.r});
     const cm=Math.min(H*.8,m.r*.5);Ls.push([m.x-cm,m.y,m.x+cm,m.y],[m.x,m.y-cm,m.x,m.y+cm]);
     const [dx,dy]=m.dir,p1x=m.x+dx*m.r,p1y=m.y+dy*m.r,p2x=m.x+dx*(m.r+H*2.2),p2y=m.y+dy*(m.r+H*2.2);
@@ -1685,10 +1878,11 @@ function dimPrims(m,H,dec){
 }
 const MNAME={dist:'m.dist',h:'m.h',v:'m.v',circ:'m.circN',ang:'m.ang'};
 function mText(m,dec){
-  if(m.t==='circ')return m.n?t('m.circTxt',toU(2*m.r).toFixed(dec),toU(m.r).toFixed(dec),m.n,toU(m.rms).toFixed(Math.min(dec+2,6))):t('m.circ3',toU(2*m.r).toFixed(dec),toU(m.r).toFixed(dec));
+  if(m.t==='circ'&&m.grp)return t('m.grpTxt',toU(2*m.r).toFixed(dec),toU(m.r).toFixed(dec),m.grp.length,m.n,toU(m.rms).toFixed(Math.min(dec+2,6)))+(m.cons?t('m.consTxt',num(toU(2*m.cons.r),6)):nomTxt(m,dec));
+  if(m.t==='circ')return (m.n?t('m.circTxt',toU(2*m.r).toFixed(dec),toU(m.r).toFixed(dec),m.n,toU(m.rms).toFixed(Math.min(dec+2,6))):t('m.circ3',toU(2*m.r).toFixed(dec),toU(m.r).toFixed(dec)))+nomTxt(m,dec);
   const v=dimPrims(m,1,dec).val;
   if(m.t==='ang')return v.toFixed(Math.min(dec,2))+'°';
-  return toU(v).toFixed(dec)+' '+uL();
+  return toU(v).toFixed(dec)+' '+uL()+nomTxt(m,dec);
 }
 
 function circ3(p1,p2,p3){
@@ -1743,6 +1937,431 @@ function makeAng(pts){
   return {t:'ang',a:a.slice(),o:o.slice(),b:b.slice(),r:Math.max(Math.min(la,lb)*0.6,txH(activeSec)*2.5)};
 }
 
+/* =====================================================================
+   EGYENES- ÉS ÍVFELISMERÉS a metszetek kontúrján (mm, a metszet síkjának u,v koordinátáiban)
+   Eredmény hurkonként: {closed, prims:[{t:'L',x1,y1,x2,y2} | {t:'A',x,y,r,sx,sy,ex,ey,ccw,a0,a1} | {t:'C',x,y,r} | {t:'P',pts}], max}
+   Lépések: egyenletes újramintavétel → teljes kör próba → mohó szakaszolás (a leghosszabb, tűrésen belül
+   illeszthető egyenes vagy ív) → határok finomítása → azonos fajták összevonása → közös csatlakozási pontok
+   (metszéspont, érintőleges illesztésnél a vetületek átlaga) → az ívek újraillesztése a két végpontjukon át.
+   ===================================================================== */
+/* sűrítés: az eredeti csúcsok megmaradnak (recV=1), a hosszú éleken közbülső pontok kerülnek (recV=0).
+   Durva hálónál (pl. poligoncsökkentés, CAD export) a húrok közepe beljebb esik az ívnél, ezért az íveket
+   csak az eredeti csúcsokra illesztjük; sűrű szkennél minden pont csúcs, így ez nem változtat. */
+let recV=null,recT=null,recE=null;   // csúcs-e; közbülső pontnál a helye az élen (0..1) és az él hossza
+function recResample(a,closed,step){
+  let n=a.length/2;
+  if(n>4000){const k=Math.ceil(n/4000),b=[];for(let i=0;i<n;i+=k)b.push(a[2*i],a[2*i+1]);if(!closed&&(n-1)%k)b.push(a[2*n-2],a[2*n-1]);a=new Float64Array(b);n=a.length/2;}
+  const m=closed?n:n-1,o=[],v=[],tt=[],ee=[];
+  for(let i=0;i<m;i++){
+    const j=(i+1)%n,x1=a[2*i],y1=a[2*i+1],dx=a[2*j]-x1,dy=a[2*j+1]-y1,L=Math.hypot(dx,dy);if(L<1e-12)continue;
+    o.push(x1,y1);v.push(1);tt.push(0);ee.push(0);
+    // csak a hosszú (durva hálós) éleken: sűrű szkennél a csúcsok önmagukban elég sűrűek
+    const k=L>4*step?Math.floor(L/step):0;for(let q=1;q<=k;q++){const tq=q/(k+1);o.push(x1+dx*tq,y1+dy*tq);v.push(0);tt.push(tq);ee.push(L);}
+  }
+  if(!closed){o.push(a[2*n-2],a[2*n-1]);v.push(1);tt.push(0);ee.push(0);}
+  recV=Uint8Array.from(v);recT=Float32Array.from(tt);recE=Float32Array.from(ee);
+  return new Float64Array(o);
+}
+// egyenes: teljes legkisebb négyzetek; max = legnagyobb merőleges eltérés
+function recLine(P,i0,i1){
+  const n=i1-i0+1;let mx=0,my=0;
+  for(let k=i0;k<=i1;k++){mx+=P[2*k];my+=P[2*k+1];}mx/=n;my/=n;
+  let sxx=0,sxy=0,syy=0;
+  for(let k=i0;k<=i1;k++){const dx=P[2*k]-mx,dy=P[2*k+1]-my;sxx+=dx*dx;sxy+=dx*dy;syy+=dy*dy;}
+  const th=0.5*Math.atan2(2*sxy,sxx-syy),ux=Math.cos(th),uy=Math.sin(th);
+  let max=0,ss=0;for(let k=i0;k<=i1;k++){const d=Math.abs(-(P[2*k]-mx)*uy+(P[2*k+1]-my)*ux);ss+=d*d;if(d>max)max=d;}
+  return {mx,my,ux,uy,max,rms:Math.sqrt(ss/n)};
+}
+// kör: Kåsa-féle algebrai kezdés, majd néhány Gauss–Newton lépés a merőleges távolságra
+function recCirc(P,i0,i1,it=6){
+  if(i1-i0+1<4)return null;
+  let nv=0;if(recV)for(let k=i0;k<=i1;k++)nv+=recV[k];
+  const W=recV&&nv>=5?recV:null,use=k=>!W||W[k],n=W?nv:i1-i0+1;
+  let mx=0,my=0;for(let k=i0;k<=i1;k++)if(use(k)){mx+=P[2*k];my+=P[2*k+1];}mx/=n;my/=n;
+  let suu=0,suv=0,svv=0,suuu=0,svvv=0,suvv=0,svuu=0;
+  for(let k=i0;k<=i1;k++){if(!use(k))continue;const u=P[2*k]-mx,v=P[2*k+1]-my,uu=u*u,vv=v*v;suu+=uu;suv+=u*v;svv+=vv;suuu+=uu*u;svvv+=vv*v;suvv+=u*vv;svuu+=v*uu;}
+  const det=suu*svv-suv*suv;if(Math.abs(det)<1e-30)return null;
+  const b1=(suuu+suvv)/2,b2=(svvv+svuu)/2;
+  let cx=(b1*svv-b2*suv)/det,cy=(suu*b2-suv*b1)/det,r=Math.sqrt(cx*cx+cy*cy+(suu+svv)/n);cx+=mx;cy+=my;
+  for(let q=0;q<it;q++){
+    let a11=0,a12=0,a13=0,a22=0,a23=0,a33=0,g1=0,g2=0,g3=0;
+    for(let k=i0;k<=i1;k++){if(!use(k))continue;const dx=P[2*k]-cx,dy=P[2*k+1]-cy,d=Math.sqrt(dx*dx+dy*dy)||1e-12,j1=-dx/d,j2=-dy/d,e=d-r;
+      a11+=j1*j1;a12+=j1*j2;a13-=j1;a22+=j2*j2;a23-=j2;a33+=1;g1-=j1*e;g2-=j2*e;g3+=e;}
+    const s=solve3([[a11,a12,a13],[a12,a22,a23],[a13,a23,a33]],[g1,g2,g3]);if(!s)break;
+    cx+=s[0];cy+=s[1];r+=s[2];if(Math.abs(s[0])+Math.abs(s[1])+Math.abs(s[2])<1e-10*(1+Math.abs(r)))break;
+  }
+  r=Math.abs(r);if(!isFinite(r))return null;
+  // eltérés: csúcsnál a sugártól, közbülső pontnál attól, ahol egy ívre illeszkedő húr pontja lenne
+  let max=0,ss=0,nn=0;
+  for(let k=i0;k<=i1;k++){const ex=P[2*k]-cx,ey=P[2*k+1]-cy,dd=Math.sqrt(ex*ex+ey*ey);let d;
+    if(W&&!W[k]){const q=recT[k]*(1-recT[k])*recE[k]*recE[k];d=q>=r*r?Infinity:Math.abs(dd-Math.sqrt(r*r-q));}else d=Math.abs(dd-r);
+    ss+=d*d;nn++;if(d>max)max=d;}
+  // a pontok egy irányban haladnak-e körbe (különben nem ív, pl. cikcakk)
+  // szögelőrehaladás a szomszédos sugárirányok vektoriális szorzatából (kis lépéseknél ≈ szög)
+  let sw=0,pos=0,neg=0,px=P[2*i0]-cx,py=P[2*i0+1]-cy,pl=Math.sqrt(px*px+py*py);
+  for(let k=i0+1;k<=i1;k++){const qx=P[2*k]-cx,qy=P[2*k+1]-cy,ql=Math.sqrt(qx*qx+qy*qy),d=(px*qy-py*qx)/((pl*ql)||1e-30);sw+=d;if(d>0)pos+=d;else neg-=d;px=qx;py=qy;pl=ql;}
+  return {x:cx,y:cy,r,max,rms:Math.sqrt(ss/nn),sweep:sw,mono:Math.abs(sw)>=0.9*(pos+neg)};
+}
+const recOk=(f,tol)=>f&&f.rms<=tol*0.4&&f.max<=tol*1.5;
+function recSegment(P,N,tol,opt){
+  // a tartomány [i0,i1] illeszthető-e egyenessel / ívvel
+  const okL=(i0,i1)=>recOk(recLine(P,i0,i1),tol);
+  // ív: a növelés csak az illeszkedésen múlik; hogy elég „ív-e” (nem túl lapos), azt a végén nézzük
+  // (egy egyenes darab is lehet egy nagy ív része: a túl nagy sugarat és a laposságot csak a végén vizsgáljuk)
+  const okA=(i0,i1)=>{if(i1-i0<4)return true;const c=recCirc(P,i0,i1,2);if(!c)return okL(i0,i1);return c.mono&&recOk(c,tol);};
+  const arcy=(i0,i1)=>{const c=recCirc(P,i0,i1);if(!c)return false;const ch=Math.hypot(P[2*i1]-P[2*i0],P[2*i1+1]-P[2*i0+1]);
+    if(c.r>opt.rMax)return false;const sag=c.r-Math.sqrt(Math.max(c.r*c.r-ch*ch/4,0));return Math.abs(c.sweep)>=Math.PI||sag>=tol*1.5;};
+  const far=(ok,i,min)=>{
+    if(i+min>N-1||!ok(i,i+min))return -1;
+    let good=i+min,step=min;
+    while(good<N-1){const j=Math.min(N-1,good+step);if(ok(i,j)){good=j;step*=2;}else{let lo=good,hi=j;while(hi-lo>1){const m=(lo+hi)>>1;if(ok(i,m))lo=m;else hi=m;}return lo;}}
+    return good;
+  };
+  const prims=[];let i=0;
+  while(i<N-1){
+    const jL=far(okL,i,1);let jA=far(okA,i,4);if(jA>=0&&(jA-i<5||!arcy(i,jA)))jA=-1;
+    if(jA>jL+Math.max(2,(jL-i)*0.15)){prims.push({t:'A',i0:i,i1:jA});i=jA;}
+    else{const j=Math.max(jL,i+1);prims.push({t:'L',i0:i,i1:j});i=j;}
+  }
+  return prims;
+}
+// hiba a tűréshez mérve (<=1: elfogadható)
+function recErr(P,p,tol){const f=p.t==='L'?recLine(P,p.i0,p.i1):recCirc(P,p.i0,p.i1);if(!f||(p.t!=='L'&&!f.mono))return Infinity;return Math.max(f.rms/(tol*0.4),f.max/(tol*1.5));}
+// négyzetes hibaösszeg (a határok helyének finomításához); Infinity, ha nem illeszthető
+function recSSE(P,p,tol){const f=p.t==='L'?recLine(P,p.i0,p.i1):recCirc(P,p.i0,p.i1,3);if(!f||(p.t!=='L'&&!f.mono))return Infinity;
+  if(f.rms>tol*0.4||f.max>tol*1.5)return Infinity;return f.rms*f.rms*(p.i1-p.i0+1);}
+// a két szomszéd közös határát oda tesszük, ahol együtt a legkisebb a hibájuk (durván, majd finoman)
+function recBoundary(P,A,B,tol){
+  const lo=A.i0+(A.t==='L'?1:4),hi=B.i1-(B.t==='L'?1:4);if(hi<=lo)return false;
+  const cost=b=>recSSE(P,{t:A.t,i0:A.i0,i1:b},tol)+recSSE(P,{t:B.t,i0:b,i1:B.i1},tol);
+  let best=A.i1,bc=cost(best),st=Math.max(1,Math.floor((hi-lo)/16));
+  for(let b=lo;b<=hi;b+=st){const c=cost(b);if(c<bc){bc=c;best=b;}}
+  while(st>1){const w=st;st=Math.max(1,Math.floor(st/4));const c0=best;
+    for(let b=Math.max(lo,c0-w);b<=Math.min(hi,c0+w);b+=st){const c=cost(b);if(c<bc){bc=c;best=b;}}}
+  if(!isFinite(bc))return false;
+  A.i1=best;B.i0=best;return true;
+}
+function recRefine(P,prims,tol){
+  for(let pass=0;pass<2;pass++)for(let k=0;k+1<prims.length;k++)recBoundary(P,prims[k],prims[k+1],tol);
+  // azonos fajták összevonása, ha együtt is tűrésen belül vannak
+  for(let ch=true;ch;){ch=false;for(let k=0;k+1<prims.length;k++){const A=prims[k],B=prims[k+1];if(A.t!==B.t)continue;const m={t:A.t,i0:A.i0,i1:B.i1};if(recErr(P,m,tol)<=1){prims.splice(k,2,m);ch=true;break;}}}
+  // rövid maradék elemek beolvasztása a két szomszédjukba
+  for(let ch=true;ch;){ch=false;
+    for(let k=1;k+1<prims.length;k++){const M=prims[k],A=prims[k-1],B=prims[k+1];
+      if(M.i1-M.i0>Math.max(12,(A.i1-A.i0+B.i1-B.i0)*0.08))continue;
+      const A2={t:A.t,i0:A.i0,i1:M.i0},B2={t:B.t,i0:M.i0,i1:B.i1};
+      if(recBoundary(P,A2,B2,tol)){prims.splice(k-1,3,A2,B2);ch=true;break;}
+    }
+  }
+  for(let k=0;k+1<prims.length;k++)recBoundary(P,prims[k],prims[k+1],tol);
+  return prims;
+}
+// két alakzat közös pontja a p határpont közelében
+function recJoint(A,B,px,py,tol){
+  const cands=[];
+  const LL=(a,b)=>{const d=a.ux*b.uy-a.uy*b.ux;if(Math.abs(d)<Math.sin(4*Math.PI/180))return;const t=((b.mx-a.mx)*b.uy-(b.my-a.my)*b.ux)/d;cands.push([a.mx+a.ux*t,a.my+a.uy*t]);};
+  const LC=(l,c)=>{const fx=l.mx-c.x,fy=l.my-c.y,b=fx*l.ux+fy*l.uy,cc=fx*fx+fy*fy-c.r*c.r,D=b*b-cc;if(D<0)return;const s=Math.sqrt(D);if(s<tol*0.5)return;for(const t of [-b-s,-b+s])cands.push([l.mx+l.ux*t,l.my+l.uy*t]);};
+  const CC=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<1e-12||d>a.r+b.r||d<Math.abs(a.r-b.r))return;const x=(d*d+a.r*a.r-b.r*b.r)/(2*d),h2=a.r*a.r-x*x;if(h2<0)return;const h=Math.sqrt(h2);if(h<tol*0.5)return;
+    const mx=a.x+dx*x/d,my=a.y+dy*x/d;cands.push([mx-dy*h/d,my+dx*h/d],[mx+dy*h/d,my-dx*h/d]);};
+  const fa=A.fit,fb=B.fit;
+  // érintőleges csatlakozás (lekerekítés): a pont pontosan az érintési pont
+  const tanLC=(l,c)=>{const s=(c.x-l.mx)*l.ux+(c.y-l.my)*l.uy,fx=l.mx+l.ux*s,fy=l.my+l.uy*s,d=Math.hypot(c.x-fx,c.y-fy);
+    if(Math.abs(d-c.r)>Math.max(tol*2,c.r*0.03)||d<1e-12)return null;return [c.x+(fx-c.x)/d*c.r,c.y+(fy-c.y)/d*c.r];};
+  const tanCC=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<1e-12)return null;const ux=dx/d,uy=dy/d,e=Math.max(tol*2,Math.min(a.r,b.r)*0.03);
+    if(Math.abs(d-(a.r+b.r))<e)return [a.x+ux*a.r,a.y+uy*a.r];
+    if(Math.abs(d-Math.abs(a.r-b.r))<e)return a.r>=b.r?[a.x+ux*a.r,a.y+uy*a.r]:[b.x-ux*b.r,b.y-uy*b.r];return null;};
+  let tp=null;
+  if(A.t==='L'&&B.t!=='L')tp=tanLC(fa,fb);else if(A.t!=='L'&&B.t==='L')tp=tanLC(fb,fa);else if(A.t!=='L'&&B.t!=='L')tp=tanCC(fa,fb);
+  if(tp&&Math.hypot(tp[0]-px,tp[1]-py)<Math.max(tol*20,1))return tp;
+  if(A.t==='L'&&B.t==='L')LL(fa,fb);else if(A.t==='L')LC(fa,fb);else if(B.t==='L')LC(fb,fa);else CC(fa,fb);
+  let best=null,bd=Math.max(tol*4,1e-9);
+  for(const c of cands){const d=Math.hypot(c[0]-px,c[1]-py);if(d<bd){bd=d;best=c;}}
+  if(best)return best;
+  // érintőleges (vagy nem metsző) csatlakozás: a határpont vetületeinek átlaga
+  const proj=(t,f)=>{if(t==='L'){const s=(px-f.mx)*f.ux+(py-f.my)*f.uy;return [f.mx+f.ux*s,f.my+f.uy*s];}const dx=px-f.x,dy=py-f.y,d=Math.hypot(dx,dy)||1;return [f.x+dx/d*f.r,f.y+dy/d*f.r];};
+  const a=proj(A.t,fa),b=proj(B.t,fb);return [(a[0]+b[0])/2,(a[1]+b[1])/2];
+}
+// ív két rögzített végponton át: a középpont a felezőmerőlegesen, egyváltozós Gauss–Newton
+function recArcThrough(P,i0,i1,J0,J1,c0){
+  let nv=0;if(recV)for(let k=i0;k<=i1;k++)nv+=recV[k];const W=recV&&nv>=5?recV:null;
+  const mx=(J0[0]+J1[0])/2,my=(J0[1]+J1[1])/2,dx=J1[0]-J0[0],dy=J1[1]-J0[1],h=Math.hypot(dx,dy)/2;if(h<1e-12)return null;
+  const nx=-dy/(2*h),ny=dx/(2*h);
+  let t=(c0.x-mx)*nx+(c0.y-my)*ny;
+  for(let it=0;it<20;it++){
+    const cx=mx+nx*t,cy=my+ny*t,r=Math.hypot(h,t);let a=0,b=0;
+    for(let k=i0;k<=i1;k++){if(W&&!W[k])continue;const ex=P[2*k]-cx,ey=P[2*k+1]-cy,d=Math.hypot(ex,ey)||1e-12,e=d-r,de=-(ex*nx+ey*ny)/d-t/r;a+=de*de;b+=de*e;}
+    if(!(a>0))break;const st=-b/a;t+=st;if(Math.abs(st)<1e-10*(1+Math.abs(t)))break;
+  }
+  const cx=mx+nx*t,cy=my+ny*t,r=Math.hypot(h,t);
+  let max=0;for(let k=i0;k<=i1;k++){const dd=Math.hypot(P[2*k]-cx,P[2*k+1]-cy);let d;
+    if(W&&!W[k]){const q=recT[k]*(1-recT[k])*recE[k]*recE[k];d=q>=r*r?Infinity:Math.abs(dd-Math.sqrt(r*r-q));}else d=Math.abs(dd-r);if(d>max)max=d;}
+  // haladási irány a pontok tényleges körüljárásából (a középső pont szöge megtévesztő lehet, ha a
+  // csatlakozási pontok elcsúsztak); a bejárt szög a rajzolt ív ellenőrzéséhez is kell
+  let sp=0,px=P[2*i0]-cx,py=P[2*i0+1]-cy;
+  for(let k=i0+1;k<=i1;k++){const qx=P[2*k]-cx,qy=P[2*k+1]-cy;sp+=Math.atan2(px*qy-py*qx,px*qx+py*qy);px=qx;py=qy;}
+  const TAU=2*Math.PI,md=x=>((x%TAU)+TAU)%TAU,an=(x,y)=>Math.atan2(y-cy,x-cx),a0=an(J0[0],J0[1]),a1=an(J1[0],J1[1]);
+  const ccw=sp>0,sw=ccw?md(a1-a0):md(a0-a1);
+  return {x:cx,y:cy,r,max,ccw,sw,sp:Math.abs(sp)};
+}
+const RAD=180/Math.PI;
+// egy szakasz pontjai (csak az eredeti csúcsok, ha jelölve vannak) – a csoportos körméréshez
+function recPts(P,i0,i1){const o=[];for(let k=i0;k<=i1;k++)if(!recV||recV[k])o.push(P[2*k],P[2*k+1]);return Float32Array.from(o);}
+function recLoop(loop,tol,opt={}){
+  const a=loop.pts,n0=a.length/2;
+  if(n0<3){const q=Array.from(a);if(loop.closed&&n0>1)q.push(a[0],a[1]);return {closed:loop.closed,prims:[{t:'P',pts:q}],max:0,fail:true};}
+  let per=0;for(let i=0;i<(loop.closed?n0:n0-1);i++){const j=(i+1)%n0;per+=Math.hypot(a[2*j]-a[2*i],a[2*j+1]-a[2*i+1]);}
+  const step=Math.max(tol*0.6,per/2500);
+  const R=recResample(a,loop.closed,step),RV=recV,RT=recT,RE=recE,n=R.length/2;
+  opt={rMax:Math.max(per*4,tol*1e3),...opt};
+  // teljes kör (a majdnem zárt, apró réses láncot is ide értjük, pl. ha a szken furatfala lyukas)
+  // valódi kör-e: a hurok körbemegy a középpont körül, és a kerülete is egyezik (egy vékony szilánk csúcsai
+  // is eshetnek egy nagy körre, de az nem kerüli meg a középpontot)
+  const isRound=c=>c&&c.mono&&Math.abs(c.sweep)>1.6*Math.PI&&Math.abs(2*Math.PI*c.r-per)<per*0.2+(loop.closed?0:per*0.1);
+  const gap=loop.closed?0:Math.hypot(a[0]-a[2*n0-2],a[1]-a[2*n0-1]);
+  if(n>=8&&gap<per*0.1){
+    const c=recCirc(R,0,n-1,10);
+    if(recOk(c,tol)&&isRound(c))return {closed:true,prims:[{t:'C',x:c.x,y:c.y,r:c.r,pp:recPts(R,0,n-1)}],max:c.max};
+  }
+  // zárt hurok: a legélesebb sarokról indulunk, és az első pontot a végére is odatesszük
+  let P=R,N=n,prims;
+  const build=bi=>{P=new Float64Array(2*n+2);const V=new Uint8Array(n+1),T=new Float32Array(n+1),E=new Float32Array(n+1);for(let i=0;i<=n;i++){const s=(bi+i)%n;P[2*i]=R[2*s];P[2*i+1]=R[2*s+1];V[i]=RV[s];T[i]=RT[s];E[i]=RE[s];}recV=V;recT=T;recE=E;N=n+1;prims=recRefine(P,recSegment(P,N,tol,opt),tol);};
+  if(loop.closed){
+    const k=Math.max(2,Math.round(tol*4/step));let bi=0,bv=-1;
+    for(let i=0;i<n;i++){const p=(i-k+n)%n,q=(i+k)%n,ax=R[2*i]-R[2*p],ay=R[2*i+1]-R[2*p+1],bx=R[2*q]-R[2*i],by=R[2*q+1]-R[2*i+1];
+      const v=Math.abs(Math.atan2(ax*by-ay*bx,ax*bx+ay*by));if(v>bv){bv=v;bi=i;}}
+    build(bi);
+    // az első elem vége valódi csatlakozás (az indulópont lehet egy elem közepén): onnan újra
+    // újraindulás a leghosszabb elem végéről (valódi csatlakozás): így az apró maradékok belső elemek lesznek, és beolvadnak
+    let st=bi;
+    for(let g=0;g<1&&prims.length>1;g++){
+      let k=0;for(let q=1;q<prims.length;q++)if(prims[q].i1-prims[q].i0>prims[k].i1-prims[k].i0)k=q;
+      st=(st+prims[k].i1)%n;build(st);
+    }
+    // zárt hurok szélein maradt apró elem: a szomszédja átveszi
+    const tiny=(q,nb)=>q.i1-q.i0<=Math.max(12,nb*0.3);
+    if(prims.length>2&&tiny(prims[0],prims[1].i1-prims[1].i0)){const B={t:prims[1].t,i0:0,i1:prims[1].i1};if(recErr(P,B,tol)<=1)prims.splice(0,2,B);}
+    if(prims.length>2&&tiny(prims[prims.length-1],prims[prims.length-2].i1-prims[prims.length-2].i0)){const q=prims.length-2,A={t:prims[q].t,i0:prims[q].i0,i1:N-1};if(recErr(P,A,tol)<=1)prims.splice(q,2,A);}
+  } else prims=recRefine(P,recSegment(P,N,tol,opt),tol);
+  // zárt hurok egyetlen, körbeérő ívvel: kör (a két végpontja egybeesne)
+  if(prims.length===1&&prims[0].t==='A'){
+    const c=recCirc(P,0,N-1,10);
+    if(isRound(c))return {closed:true,prims:[{t:'C',x:c.x,y:c.y,r:c.r,pp:recPts(P,0,N-1)}],max:c.max};
+  }
+  for(const p of prims)p.fit=p.t==='L'?recLine(P,p.i0,p.i1):recCirc(P,p.i0,p.i1);
+  // csatlakozási pontok
+  const m=prims.length,J=new Array(m+1);
+  for(let k=1;k<m;k++){const b=prims[k].i0;J[k]=recJoint(prims[k-1],prims[k],P[2*b],P[2*b+1],tol);}
+  if(loop.closed){J[0]=J[m]=m>1?recJoint(prims[m-1],prims[0],P[0],P[1],tol):[P[0],P[1]];}
+  else{
+    const end=(p,i)=>{const f=p.fit,x=P[2*i],y=P[2*i+1];if(p.t==='L'){const s=(x-f.mx)*f.ux+(y-f.my)*f.uy;return [f.mx+f.ux*s,f.my+f.uy*s];}const dx=x-f.x,dy=y-f.y,d=Math.hypot(dx,dy)||1;return [f.x+dx/d*f.r,f.y+dy/d*f.r];};
+    J[0]=end(prims[0],0);J[m]=end(prims[m-1],N-1);
+  }
+  // végleges elemek a közös pontokkal
+  const out=[];let max=0;
+  for(let k=0;k<m;k++){
+    const p=prims[k],J0=J[k],J1=J[k+1];
+    if(p.t==='L'){
+      const dx=J1[0]-J0[0],dy=J1[1]-J0[1],L=Math.hypot(dx,dy);let e=0;
+      if(L<1e-9)continue;
+      for(let i=p.i0;i<=p.i1;i++){const px=P[2*i]-J0[0],py=P[2*i+1]-J0[1];e=Math.max(e,Math.abs(px*dy-py*dx)/L);}
+      if(e>tol*2){out.push(recPoly(P,p,J0,J1,tol));max=Math.max(max,tol);continue;}
+      out.push({t:'L',x1:J0[0],y1:J0[1],x2:J1[0],y2:J1[1]});max=Math.max(max,e);
+    } else {
+      const c=recArcThrough(P,p.i0,p.i1,J0,J1,p.fit);
+      // a végpontokhoz igazítva szinte egyenes lett: egyenesként írjuk ki (óriási sugár a DXF-ben pontatlan)
+      if(c){const ch=Math.hypot(J1[0]-J0[0],J1[1]-J0[1]),sag=c.r-Math.sqrt(Math.max(c.r*c.r-ch*ch/4,0));
+        if(c.r>opt.rMax||sag<tol*0.3){let e=0;const dx=J1[0]-J0[0],dy=J1[1]-J0[1];if(ch>1e-9)for(let i=p.i0;i<=p.i1;i++){const px=P[2*i]-J0[0],py=P[2*i+1]-J0[1];e=Math.max(e,Math.abs(px*dy-py*dx)/ch);}
+          if(ch>1e-9&&e<=tol*2){out.push({t:'L',x1:J0[0],y1:J0[1],x2:J1[0],y2:J1[1]});max=Math.max(max,e);continue;}}}
+      // a rajzolt ív (J0→J1 a pontok irányában) ugyanannyit járjon be, mint a pontok – különben a kiegészítő ív lenne
+      let swBad=c&&Math.abs(c.sw-c.sp)>Math.max(Math.PI/6,c.sp*0.35);
+      // a rajzolt ív néhány pontja a saját kontúrszakaszán legyen (ne fusson le róla)
+      if(c&&!swBad){const a0=Math.atan2(J0[1]-c.y,J0[0]-c.x);
+        for(const f of [0.15,0.35,0.5,0.65,0.85]){const a=a0+(c.ccw?1:-1)*c.sw*f,x=c.x+c.r*Math.cos(a),y=c.y+c.r*Math.sin(a);let d=Infinity;
+          for(let i=p.i0;i<=p.i1;i++){const ex=P[2*i]-x,ey=P[2*i+1]-y,e=ex*ex+ey*ey;if(e<d)d=e;}
+          if(Math.sqrt(d)>tol*3){swBad=true;break;}}}
+      if(!c||swBad||c.max>tol*2||c.r>opt.rMax){out.push(recPoly(P,p,J0,J1,tol));max=Math.max(max,tol);continue;}
+      const a0=Math.atan2(J0[1]-c.y,J0[0]-c.x)*RAD,a1=Math.atan2(J1[1]-c.y,J1[0]-c.x)*RAD;
+      out.push({t:'A',x:c.x,y:c.y,r:c.r,sx:J0[0],sy:J0[1],ex:J1[0],ey:J1[1],ccw:c.ccw,a0:c.ccw?a0:a1,a1:c.ccw?a1:a0,pp:recPts(P,p.i0,p.i1)});max=Math.max(max,c.max);
+    }
+  }
+  // semmi sem maradt (pl. egészen apró hurok): az eredeti törtvonal
+  if(!out.length){const q=Array.from(dp(a,false,tol));if(loop.closed)q.push(a[0],a[1]);return {closed:loop.closed,prims:[{t:'P',pts:q}],max:tol,fail:true};}
+  return {closed:loop.closed,prims:out,max};
+}
+// nem illeszthető szakasz: törtvonal a két csatlakozási pont között (DP-vel egyszerűsítve)
+function recPoly(P,p,J0,J1,tol){
+  const a=[J0[0],J0[1]];for(let i=p.i0+1;i<p.i1;i++)a.push(P[2*i],P[2*i+1]);a.push(J1[0],J1[1]);
+  return {t:'P',pts:Array.from(dp(new Float64Array(a),false,tol))};
+}
+function recStats(res){const o={L:0,A:0,C:0,P:0,max:0};for(const l of res){for(const p of l.prims)o[p.t]++;o.max=Math.max(o.max,l.max);}return o;}
+/* a metszet felismert elemei (gyorsítótárazva a háló verziójára és a tűrésre) */
+const recOn=()=>$('recOn').checked;
+function ensureRecBase(s){
+  ensureSec(s);const tol=Math.max(readL('recTol'),1e-4),key=s.ver+'|'+tol;
+  if(s.recKey!==key){s.rec=s.raw.map(l=>recLoop(l,tol));s.rec.forEach((l,i)=>l.prims.forEach(q=>q.li=i));s.recKey=key;s.recCKey=null;}
+  return s.rec;
+}
+/* a felismert geometria a kényszerített mérésekkel (pontos átmérő, közös középpont) – ezt mutatja a 2D, a DXF és az SVG */
+function ensureRec(s){
+  const B=ensureRecBase(s),cons=s.meas.filter(m=>m.t==='circ'&&m.cons&&m.grp);if(!cons.length)return B;
+  const key=s.recKey+'|'+JSON.stringify(cons.map(m=>[m.x,m.y,m.cons.r,m.grp]));
+  if(s.recCKey!==key){s.recC=applyCons(B,cons,Math.max(readL('recTol'),1e-4));s.recCKey=key;}
+  return s.recC;
+}
+const recTolNow=()=>Math.max(readL('recTol'),1e-4);
+// ugyanarra a körre esik-e (középpont és sugár a tűrésen belül) – csak régi mentésekhez
+const sameCirc=(q,c,tol)=>Math.hypot(q.x-c.x,q.y-c.y)<=Math.max(tol*4,c.r*0.03)&&Math.abs(q.r-c.r)<=Math.max(tol*4,c.r*0.03);
+// egy kör a megadott elemek összes pontjára (egy rövid, zajos ív sugara egyedül bizonytalan, együtt pontos)
+function circOfPts(list){
+  let n=0;for(const p of list)n+=p.pp.length;if(n<10)return null;
+  const Q=new Float64Array(n);let o=0;for(const p of list){Q.set(p.pp,o);o+=p.pp.length;}
+  const sv=recV;recV=null;const c=recCirc(Q,0,n/2-1,12);recV=sv;
+  return c&&{...c,n:n/2};
+}
+const rmsTo=(pp,c)=>{let ss=0;for(let i=0;i<pp.length;i+=2){const e=Math.hypot(pp[i]-c.x,pp[i+1]-c.y)-c.r;ss+=e*e;}return Math.sqrt(ss/(pp.length/2));};
+const arcMid=q=>{if(q.t==='C')return [q.x,q.y];const a=(q.a0+norm360(q.a1-q.a0)/2)/RAD;return [q.x+q.r*Math.cos(a),q.y+q.r*Math.sin(a)];};
+/* Shift-csoport: a legjobban illeszkedő társakból indulva azok az ívek, amelyek pontjai a közös körre esnek */
+function recGroupCore(s,q,skip){
+  const thr=Math.max(recTolNow(),0.05);
+  const cands=ensureRecBase(s).flatMap(l=>l.prims).filter(p=>p!==q&&p!==skip&&(p.t==='A'||p.t==='C')&&p.pp&&
+    Math.max(p.r,q.r)<2*Math.min(p.r,q.r)&&Math.hypot(p.x-q.x,p.y-q.y)<0.6*Math.max(p.r,q.r));
+  const pairs=[];
+  for(const c of cands){const g=circOfPts([q,c]);if(g)pairs.push({c,g});}
+  pairs.sort((a,b)=>a.g.rms-b.g.rms);
+  let best={G:[q],f:null,pairs};
+  for(const pr of pairs.slice(0,4)){
+    if(pr.g.rms>thr)break;
+    const G=[q,pr.c];let f=pr.g;
+    for(let ch=true;ch;){ch=false;
+      for(const c of cands){if(G.includes(c))continue;if(rmsTo(c.pp,f)<=thr){G.push(c);ch=true;}}
+      if(ch){const g=circOfPts(G);if(g)f=g;}
+    }
+    if(G.length>best.G.length||G.length===best.G.length&&best.f&&f.rms<best.f.rms)best={G,f,pairs};
+  }
+  return best;
+}
+function recGroup(s,q){
+  if(!q.pp)return [q];
+  const thr=Math.max(recTolNow(),0.05),A=recGroupCore(s,q,null);
+  // a kattintott ív kilóghat (pl. a sarkánál lekerekítésből is kapott pontokat): ha a társai nagyobb
+  // csoportot alkotnak, és az ív lazább küszöbbel ráillik a körükre, ő is bekerül
+  let res=A.G;
+  for(const pr of A.pairs.slice(0,3)){
+    const Bq=recGroupCore(s,pr.c,q);
+    if(Bq.f&&Bq.G.length+1>res.length&&rmsTo(q.pp,Bq.f)<=thr*2)res=[q,...Bq.G];
+  }
+  return res;
+}
+// egy elmentett csoporttag megkeresése: ugyanabban a hurokban, a közepe ugyanott (a sugara szkenen bizonytalan)
+function memberMatch(L,d,tol){
+  let best=null,bd=Infinity;
+  for(const l of L)for(const p of l.prims){
+    if(p.t!==d.t)continue;
+    let dd;
+    if(d.mx!==undefined){const m=arcMid(p);dd=Math.hypot(m[0]-d.mx,m[1]-d.my);if(dd>Math.max(tol*10,1,p.r*0.15))continue;}
+    else{if(!sameCirc(p,d,tol))continue;if(d.t==='A'){const mid=d.a0+norm360(d.a1-d.a0)/2;if(norm360(mid-p.a0)>norm360(p.a1-p.a0))continue;}dd=Math.hypot(p.x-d.x,p.y-d.y)+Math.abs(p.r-d.r);}
+    if(dd<bd){bd=dd;best=p;}
+  }
+  return best;
+}
+/* a csoport köre: több tagnál az összes pontra illesztve; egyetlen ívnél a felismert (rajzolt) kör marad,
+   mert egy rövid, zajos ív sugara egyedül bizonytalan */
+function groupFit(s,mem){
+  if(mem.length===1||!mem.every(q=>q.pp)){const q=mem[0];return {x:q.x,y:q.y,r:q.r,n:q.pp?q.pp.length/2:0,rms:q.pp?rmsTo(q.pp,q):0};}
+  const c=circOfPts(mem);
+  if(!c){const q=mem[0];return {x:q.x,y:q.y,r:q.r,n:0,rms:0};}
+  return {x:c.x,y:c.y,r:c.r,n:c.n,rms:c.rms};
+}
+function measureGroup(s,mem){
+  if(!s||!mem.length)return false;
+  const f=groupFit(s,mem),bb=s.bb,mid=bb?(bb[0]+bb[2])/2:0,sx=f.x>=mid?1:-1;
+  const m={t:'circ',p:[[f.x+f.r,f.y],[f.x,f.y+f.r],[f.x-f.r,f.y]],x:f.x,y:f.y,r:f.r,r3:f.r,n:f.n,rms:f.rms,dir:[sx*Math.SQRT1_2,Math.SQRT1_2],
+    grp:mem.map(q=>{const a=arcMid(q);return {t:q.t,mx:a[0],my:a[1]};})};
+  finish2(m);toast(t(MNAME.circ)+': '+mText(m,decN()),4000);
+  return true;
+}
+/* kényszerítés: a csoport ívei pontosan a megadott sugárra és a mért középpontra kerülnek; a szomszédos
+   elemek csatlakozása az új körrel vett metszéspontba (ha nincs, a sugárirányú vetületbe) kerül */
+function applyCons(B,cons,tol){
+  const L=B.map(l=>({...l,prims:l.prims.map(q=>({...q,pts:q.pts?q.pts.slice():undefined}))}));
+  const ang=(q,x,y)=>Math.atan2(y-q.y,x-q.x)*RAD;
+  const setArcAngles=q=>{const as=ang(q,q.sx,q.sy),ae=ang(q,q.ex,q.ey);q.a0=q.ccw?as:ae;q.a1=q.ccw?ae:as;};
+  const onCircle=(cx,cy,R,J,nb)=>{
+    let c=[];
+    if(nb&&nb.t==='L'){const dx=nb.x2-nb.x1,dy=nb.y2-nb.y1,Ln=Math.hypot(dx,dy)||1,ux=dx/Ln,uy=dy/Ln,fx=nb.x1-cx,fy=nb.y1-cy,b=fx*ux+fy*uy,D=b*b-(fx*fx+fy*fy-R*R);
+      if(D>=0){const r=Math.sqrt(D);for(const tq of [-b-r,-b+r])c.push([nb.x1+ux*tq,nb.y1+uy*tq]);}}
+    else if(nb&&(nb.t==='A'||nb.t==='C')){const dx=nb.x-cx,dy=nb.y-cy,d=Math.hypot(dx,dy);
+      if(d>1e-12&&d<=R+nb.r&&d>=Math.abs(R-nb.r)){const x=(d*d+R*R-nb.r*nb.r)/(2*d),h=Math.sqrt(Math.max(R*R-x*x,0)),mx=cx+dx*x/d,my=cy+dy*x/d;c.push([mx-dy*h/d,my+dx*h/d],[mx+dy*h/d,my-dx*h/d]);}}
+    let best=null,bd=Math.max(tol*20,R*0.2);for(const q of c){const d=Math.hypot(q[0]-J[0],q[1]-J[1]);if(d<bd){bd=d;best=q;}}
+    if(best)return best;
+    const dx=J[0]-cx,dy=J[1]-cy,d=Math.hypot(dx,dy)||1;return [cx+dx/d*R,cy+dy/d*R];
+  };
+  const moveEnd=(q,which,P)=>{   // a szomszéd elem végpontjának áthelyezése
+    if(q.t==='L'){if(which==='end'){q.x2=P[0];q.y2=P[1];}else{q.x1=P[0];q.y1=P[1];}}
+    else if(q.t==='A'){if(which==='end'){q.ex=P[0];q.ey=P[1];}else{q.sx=P[0];q.sy=P[1];}
+      // a szomszéd ív középpontja a két végpontja felezőmerőlegesére kerül, hogy mindkét végpont pontosan rajta legyen
+      const mx=(q.sx+q.ex)/2,my=(q.sy+q.ey)/2,dx=q.ex-q.sx,dy=q.ey-q.sy,h=Math.hypot(dx,dy);
+      if(h>1e-12){const nx=-dy/h,ny=dx/h,tq=(q.x-mx)*nx+(q.y-my)*ny;q.x=mx+nx*tq;q.y=my+ny*tq;q.r=Math.hypot(q.sx-q.x,q.sy-q.y);}
+      setArcAngles(q);}
+    else if(q.t==='P'){if(which==='end'){q.pts[q.pts.length-2]=P[0];q.pts[q.pts.length-1]=P[1];}else{q.pts[0]=P[0];q.pts[1]=P[1];}}
+  };
+  for(const m of cons){
+    const R=m.cons.r;
+    for(const d of m.grp){
+      const q=memberMatch(L,d,tol);if(!q)continue;
+      if(q.t==='C'){q.x=m.x;q.y=m.y;q.r=R;continue;}
+      const l=L.find(l=>l.prims.includes(q)),k=l.prims.indexOf(q),n=l.prims.length;
+      const prev=k>0?l.prims[k-1]:l.closed&&n>1?l.prims[n-1]:null,next=k<n-1?l.prims[k+1]:l.closed&&n>1?l.prims[0]:null;
+      q.x=m.x;q.y=m.y;q.r=R;
+      const S=onCircle(m.x,m.y,R,[q.sx,q.sy],prev),E=onCircle(m.x,m.y,R,[q.ex,q.ey],next);
+      q.sx=S[0];q.sy=S[1];q.ex=E[0];q.ey=E[1];setArcAngles(q);
+      if(prev&&prev!==q)moveEnd(prev,'end',S);if(next&&next!==q)moveEnd(next,'start',E);
+    }
+  }
+  return L;
+}
+function recInfo(){
+  const s=activeSec;if(!s||!recOn()){$('recInfo').textContent='';return;}
+  const st=recStats(ensureRec(s));
+  $('recInfo').textContent=t('r.info',st.L,st.A,st.C,L(st.max,3))+(st.P?t('r.infoP',st.P):'');
+}
+
+/* az egérhez legközelebbi felismert elem (egyenes, ív, kör) */
+function recDist(q,x,y){
+  if(q.t==='L'){const dx=q.x2-q.x1,dy=q.y2-q.y1,L2=dx*dx+dy*dy;let t=L2?((x-q.x1)*dx+(y-q.y1)*dy)/L2:0;t=t<0?0:t>1?1:t;return Math.hypot(q.x1+dx*t-x,q.y1+dy*t-y);}
+  if(q.t==='C')return Math.abs(Math.hypot(x-q.x,y-q.y)-q.r);
+  if(q.t==='A'){const a=norm360(Math.atan2(y-q.y,x-q.x)*RAD-q.a0);return a<=norm360(q.a1-q.a0)?Math.abs(Math.hypot(x-q.x,y-q.y)-q.r):Math.min(Math.hypot(x-q.sx,y-q.sy),Math.hypot(x-q.ex,y-q.ey));}
+  return Infinity;
+}
+function recHit(s,x,y,R,kinds){
+  if(!s||!recOn())return null;let best=null,bd=R;
+  for(const l of ensureRecBase(s))for(const q of l.prims){if(!kinds.includes(q.t))continue;const d=recDist(q,x,y);if(d<bd){bd=d;best=q;}}
+  return best;
+}
+const QUICK={circ:['A','C'],dist:['L'],h:['L'],v:['L']};
+/* javasolt (kerek) méret: ha a mért érték a felismerés tűrésén belül van egy egész vagy fél milliméterhez
+   (inch-nél 1/8, 1/16, 1/32 hüvelykhez), azt ajánljuk */
+function nominal(mm){
+  const v=toU(mm),thr=toU(Math.max(readL('recTol'),0.05)),steps=S.unit==='in'?[0.125,0.0625,0.03125]:[1,0.5];
+  for(const st of steps){const r=Math.round(v/st)*st;if(r>0&&Math.abs(v-r)<=thr)return r;}
+  return null;
+}
+const nomTxt=(m,dec)=>{const v=m.t==='circ'?2*m.r:m.t==='ang'?null:dimPrims(m,1,dec).val;if(v==null)return '';const r=nominal(v);return r==null?'':t('m.nom',(m.t==='circ'?'Ø':'')+num(r,4));};
+/* Shift+kattintás felismert elemre: kör/ív → körmérés (a nyers pontokra pontosítva), egyenes → hossz */
+function quickMeas(s,k,q){
+  const H=txH(s);let m=null;
+  if(k==='circ')return measureGroup(s,recGroup(s,q));   // az összes ugyanarra a körre eső ív együtt
+  else {
+    const a=[q.x1,q.y1],b=[q.x2,q.y2],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L;
+    const o=k==='h'?[mx,Math.max(a[1],b[1])+H*3]:k==='v'?[Math.max(a[0],b[0])+H*3,my]:[mx+nx*H*3,my+ny*H*3];
+    if(k==='h'&&Math.abs(b[0]-a[0])<1e-9||k==='v'&&Math.abs(b[1]-a[1])<1e-9)return false;
+    m={t:k,a,b,o};
+  }
+  if(!m||typeof m==='string')return false;
+  finish2(m);toast(t(MNAME[m.t])+': '+mText(m,decN()),4000);
+  return true;
+}
+
 /* --- fogás (snap) --- */
 function snap2(sx,sy){
   const s=activeSec,[wu,wv]=toW(sx,sy),free={u:wu,v:wv,k:'free'};
@@ -1750,6 +2369,14 @@ function snap2(sx,sy){
   const R=12/v2.sc,Rv=9/v2.sc;let best=null,bd=Infinity;
   for(const m of s.meas)if(m.t==='circ'){const d=Math.hypot(m.x-wu,m.y-wv);if(d<Rv&&d<bd){bd=d;best={u:m.x,v:m.y,k:'center'};}}
   if(best)return best;
+  if(recOn()){
+    const R2=ensureRec(s);
+    for(const l of R2)for(const q of l.prims)if(q.t==='A'||q.t==='C'){const d=Math.hypot(q.x-wu,q.y-wv);if(d<Rv&&d<bd){bd=d;best={u:q.x,v:q.y,k:'center'};}}
+    if(best)return best;
+    for(const l of R2)for(const q of l.prims){const e=q.t==='L'?[[q.x1,q.y1],[q.x2,q.y2]]:q.t==='A'?[[q.sx,q.sy],[q.ex,q.ey]]:[];
+      for(const [x,y] of e){const d=Math.hypot(x-wu,y-wv);if(d<Rv&&d<bd){bd=d;best={u:x,v:y,k:'joint'};}}}
+    if(best)return best;
+  }
   for(const pl of s.polys){const a=pl.pts;for(let i=0;i<a.length;i+=2){const d=Math.hypot(a[i]-wu,a[i+1]-wv);if(d<Rv&&d<bd){bd=d;best={u:a[i],v:a[i+1],k:'vertex'};}}}
   if(best)return best;
   for(const pl of s.polys){const a=pl.pts,n=a.length/2,m=pl.closed?n:n-1;for(let i=0;i<m;i++){
@@ -1771,8 +2398,10 @@ cv2.addEventListener('pointermove',e=>{
     if(!d2down.moved&&Math.hypot(dx,dy)>4)d2down.moved=true;
     if(d2down.moved){v2.cx=d2down.cx-dx/v2.sc;v2.cy=d2down.cy+dy/v2.sc;m2.hover=null;draw2();return;}
   }
-  m2.mouse=[sx,sy];m2.hover=snap2(sx,sy);m2.hoverM=m2.pts.length?-1:hitMeas(sx,sy);status2();draw2();
+  m2.mouse=[sx,sy];m2.shift=e.shiftKey;m2.ctrl=e.ctrlKey||e.metaKey;m2.hover=snap2(sx,sy);m2.hoverM=m2.pts.length?-1:hitMeas(sx,sy);status2();draw2();
 });
+// Shift lenyomása / felengedése: a gyorsmérés kiemelése azonnal frissüljön
+for(const ev of ['keydown','keyup'])addEventListener(ev,e=>{if(!is2D()||!m2.mouse)return;if(e.key==='Shift'){m2.shift=ev==='keydown';draw2();}else if(e.key==='Control'||e.key==='Meta'){m2.ctrl=ev==='keydown';draw2();}});
 /* melyik lerakott mérés van az egér alatt (8 px-en belül a vonalaihoz, íveihez, köreihez, szövegéhez) */
 function hitMeas(sx,sy){
   const s=activeSec;if(!s||!s.meas.length)return -1;
@@ -1792,13 +2421,14 @@ cv2.addEventListener('pointerup',e=>{
   const d=d2down;d2down=null;if(!d||d.moved)return;
   // jobb klikk (húzás nélkül): a félkész mérés törlése, különben az egér alatti mérés törlése
   if(d.b===2){
-    if(m2.pts.length){m2.pts=[];}
+    if(m2.pick.length){m2.pick=[];}
+    else if(m2.pts.length){m2.pts=[];}
     else if(activeSec){const r=cv2.getBoundingClientRect(),i=hitMeas(e.clientX-r.left,e.clientY-r.top);if(i>=0){activeSec.meas.splice(i,1);m2.hoverM=-1;renderMList();renderSecList();}}
     status2();draw2();return;
   }
   if(d.b!==0)return;
   const r=cv2.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top;
-  m2.mouse=[sx,sy];click2(snap2(sx,sy),toW(sx,sy));
+  m2.mouse=[sx,sy];click2(snap2(sx,sy),toW(sx,sy),e.shiftKey,e.ctrlKey||e.metaKey);
 });
 cv2.addEventListener('pointercancel',()=>{d2down=null;});
 cv2.addEventListener('pointerleave',()=>{if(d2down)return;m2.hover=null;m2.mouse=null;status2();draw2();});
@@ -1811,9 +2441,15 @@ cv2.addEventListener('wheel',e=>{
 },{passive:false});
 cv2.addEventListener('contextmenu',e=>e.preventDefault());
 
-function click2(sn,raw){
+function click2(sn,raw,shift,ctrl){
   const s=activeSec;if(!s)return;
   const k=m2.tool,pts=m2.pts;
+  if(ctrl&&k==='circ'&&!pts.length){
+    const q=recHit(s,raw[0],raw[1],12/v2.sc,['A','C']);
+    if(q){const i=m2.pick.indexOf(q);if(i>=0)m2.pick.splice(i,1);else m2.pick.push(q);status2();draw2();}
+    return;
+  }
+  if(shift&&!pts.length&&QUICK[k]){const q=recHit(s,raw[0],raw[1],12/v2.sc,QUICK[k]);if(q&&quickMeas(s,k,q))return;}
   if((k==='dist'||k==='h'||k==='v')&&pts.length===2){
     const [a,b]=pts;
     if(k==='dist'&&Math.hypot(b[0]-a[0],b[1]-a[1])<1e-9)return finish2(t('m.err.same'));
@@ -1842,7 +2478,7 @@ function preview2(){
   if(k==='ang'&&p.length===2){const m=makeAng([p[0],p[1],hp]);if(typeof m!=='string')return m;}
   return null;
 }
-function set2Tool(k){m2.tool=k;m2.pts=[];document.querySelectorAll('.t2 button[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===k));status2();draw2();}
+function set2Tool(k){m2.tool=k;m2.pts=[];m2.pick=[];document.querySelectorAll('.t2 button[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===k));status2();draw2();}
 document.querySelectorAll('.t2 button[data-m]').forEach(b=>b.onclick=()=>set2Tool(b.dataset.m));
 $('fit2').onclick=fit2;
 function m2Undo(){
@@ -1854,12 +2490,24 @@ $('m2pop').onclick=()=>{if(activeSec&&activeSec.meas.length){activeSec.meas.pop(
 $('m2clr').onclick=()=>{if(activeSec){activeSec.meas=[];activeSec.stale=false;m2.pts=[];renderMList();renderSecList();draw2();}};
 $('clrStale').onclick=$('m2clr').onclick;
 $('keepStale').onclick=()=>{if(activeSec){activeSec.stale=false;renderMList();draw2();}};
-$('mlist').onclick=e=>{const b=e.target.closest('button[data-i]');if(b&&activeSec){activeSec.meas.splice(+b.dataset.i,1);renderMList();renderSecList();draw2();}};
+$('mlist').onclick=e=>{
+  const s=activeSec;if(!s)return;
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i!==undefined){s.meas.splice(+b.dataset.i,1);m2.conEdit=-1;renderMList();renderSecList();draw2();recInfo();return;}
+  if(b.dataset.con!==undefined){const m=s.meas[+b.dataset.con];if(m.cons){delete m.cons;m2.conEdit=-1;}else m2.conEdit=+b.dataset.con;renderMList();draw2();recInfo();return;}
+  if(b.dataset.concancel){m2.conEdit=-1;renderMList();return;}
+  if(b.dataset.conok!==undefined){const m=s.meas[+b.dataset.conok],v=fromU(+$('conVal').value);
+    if(!(v>0)){toast(t('m.conBad'));return;}
+    m.cons={r:v/2};m2.conEdit=-1;renderMList();draw2();recInfo();toast(t(MNAME.circ)+': '+mText(m,decN()),3500);}
+};
+m2.conEdit=-1;
 $('snap2').onchange=()=>{m2.hover=m2.mouse?snap2(...m2.mouse):null;draw2();};
 
 function status2(){
   const s=activeSec;if(!s){$('status2').textContent='';return;}
   let txt=t('st.'+m2.tool).split('|')[m2.pts.length]||'';
+  if(m2.pick.length)txt=t('m.pickInfo',m2.pick.length);
+  else if(!m2.pts.length&&QUICK[m2.tool]&&recOn())txt+=' · '+t(m2.tool==='circ'?'m.qCirc':'m.qLine');
   const h=m2.hover;
   if(h)txt+=` · ${s.P.ax[0]} ${L(h.u,3)}  ${s.P.ax[1]} ${L(h.v,3)} ${uL()}`+(h.k!=='free'?' · '+t('snap.'+h.k):'');
   if(m2.pts.length)txt+=' · '+t('m.esc');
@@ -1868,7 +2516,12 @@ function status2(){
 }
 function renderMList(){
   const s=activeSec,dec=decN();
-  $('mlist').innerHTML=s&&s.meas.length?s.meas.map((m,i)=>`<li><span><i>${i+1}</i>${t(MNAME[m.t])}: ${mText(m,dec)}</span><button data-i="${i}" aria-label="${esc(t('aria.delMeas'))}">×</button></li>`).join(''):`<li class="none">${t('m.none')}</li>`;
+  $('mlist').innerHTML=s&&s.meas.length?s.meas.map((m,i)=>{
+    if(i===m2.conEdit){const v=m.cons?2*m.cons.r:(nominal(2*m.r)!=null?fromU(nominal(2*m.r)):2*m.r);
+      return `<li class="conrow"><span><i>${i+1}</i>Ø</span><input type="number" id="conVal" step="0.01" min="0" value="${num(toU(v),m.cons?6:dec)}" aria-label="${esc(t('m.conAria'))}"><span class="small" style="margin:0">${uL()}</span><button data-conok="${i}">${t('m.conOk')}</button><button data-concancel="1">${t('m.conCancel')}</button></li>`;}
+    const con=m.t==='circ'&&m.grp?`<button class="mcon" data-con="${i}">${t(m.cons?'m.conOff':'m.conOn')}</button>`:'';
+    return `<li><span><i>${i+1}</i>${t(MNAME[m.t])}: ${mText(m,dec)} ${con}</span><button data-i="${i}" aria-label="${esc(t('aria.delMeas'))}">×</button></li>`;}).join(''):`<li class="none">${t('m.none')}</li>`;
+  const cv=$('conVal');if(cv){cv.focus();cv.select();cv.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();$('mlist').querySelector('[data-conok]').click();}else if(e.key==='Escape'){e.stopPropagation();m2.conEdit=-1;renderMList();}};}
   $('staleNote').hidden=!(s&&s.stale&&s.meas.length);
 }
 function fillSecSel(){
@@ -1881,12 +2534,14 @@ function updSecInfo(){
   const s=activeSec;
   if(!s){$('secInfo').textContent=t('d.addHint');renderMList();return;}
   ensureSec(s);const nr=npts(s.raw),np=npts(s.polys);
+  recInfo();
   $('secInfo').textContent=t('d.info',s.raw.length,L(perim(s.raw),2),nr.toLocaleString(loc()))+(np<nr?t('d.infoSimp',np.toLocaleString(loc())):'')+t('d.axes',s.P.ax[0],s.P.ax[1]);
   renderMList();
 }
-$('secSel').onchange=()=>{activeSec=secs.find(s=>s.id===+$('secSel').value)||null;m2.pts=[];renderSecList();drawSections3D();fit2();status2();};
+$('secSel').onchange=()=>{activeSec=secs.find(s=>s.id===+$('secSel').value)||null;m2.pts=[];m2.pick=[];renderSecList();drawSections3D();fit2();status2();};
 $('tol').addEventListener('input',()=>{for(const s of secs)if(s.raw)s.polys=simplifyLoops(s.raw);if(prev)prev.polys=simplifyLoops(prev.raw);drawSections3D();updSecInfo();draw2();});
 $('txh').oninput=()=>draw2();
+$('recOn').onchange=$('recTol').oninput=()=>{m2.pick=[];recInfo();if(typeof syncAuto==='function')syncAuto();m2.hover=m2.mouse?snap2(...m2.mouse):null;draw2();};
 $('dec').oninput=()=>{renderMList();draw2();};
 
 /* --- 2D rajzolás --- */
@@ -1900,6 +2555,17 @@ function drawPrims(P,col,colC){
   c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';
   for(const tx of P.T){const [x,y]=toS(tx.x,tx.y),px=Math.max(10,tx.h*v2.sc);c.save();c.translate(x,y);c.rotate(-tx.rot*Math.PI/180);c.font=`500 ${px}px "IBM Plex Sans",system-ui,sans-serif`;c.fillText(tx.s,0,0);c.restore();}
 }
+function drawRec(R2){
+  const c=ctx;c.lineWidth=1.6;
+  const kind=(col,f)=>{c.strokeStyle=col;c.beginPath();for(const l of R2)for(const q of l.prims)f(q);c.stroke();};
+  kind('#e7eaee',q=>{if(q.t!=='L')return;const [x1,y1]=toS(q.x1,q.y1),[x2,y2]=toS(q.x2,q.y2);c.moveTo(x1,y1);c.lineTo(x2,y2);});
+  kind('#6fd3a8',q=>{if(q.t==='C'){const [x,y]=toS(q.x,q.y);c.moveTo(x+q.r*v2.sc,y);c.arc(x,y,q.r*v2.sc,0,Math.PI*2);}
+    else if(q.t==='A'){const [x,y]=toS(q.x,q.y),a0=-q.a0*Math.PI/180,a1=-q.a1*Math.PI/180;c.moveTo(x+Math.cos(a0)*q.r*v2.sc,y+Math.sin(a0)*q.r*v2.sc);c.arc(x,y,q.r*v2.sc,a0,a1,true);}});
+  kind('#ff8a80',q=>{if(q.t!=='P')return;const a=q.pts;let [x,y]=toS(a[0],a[1]);c.moveTo(x,y);for(let i=2;i<a.length;i+=2){[x,y]=toS(a[i],a[i+1]);c.lineTo(x,y);}});
+  // csatlakozási pontok
+  c.fillStyle='#e7eaee';
+  for(const l of R2)for(const q of l.prims){const p=q.t==='L'?[q.x1,q.y1]:q.t==='A'?[q.sx,q.sy]:q.t==='P'?[q.pts[0],q.pts[1]]:null;if(!p)continue;const [x,y]=toS(p[0],p[1]);c.fillRect(x-1.5,y-1.5,3,3);}
+}
 function render2(){
   const c=ctx,s=activeSec;
   c.setTransform(v2.dpr,0,0,v2.dpr,0,0);c.fillStyle='#14171a';c.fillRect(0,0,v2.w,v2.h);
@@ -1912,10 +2578,12 @@ function render2(){
   for(let v=Math.ceil(vB/step)*step;v<=vT;v+=step){const y=Math.round(toS(0,v)[1])+.5;c.moveTo(0,y);c.lineTo(v2.w,y);}
   c.stroke();
   const [ox,oy]=toS(0,0);c.strokeStyle='#3a434c';c.beginPath();c.moveTo(Math.round(ox)+.5,0);c.lineTo(Math.round(ox)+.5,v2.h);c.moveTo(0,Math.round(oy)+.5);c.lineTo(v2.w,Math.round(oy)+.5);c.stroke();
-  // kontúr
-  c.strokeStyle='#e7eaee';c.lineWidth=1.5;c.lineJoin='round';c.beginPath();
+  // kontúr (felismerésnél halványan, fölötte az egyenesek és ívek)
+  const rOn=recOn();
+  c.strokeStyle=rOn?'#3d454d':'#e7eaee';c.lineWidth=rOn?1:1.5;c.lineJoin='round';c.beginPath();
   for(const pl of s.polys){const a=pl.pts;if(a.length<4)continue;let [x,y]=toS(a[0],a[1]);c.moveTo(x,y);for(let i=2;i<a.length;i+=2){[x,y]=toS(a[i],a[i+1]);c.lineTo(x,y);}if(pl.closed)c.closePath();}
   c.stroke();
+  if(rOn)drawRec(ensureRec(s));
   // referencia kontúr (szaggatott türkiz)
   if(ref&&$('refVis').checked){
     c.strokeStyle='#4fc1c6';c.lineWidth=1.3;c.setLineDash([6,4]);c.beginPath();
@@ -1925,11 +2593,24 @@ function render2(){
   const H=txH(s),dec=decN();
   s.meas.forEach((m,i)=>{const hl=i===m2.hoverM;drawPrims(dimPrims(m,H,dec),hl?'#ff6a1f':'#f2d14b',hl?'#ff6a1f':'#4fc1c6');});
   const pv=preview2();if(pv)drawPrims(dimPrims(pv,H,dec),'rgba(242,209,75,.55)','rgba(79,193,198,.55)');
+  // Shift: a gyorsan mérhető felismert elem kiemelése
+  const hl=(list,col,w)=>{if(!list.length)return;c.save();c.lineWidth=w;c.globalAlpha=.85;c.strokeStyle=col;c.beginPath();
+    for(const q of list){
+      if(q.t==='L'){const [x1,y1]=toS(q.x1,q.y1),[x2,y2]=toS(q.x2,q.y2);c.moveTo(x1,y1);c.lineTo(x2,y2);}
+      else if(q.t==='C'){const [x,y]=toS(q.x,q.y);c.moveTo(x+q.r*v2.sc,y);c.arc(x,y,q.r*v2.sc,0,Math.PI*2);}
+      else{const [x,y]=toS(q.x,q.y),a0=-q.a0/RAD,a1=-q.a1/RAD;c.moveTo(x+Math.cos(a0)*q.r*v2.sc,y+Math.sin(a0)*q.r*v2.sc);c.arc(x,y,q.r*v2.sc,a0,a1,true);}
+    }c.stroke();c.restore();};
+  hl(m2.pick,'#ff6a1f',4);
+  if(m2.mouse&&!m2.pts.length&&(m2.shift&&QUICK[m2.tool]||m2.ctrl&&m2.tool==='circ')){
+    const [wu,wv]=toW(m2.mouse[0],m2.mouse[1]),q=recHit(s,wu,wv,12/v2.sc,m2.ctrl?['A','C']:QUICK[m2.tool]);
+    // Shift: az egész csoport (minden ugyanarra a körre eső ív), Ctrl: csak az egér alatti ív
+    if(q)hl(m2.ctrl?[q]:m2.tool==='circ'?recGroup(s,q):[q],m2.ctrl?'rgba(255,170,120,.9)':'#ff6a1f',m2.ctrl?3:4);
+  }
   c.fillStyle='#ff6a1f';for(const p of m2.pts){const [x,y]=toS(p[0],p[1]);c.beginPath();c.arc(x,y,4,0,Math.PI*2);c.fill();}
   const h=m2.hover;
   if(h&&h.k!=='free'){
     const [x,y]=toS(h.u,h.v);c.strokeStyle='#ff6a1f';c.lineWidth=1.6;c.beginPath();
-    if(h.k==='vertex')c.rect(x-5,y-5,10,10);
+    if(h.k==='vertex'||h.k==='joint')c.rect(x-5,y-5,10,10);
     else if(h.k==='center'){c.arc(x,y,6,0,Math.PI*2);c.moveTo(x-9,y);c.lineTo(x+9,y);c.moveTo(x,y-9);c.lineTo(x,y+9);}
     else{c.moveTo(x-5,y-5);c.lineTo(x+5,y+5);c.moveTo(x+5,y-5);c.lineTo(x-5,y+5);}
     c.stroke();
@@ -1974,7 +2655,15 @@ function dxfText(s,withM){
     for(let i=0;i<n;i++){g(0,'VERTEX');g(8,l);g(10,fl(a[2*i]));g(20,fl(a[2*i+1]));g(30,0);}
     g(0,'SEQEND');g(8,l);
   };
-  for(const pl of s.polys)poly(pl,ly.c);
+  if(recOn()){
+    // egyenesek, ívek, körök; ami nem illeszthető, az törtvonal marad
+    for(const l of ensureRec(s))for(const q of l.prims){
+      if(q.t==='L')line(q.x1,q.y1,q.x2,q.y2,ly.c);
+      else if(q.t==='A'){g(0,'ARC');g(8,ly.c);g(10,fl(q.x));g(20,fl(q.y));g(30,0);g(40,fl(q.r));g(50,f(norm360(q.a0)));g(51,f(norm360(q.a1)));}
+      else if(q.t==='C'){g(0,'CIRCLE');g(8,ly.c);g(10,fl(q.x));g(20,fl(q.y));g(30,0);g(40,fl(q.r));}
+      else poly({pts:q.pts,closed:false},ly.c);
+    }
+  } else for(const pl of s.polys)poly(pl,ly.c);
   for(const pl of refL)poly({pts:dp(pl.pts,pl.closed,tolV()),closed:pl.closed},ly.r);
   if(withM)for(const m of s.meas){
     const P=dimPrims(m,H,dec);
@@ -1993,6 +2682,21 @@ function dxfText(s,withM){
 /* =====================================================================
    SVG: egy vagy több metszet egy lapon, 1:1 méretarányban (a lap mm-ben, nyomtatható)
    ===================================================================== */
+/* felismert elemek SVG útvonalként (az Y tükrözése miatt a matematikai pozitív forgásirány az SVG-ben sweep=0) */
+function recPath(R2,X,Y,f){
+  let d='';
+  for(const l of R2){
+    let first=true;const mv=(x,y)=>{if(first){d+=`M${f(X(x))} ${f(Y(y))}`;first=false;}};
+    for(const q of l.prims){
+      if(q.t==='C'){d+=`M${f(X(q.x+q.r))} ${f(Y(q.y))}A${f(q.r)} ${f(q.r)} 0 1 1 ${f(X(q.x-q.r))} ${f(Y(q.y))}A${f(q.r)} ${f(q.r)} 0 1 1 ${f(X(q.x+q.r))} ${f(Y(q.y))}Z`;continue;}
+      if(q.t==='L'){mv(q.x1,q.y1);d+=`L${f(X(q.x2))} ${f(Y(q.y2))}`;}
+      else if(q.t==='A'){mv(q.sx,q.sy);const sw=norm360(q.a1-q.a0);d+=`A${f(q.r)} ${f(q.r)} 0 ${sw>180?1:0} ${q.ccw?0:1} ${f(X(q.ex))} ${f(Y(q.ey))}`;}
+      else{const a=q.pts;mv(a[0],a[1]);for(let i=2;i<a.length;i+=2)d+=`L${f(X(a[i]))} ${f(Y(a[i+1]))}`;}
+    }
+    if(l.closed&&!first)d+='Z';
+  }
+  return d;
+}
 const sameFamily=(a,b)=>a.P.kind===b.P.kind&&(a.P.kind!=='c'||(a.P.N.dot(b.P.N)>0.999999&&a.P.U.dot(b.P.U)>0.999999));
 function sectionSVG(list,title,opts={}){
   const dec=decN(),withM=$('dxM').checked,f=x=>(+x.toFixed(3)).toString();
@@ -2017,7 +2721,7 @@ function sectionSVG(list,title,opts={}){
     const poly=pl=>{const a=pl.pts;let d='';for(let i=0;i<a.length;i+=2)d+=(i?'L':'M')+f(X(a[i]))+' '+f(Y(a[i+1]));return d+(pl.closed?'Z':'');};
     o.push(`<g><text x="${f(c.ox+M)}" y="${f(c.oy+5)}" font-size="4" font-weight="bold" fill="#111">${esc(secName(c.s))} ${uL()}</text>`);
     o.push(`<rect x="${f(c.ox+M/2)}" y="${f(c.oy+LB+M/2)}" width="${f(c.w+M)}" height="${f(c.h+M)}" fill="none" stroke="#ddd" stroke-width="0.2"/>`);
-    o.push(`<path d="${c.s.polys.map(poly).join('')}" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round"/>`);
+    o.push(`<path d="${recOn()?recPath(ensureRec(c.s),X,Y,f):c.s.polys.map(poly).join('')}" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round"/>`);
     if(c.rl.length)o.push(`<path d="${c.rl.map(poly).join('')}" fill="none" stroke="#0a8a8a" stroke-width="0.25" stroke-dasharray="1.5 1"/>`);
     for(const P of c.prims){
       if(P.L.length)o.push(`<path d="${P.L.map(l=>`M${f(X(l[0]))} ${f(Y(l[1]))}L${f(X(l[2]))} ${f(Y(l[3]))}`).join('')}" fill="none" stroke="#c05600" stroke-width="0.18"/>`);
@@ -2427,12 +3131,12 @@ $('auGo').onclick=()=>{
    Minden művelet új (pozíció, index) tömbpárt ad; a régit pillanatképként a visszavonási
    verembe tesszük (a tömbök nem módosulnak helyben, így ez csak hivatkozás, nem másolat).
    ===================================================================== */
-let loadGeo=null,selT=null,selCount=0,compCache=null,ptool='nav';
+let loadGeo=null,selT=null,selCount=0,compCache=null;
 const selGrp=new THREE.Group();scene.add(selGrp);
 const prepGrp=new THREE.Group();scene.add(prepGrp);
 const MAXGEO=5;
 function replaceGeo(P,I){
-  hist.push({geo:true,orig,origN,index:geo.index.array});
+  hist.push({geo:true,orig,origN,index:geo.index.array});fut.length=0;
   let k=0;for(let i=hist.length-1;i>=0;i--)if(hist[i].geo&&++k>MAXGEO){hist.splice(0,i+1);break;}   // legfeljebb 5 háló-pillanatkép
   const e=total.clone().invert().elements,O=new Float32Array(P.length);
   for(let i=0;i<P.length;i+=3){const x=P[i],y=P[i+1],z=P[i+2];O[i]=e[0]*x+e[4]*y+e[8]*z+e[12];O[i+1]=e[1]*x+e[5]*y+e[9]*z+e[13];O[i+2]=e[2]*x+e[6]*y+e[10]*z+e[14];}
@@ -2578,8 +3282,8 @@ function drawDrag(){
   sctx.fill();sctx.stroke();sctx.setLineDash([]);
 }
 cv.addEventListener('pointerdown',e=>{
-  if(tab!=='prep'||e.button!==0||(ptool!=='rect'&&ptool!=='lasso')||!mesh)return;
-  const r=cv.getBoundingClientRect();drag={k:ptool,p:[[e.clientX-r.left,e.clientY-r.top]],mode:selMode(e)};
+  if(e.button!==0||(tool!=='rect'&&tool!=='lasso')||!mesh)return;
+  const r=cv.getBoundingClientRect();drag={k:tool,p:[[e.clientX-r.left,e.clientY-r.top]],mode:selMode(e)};
   try{cv.setPointerCapture(e.pointerId);}catch(_){}
 });
 cv.addEventListener('pointermove',e=>{
@@ -2593,13 +3297,6 @@ cv.addEventListener('pointerup',()=>{
   if(d.k==='rect')selectRegion(()=>true,x0,y0,x1,y1,d.mode);
   else selectRegion((x,y)=>inPoly(x,y,d.p),x0,y0,x1,y1,d.mode);
 });
-function setPtool(k){
-  ptool=k;const r=document.querySelector(`input[name=ptool][value=${k}]`);if(r)r.checked=true;
-  const s=tab==='prep'&&(k==='rect'||k==='lasso');
-  controls.mouseButtons={LEFT:s?-1:THREE.MOUSE.ROTATE,MIDDLE:s?THREE.MOUSE.ROTATE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};
-  cv.style.cursor=s?'crosshair':'';
-}
-document.querySelectorAll('input[name=ptool]').forEach(r=>r.onchange=()=>setPtool(r.value));
 $('pInv').onclick=()=>{if(!geo)return;const nt=geo.index.count/3;if(!selT||selT.length!==nt)selT=new Uint8Array(nt);for(let t=0;t<nt;t++)selT[t]^=1;drawSel();};
 $('pClr').onclick=()=>{selT=null;drawSel();};
 $('pDel').onclick=deleteSel;
@@ -2623,7 +3320,7 @@ function prepRange(reset){
 let pPrevReq=0;
 function prepPreview(){
   if(pPrevReq)return;pPrevReq=requestAnimationFrame(()=>{pPrevReq=0;
-    clearGroup(prepGrp);if(!geo||tab!=='prep')return;
+    clearGroup(prepGrp);if(!geo||tab!=='prep'||document.querySelector('[data-s="p.cut"]').classList.contains('closed'))return;   // csak nyitott Síkmetszés szakasznál
     const P=prepPlane();if(!P)return;
     const loops=sliceMesh(P),n=sideN(P),pos=geo.attributes.position.array,nv=pos.length/3,st=Math.max(1,Math.floor(nv/200000));let k=0,c=0;
     for(let i=0;i<nv;i+=st){c++;if((pos[3*i]-P.O.x)*n.x+(pos[3*i+1]-P.O.y)*n.y+(pos[3*i+2]-P.O.z)*n.z>=0)k++;}
@@ -2934,7 +3631,6 @@ $('pChk').onclick=async()=>{
 };
 function prepPaint(){const tol=readL('pTol'),rg=readL('pRange');statsInto(prepDev.S,tol,rg,$('pChkStats'),$('pHist'));paintDev(prepDev.D,tol,Math.max(rg,tol*1.01));}
 for(const id of ['pTol','pRange'])$(id).addEventListener('input',()=>{if(prepDev&&prepDev.ver===geoVer)prepPaint();});
-$('pUndo').onclick=()=>$('undo').click();
 
 /* =====================================================================
    ÖSSZEVETÉS REFERENCIA MODELLEL
@@ -3053,14 +3749,15 @@ function sampleVerts(n,seed=12345){
   return o;
 }
 /* ICP: a minták M0-val transzformálva, legközelebbi pontok, kiugrók elvetése (3× medián), Horn */
-function icpRun(src,M0,iters,maxD){
+function icpRun(src,M0,iters,maxD,nn){
+  const near=nn||((x,y,z,d,o)=>closest(ref.grid,x,y,z,d,o));
   const n=src.length/3,M=M0.clone(),P=new Float64Array(3*n),Q=new Float64Array(3*n),D=new Float64Array(n),o=new Float64Array(5);
   let rms=Infinity,m2=0,it=0;
   for(;it<iters;it++){
     const e=M.elements;let m=0;
     for(let i=0;i<n;i++){
       const x=src[3*i],y=src[3*i+1],z=src[3*i+2],X=e[0]*x+e[4]*y+e[8]*z+e[12],Y=e[1]*x+e[5]*y+e[9]*z+e[13],Z=e[2]*x+e[6]*y+e[10]*z+e[14];
-      if(!closest(ref.grid,X,Y,Z,maxD,o))continue;
+      if(!near(X,Y,Z,maxD,o))continue;
       P[3*m]=X;P[3*m+1]=Y;P[3*m+2]=Z;Q[3*m]=o[0];Q[3*m+1]=o[1];Q[3*m+2]=o[2];D[m]=o[3];m++;
     }
     if(m<6){rms=Infinity;m2=m;break;}
@@ -3074,39 +3771,299 @@ function icpRun(src,M0,iters,maxD){
   }
   return {M,rms,n:m2,it:it+1,frac:m2/n};
 }
-function pcaFrame(pos,step){
-  const n=pos.length/3,c=new V3();let k=0;
-  for(let i=0;i<n;i+=step){c.x+=pos[3*i];c.y+=pos[3*i+1];c.z+=pos[3*i+2];k++;}c.divideScalar(k);
+/* --- illesztés: felületi minták, jelöltek, pontpárok ---
+   Törött / csonka darabnál a főtengelyek elfordulhatnak, ezért a jelöltek: helyben, csak eltolás,
+   a főtengelyek mind a 24 egymásra fordítása, és felületjellemző (FPFH) alapú RANSAC. Mindből rövid
+   ICP, pontozás levágott átlagtávolsággal; a lényegesen eltérő megoldások sorban kipróbálhatók. */
+let rs=1;const rnd=()=>{rs=(rs*16807)%2147483647;return (rs-1)/2147483646;};
+function sampleSurf(pos,idx,n,seed,mask){
+  const nt=idx.length/3,cum=new Float64Array(nt);let A=0;
+  for(let t=0;t<nt;t++){
+    if(!mask||mask[t]){const a=3*idx[3*t],b=3*idx[3*t+1],c=3*idx[3*t+2];
+      const ux=pos[b]-pos[a],uy=pos[b+1]-pos[a+1],uz=pos[b+2]-pos[a+2],vx=pos[c]-pos[a],vy=pos[c+1]-pos[a+1],vz=pos[c+2]-pos[a+2];
+      A+=Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/2;}
+    cum[t]=A;
+  }
+  if(!(A>0))return null;
+  rs=seed;const P=new Float64Array(3*n),N=new Float64Array(3*n);
+  for(let i=0;i<n;i++){
+    const r=rnd()*A;let lo=0,hi=nt-1;while(lo<hi){const m=(lo+hi)>>1;if(cum[m]<r)lo=m+1;else hi=m;}
+    const a=3*idx[3*lo],b=3*idx[3*lo+1],c=3*idx[3*lo+2];let u=rnd(),v=rnd();if(u+v>1){u=1-u;v=1-v;}
+    const ux=pos[b]-pos[a],uy=pos[b+1]-pos[a+1],uz=pos[b+2]-pos[a+2],vx=pos[c]-pos[a],vy=pos[c+1]-pos[a+1],vz=pos[c+2]-pos[a+2];
+    P[3*i]=pos[a]+u*ux+v*vx;P[3*i+1]=pos[a+1]+u*uy+v*vy;P[3*i+2]=pos[a+2]+u*uz+v*vz;
+    let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;const l=Math.hypot(x,y,z)||1;N[3*i]=x/l;N[3*i+1]=y/l;N[3*i+2]=z/l;
+  }
+  return {P,N,n};
+}
+/* FPFH leíró (33 rekesz) a mintapontokra, r sugarú szomszédságból */
+function fpfh(S,r){
+  const {P,N,n}=S,cell=new Map(),k=(x,y,z)=>(x*73856093^y*19349663^z*83492791)|0;
+  const ci=i=>[Math.floor(P[3*i]/r),Math.floor(P[3*i+1]/r),Math.floor(P[3*i+2]/r)];
+  for(let i=0;i<n;i++){const [x,y,z]=ci(i),kk=k(x,y,z);let a=cell.get(kk);if(!a)cell.set(kk,a=[]);a.push(i);}
+  const nb=new Array(n),r2=r*r;
+  for(let i=0;i<n;i++){const [x,y,z]=ci(i),o=[];
+    for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(let dz=-1;dz<=1;dz++){const a=cell.get(k(x+dx,y+dy,z+dz));if(!a)continue;
+      for(const j of a){if(j===i)continue;const ex=P[3*j]-P[3*i],ey=P[3*j+1]-P[3*i+1],ez=P[3*j+2]-P[3*i+2];if(ex*ex+ey*ey+ez*ez<=r2&&!o.includes(j))o.push(j);}}
+    nb[i]=o;}
+  const spf=new Float64Array(n*33);
+  for(let i=0;i<n;i++){const js=nb[i];if(!js.length)continue;
+    const ux=N[3*i],uy=N[3*i+1],uz=N[3*i+2],w=1/js.length;
+    for(const j of js){
+      let dx=P[3*j]-P[3*i],dy=P[3*j+1]-P[3*i+1],dz=P[3*j+2]-P[3*i+2];const dl=Math.hypot(dx,dy,dz)||1;dx/=dl;dy/=dl;dz/=dl;
+      let vx=dy*uz-dz*uy,vy=dz*ux-dx*uz,vz=dx*uy-dy*ux;const vl=Math.hypot(vx,vy,vz);if(vl<1e-9)continue;vx/=vl;vy/=vl;vz/=vl;
+      const wx=uy*vz-uz*vy,wy=uz*vx-ux*vz,wz=ux*vy-uy*vx,nx=N[3*j],ny=N[3*j+1],nz=N[3*j+2];
+      const al=vx*nx+vy*ny+vz*nz,ph=ux*dx+uy*dy+uz*dz,th=Math.atan2(wx*nx+wy*ny+wz*nz,ux*nx+uy*ny+uz*nz);
+      const bn=x=>Math.min(10,Math.max(0,Math.floor(x*11)));
+      spf[33*i+bn((al+1)/2)]+=w;spf[33*i+11+bn((ph+1)/2)]+=w;spf[33*i+22+bn((th+Math.PI)/(2*Math.PI))]+=w;
+    }}
+  const F=spf.slice();
+  for(let i=0;i<n;i++){const js=nb[i];if(!js.length)continue;
+    for(const j of js){const wd=1/Math.max(Math.hypot(P[3*j]-P[3*i],P[3*j+1]-P[3*i+1],P[3*j+2]-P[3*i+2]),1e-9)/js.length;for(let b=0;b<33;b++)F[33*i+b]+=spf[33*j+b]*wd;}
+    let sm=0;for(let b=0;b<33;b++)sm+=F[33*i+b];if(sm>0)for(let b=0;b<33;b++)F[33*i+b]/=sm;}
+  return F;
+}
+/* jellemző-egyezések + RANSAC → kezdő mátrixok */
+function ransacCands(SA,SB,D,score){
+  const vox=D/60,FA=fpfh(SA,vox*5),FB=fpfh(SB,vox*5),na=SA.n,nb=SB.n,ca=[],cb=[];
+  for(let i=0;i<na;i++){let b1=-1,b2=-1,d1=Infinity,d2=Infinity;
+    for(let j=0;j<nb;j++){let d=0;for(let k=0;k<33;k++){const e=FA[33*i+k]-FB[33*j+k];d+=e*e;}
+      if(d<d1){d2=d1;b2=b1;d1=d;b1=j;}else if(d<d2){d2=d;b2=j;}}
+    ca.push(i,i);cb.push(b1,b2);}
+  const nc=ca.length,thr=vox*1.5,hyp=[],P3=new Float64Array(9),Q3=new Float64Array(9);rs=4242;
+  for(let it=0;it<6000;it++){
+    const s=[0,1,2].map(()=>Math.floor(rnd()*nc));let ok=true;
+    for(let u=0;u<3&&ok;u++){const v=(u+1)%3,a0=ca[s[u]],a1=ca[s[v]],b0=cb[s[u]],b1=cb[s[v]];
+      const la=Math.hypot(SA.P[3*a0]-SA.P[3*a1],SA.P[3*a0+1]-SA.P[3*a1+1],SA.P[3*a0+2]-SA.P[3*a1+2]),lb=Math.hypot(SB.P[3*b0]-SB.P[3*b1],SB.P[3*b0+1]-SB.P[3*b1+1],SB.P[3*b0+2]-SB.P[3*b1+2]);
+      if(la<vox*3||Math.abs(la-lb)>0.05*Math.max(la,lb)+vox*0.5)ok=false;}
+    if(!ok)continue;
+    for(let u=0;u<3;u++)for(let c=0;c<3;c++){P3[3*u+c]=SA.P[3*ca[s[u]]+c];Q3[3*u+c]=SB.P[3*cb[s[u]]+c];}
+    const M=horn(P3,Q3,3),e=M.elements;let inl=0;
+    for(let i=0;i<nc;i++){const a=3*ca[i],b=3*cb[i],x=SA.P[a],y=SA.P[a+1],z=SA.P[a+2];
+      const dx=e[0]*x+e[4]*y+e[8]*z+e[12]-SB.P[b],dy=e[1]*x+e[5]*y+e[9]*z+e[13]-SB.P[b+1],dz=e[2]*x+e[6]*y+e[10]*z+e[14]-SB.P[b+2];
+      if(dx*dx+dy*dy+dz*dz<thr*thr)inl++;}
+    if(inl>=6)hyp.push({M,inl});
+  }
+  hyp.sort((a,b)=>b.inl-a.inl);
+  return hyp.slice(0,40).map(h=>({M:h.M,sc:score(h.M,200)})).sort((a,b)=>a.sc-b.sc).slice(0,8).map(h=>h.M);
+}
+/* pont–sík ICP: a referencia háromszögének síkjára vett távolságot minimalizálja (linearizált, 6×6),
+   sokkal kevesebb lépésben konvergál, mint a pont–pont változat; kiugrók elvetése 3× mediánnal */
+function solve6(A,b){
+  const n=6,M=A.map((r,i)=>[...r,b[i]]);
+  for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;
+    if(Math.abs(M[p][c])<1e-12)return null;[M[c],M[p]]=[M[p],M[c]];
+    for(let r=0;r<n;r++)if(r!==c){const f=M[r][c]/M[c][c];for(let k=c;k<=n;k++)M[r][k]-=f*M[c][k];}}
+  return M.map((r,i)=>r[n]/r[i]);
+}
+function icpPlane(src,M0,iters,maxD){
+  const n=src.length/3,M=M0.clone(),o=new Float64Array(6),D=new Float64Array(n),Q=new Float64Array(7*n),N=ref.grid.N;
+  let rms=Infinity,m2=0,it=0;
+  for(;it<iters;it++){
+    const e=M.elements;let m=0;
+    for(let i=0;i<n;i++){
+      const x=src[3*i],y=src[3*i+1],z=src[3*i+2],X=e[0]*x+e[4]*y+e[8]*z+e[12],Y=e[1]*x+e[5]*y+e[9]*z+e[13],Z=e[2]*x+e[6]*y+e[10]*z+e[14];
+      if(!closest(ref.grid,X,Y,Z,maxD,o))continue;
+      const t=o[5];Q[7*m]=X;Q[7*m+1]=Y;Q[7*m+2]=Z;Q[7*m+3]=N[3*t];Q[7*m+4]=N[3*t+1];Q[7*m+5]=N[3*t+2];
+      Q[7*m+6]=(o[0]-X)*N[3*t]+(o[1]-Y)*N[3*t+1]+(o[2]-Z)*N[3*t+2];D[m]=o[3];m++;
+    }
+    if(m<12){rms=Infinity;m2=m;break;}
+    const med=Float64Array.from(D.subarray(0,m)).sort()[m>>1],cut=Math.max(3*med,ref.grid.diag*1e-5);
+    // súlypontra centrálva (jobb kondíció)
+    let cx=0,cy=0,cz=0,k=0;for(let i=0;i<m;i++)if(D[i]<=cut){cx+=Q[7*i];cy+=Q[7*i+1];cz+=Q[7*i+2];k++;}cx/=k;cy/=k;cz/=k;
+    const A=[[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]],b=[0,0,0,0,0,0],r=new Float64Array(6);
+    let ss=0;m2=0;
+    for(let i=0;i<m;i++){if(D[i]>cut)continue;
+      const px=Q[7*i]-cx,py=Q[7*i+1]-cy,pz=Q[7*i+2]-cz,nx=Q[7*i+3],ny=Q[7*i+4],nz=Q[7*i+5],d=Q[7*i+6];
+      r[0]=py*nz-pz*ny;r[1]=pz*nx-px*nz;r[2]=px*ny-py*nx;r[3]=nx;r[4]=ny;r[5]=nz;
+      for(let a=0;a<6;a++){b[a]+=r[a]*d;for(let c=a;c<6;c++)A[a][c]+=r[a]*r[c];}
+      ss+=D[i]*D[i];m2++;}
+    for(let a=0;a<6;a++)for(let c=0;c<a;c++)A[a][c]=A[c][a];
+    const tr=A[0][0]+A[1][1]+A[2][2]+A[3][3]+A[4][4]+A[5][5];for(let a=0;a<6;a++)A[a][a]+=tr*1e-9;
+    rms=Math.sqrt(ss/m2);
+    const x=solve6(A,b);if(!x)break;
+    const w=new V3(x[0],x[1],x[2]),ang=w.length();
+    const R=ang>1e-12?new M4().makeRotationAxis(w.clone().divideScalar(ang),ang):new M4();
+    // forgatás a súlypont körül, majd eltolás
+    const dM=new M4().makeTranslation(cx+x[3],cy+x[4],cz+x[5]).multiply(R).multiply(new M4().makeTranslation(-cx,-cy,-cz));
+    M.premultiply(dM);
+    if(ang*ref.grid.diag+Math.hypot(x[3],x[4],x[5])<ref.grid.diag*1e-7)break;
+  }
+  return {M,rms,n:m2,it:it+1,frac:m2/n};
+}
+/* pontfelhő-rács a durva lépésekhez: a legközelebbi MINTAPONT (nem háromszög) – nagy keresési sugárnál is gyors */
+function pointGrid(S,h){
+  const {P,n}=S,mn=[Infinity,Infinity,Infinity],mx=[-Infinity,-Infinity,-Infinity];
+  for(let i=0;i<n;i++)for(let c=0;c<3;c++){mn[c]=Math.min(mn[c],P[3*i+c]);mx[c]=Math.max(mx[c],P[3*i+c]);}
+  const nx=Math.ceil((mx[0]-mn[0])/h)+1,ny=Math.ceil((mx[1]-mn[1])/h)+1,nz=Math.ceil((mx[2]-mn[2])/h)+1,nc=nx*ny*nz,cnt=new Uint32Array(nc+1);
+  const cid=i=>(Math.floor((P[3*i]-mn[0])/h)*ny+Math.floor((P[3*i+1]-mn[1])/h))*nz+Math.floor((P[3*i+2]-mn[2])/h);
+  for(let i=0;i<n;i++)cnt[cid(i)+1]++;for(let c=0;c<nc;c++)cnt[c+1]+=cnt[c];
+  const fill=cnt.slice(0,nc),items=new Uint32Array(n);for(let i=0;i<n;i++)items[fill[cid(i)]++]=i;
+  return {P,mn,h,nx,ny,nz,start:cnt,items};
+}
+function nearPt(G,px,py,pz,maxD,o){
+  const {P,mn,h,nx,ny,nz,start,items}=G,ci=Math.floor((px-mn[0])/h),cj=Math.floor((py-mn[1])/h),ck=Math.floor((pz-mn[2])/h);
+  let best=maxD*maxD,bi=-1;const Rm=Math.ceil(maxD/h)+1;
+  for(let r=0;r<=Rm;r++){
+    for(let i=Math.max(ci-r,0);i<=Math.min(ci+r,nx-1);i++)for(let j=Math.max(cj-r,0);j<=Math.min(cj+r,ny-1);j++){
+      const visit=k=>{if(k<0||k>=nz)return;const c=(i*ny+j)*nz+k;
+        for(let s=start[c],e=start[c+1];s<e;s++){const q=3*items[s],dx=px-P[q],dy=py-P[q+1],dz=pz-P[q+2],d=dx*dx+dy*dy+dz*dz;if(d<best){best=d;bi=q;}}};
+      if(Math.abs(i-ci)===r||Math.abs(j-cj)===r){for(let k=Math.max(ck-r,0);k<=Math.min(ck+r,nz-1);k++)visit(k);}
+      else{visit(ck-r);if(r)visit(ck+r);}
+    }
+    if(bi>=0&&best<=(r*h)*(r*h))break;
+  }
+  if(bi<0)return false;o[0]=P[bi];o[1]=P[bi+1];o[2]=P[bi+2];o[3]=Math.sqrt(best);o[4]=o[3];return true;
+}
+function pcaOf(P,n){
+  const c=new V3();for(let i=0;i<n;i++){c.x+=P[3*i];c.y+=P[3*i+1];c.z+=P[3*i+2];}c.divideScalar(n);
   const C=[[0,0,0],[0,0,0],[0,0,0]];
-  for(let i=0;i<n;i+=step){const d=[pos[3*i]-c.x,pos[3*i+1]-c.y,pos[3*i+2]-c.z];for(let a=0;a<3;a++)for(let b=0;b<3;b++)C[a][b]+=d[a]*d[b];}
+  for(let i=0;i<n;i++){const d=[P[3*i]-c.x,P[3*i+1]-c.y,P[3*i+2]-c.z];for(let a=0;a<3;a++)for(let b=0;b<3;b++)C[a][b]+=d[a]*d[b];}
   const {vals,vecs}=eigSym(C),o=[0,1,2].sort((a,b)=>vals[b]-vals[a]);
   return {c,ax:o.map(i=>vecs[i].clone().normalize())};
 }
-function bestFit(coarse){
-  const src=sampleVerts(800),D=ref.grid.diag;
+function fitMask(){
+  const m=$('icpRegion').value;if(m==='all')return null;
+  if(!selT||!selCount)return false;
+  if(m==='sel')return selT;
+  const o=new Uint8Array(selT.length);for(let t=0;t<o.length;t++)o[t]=selT[t]?0:1;return o;
+}
+/* két mátrix ugyanazt a helyzetet adja-e (a minták néhány pontján mérve) */
+function sameFit(A,B,P,tol){
+  const a=A.elements,b=B.elements;let mx=0;
+  for(let i=0;i<P.length/3;i+=Math.max(1,Math.floor(P.length/3/16))){const x=P[3*i],y=P[3*i+1],z=P[3*i+2];
+    mx=Math.max(mx,Math.hypot(a[0]*x+a[4]*y+a[8]*z+a[12]-(b[0]*x+b[4]*y+b[8]*z+b[12]),a[1]*x+a[5]*y+a[9]*z+a[13]-(b[1]*x+b[5]*y+b[9]*z+b[13]),a[2]*x+a[6]*y+a[10]*z+a[14]-(b[2]*x+b[6]*y+b[10]*z+b[14])));}
+  return mx<tol;
+}
+function fineFit(fine,M,D,rms0){
+  let r=icpPlane(fine,M,20,Math.max((rms0||0)*4,D*0.02));r=icpPlane(fine,r.M,20,Math.max(r.rms*3,D*0.004));return r;
+}
+const yieldUI=()=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>r();c.port2.postMessage(0);});
+async function bestFit(coarse,mask,prog=()=>{}){
+  const D=ref.grid.diag,pos=geo.attributes.position.array,idx=geo.index.array;
+  const SA=sampleSurf(pos,idx,3000,777,mask);if(!SA)return null;
+  const src=SA.P.subarray(0,3*500),fine=SA.P.subarray(0,3*2000);
+  const cap=D*0.03,o=new Float64Array(5);
+  if(!ref.pg)ref.pg=pointGrid(sampleSurf(ref.grid.pos,ref.grid.idx,12000,98,null),D/40);
+  const nn=(x,y,z,d,oo)=>nearPt(ref.pg,x,y,z,d,oo);
+  const score=(M,n=800)=>{const e=M.elements;n=Math.min(n,SA.n);let s=0;for(let i=0;i<n;i++){const x=SA.P[3*i],y=SA.P[3*i+1],z=SA.P[3*i+2];
+    s+=nearPt(ref.pg,e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[2]*x+e[6]*y+e[10]*z+e[14],cap,o)?o[3]:cap;}return s/n;};
   const cands=[new M4()];
   if(coarse){
-    const p=geo.attributes.position.array,fs=pcaFrame(p,Math.max(1,Math.floor(p.length/3/100000))),fr=pcaFrame(ref.grid.pos,Math.max(1,Math.floor(ref.grid.pos.length/3/100000)));
-    cands.push(new M4().makeTranslation(fr.c.x-fs.c.x,fr.c.y-fs.c.y,fr.c.z-fs.c.z));   // csak eltolás: súlypont a súlypontra
-    const Bs=new M4().makeBasis(fs.ax[0],fs.ax[1],new V3().crossVectors(fs.ax[0],fs.ax[1]));
-    for(const [s0,s1] of [[1,1],[1,-1],[-1,1],[-1,-1]]){
-      const a=fr.ax[0].clone().multiplyScalar(s0),b=fr.ax[1].clone().multiplyScalar(s1);
-      const R=new M4().makeBasis(a,b,new V3().crossVectors(a,b)).multiply(Bs.clone().transpose());
+    if(!ref.samp)ref.samp=sampleSurf(ref.grid.pos,ref.grid.idx,3000,99,null);
+    const fs=pcaOf(SA.P,SA.n),fr=pcaOf(ref.samp.P,ref.samp.n);
+    cands.push(new M4().makeTranslation(fr.c.x-fs.c.x,fr.c.y-fs.c.y,fr.c.z-fs.c.z));
+    const Bs=new M4().makeBasis(fs.ax[0],fs.ax[1],new V3().crossVectors(fs.ax[0],fs.ax[1])).transpose();
+    for(const [p0,p1] of [[0,1],[0,2],[1,0],[1,2],[2,0],[2,1]])for(const [s0,s1] of [[1,1],[1,-1],[-1,1],[-1,-1]]){
+      const a=fr.ax[p0].clone().multiplyScalar(s0),b=fr.ax[p1].clone().multiplyScalar(s1);
+      const R=new M4().makeBasis(a,b,new V3().crossVectors(a,b)).multiply(Bs);
       const c=fs.c.clone().applyMatrix4(R);cands.push(new M4().makeTranslation(fr.c.x-c.x,fr.c.y-c.y,fr.c.z-c.z).multiply(R));
     }
+    prog(5);await yieldUI();
+    const sa=sampleSurf(pos,idx,1500,31,mask),sb=sampleSurf(ref.grid.pos,ref.grid.idx,1500,32,null);
+    cands.push(...ransacCands(sa,sb,D,score));
   }
-  // pontozás: az ÖSSZES minta levágott átlagtávolsága (a részleges, rossz átfedést is bünteti)
-  const cap=D*0.05,o=new Float64Array(5);
-  const score=M=>{const e=M.elements,n=src.length/3;let s=0;for(let i=0;i<n;i++){const x=src[3*i],y=src[3*i+1],z=src[3*i+2];
-    s+=closest(ref.grid,e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[2]*x+e[6]*y+e[10]*z+e[14],cap,o)?o[3]:cap;}return s/n;};
-  let best=null;
-  for(const M0 of cands){const r=icpRun(src,M0,20,D*0.3);if(!(r.n>=6))continue;r.score=score(r.M);if(!best||r.score<best.score)best=r;}
-  if(!best)return null;
-  const fine=sampleVerts(4000,777);
-  let r=icpRun(fine,best.M,40,Math.max(best.rms*8,D*0.01));
-  r=icpRun(fine,r.M,30,Math.max(r.rms*4,D*0.002));
-  return r;
+  // 1. kör: minden jelölt rövid ICP-vel, kevés ponton; 2. kör: a legjobb 10 (egymástól eltérő) alaposabban
+  const src1=SA.P.subarray(0,3*150),pre=[];
+  for(let i=0;i<cands.length;i++){
+    const r=icpRun(src1,cands[i],6,D*0.3,nn);if(r.n>=6){r.score=score(r.M,300);pre.push(r);}
+    if(i%6===5){prog(10+Math.round(40*i/cands.length));await yieldUI();}
+  }
+  pre.sort((a,b)=>a.score-b.score);
+  const top=[];for(const r of pre){if(top.length>=8)break;if(!top.some(q=>sameFit(q.M,r.M,src,D*0.03)))top.push(r);}
+  // 2. kör: rövid pont–pont, majd pont–sík ICP; rangsor szoros átfedéssel mindkét irányban
+  // (a szinte szimmetrikus alakoknál – pl. fogaskoszorú – csak a teljesen beállt helyzetek különböztethetők meg)
+  if(!ref.samp)ref.samp=sampleSurf(ref.grid.pos,ref.grid.idx,3000,99,null);
+  const mg=buildGrid(geo),tau=D*0.005,RB=ref.samp.P,o2=new Float64Array(5),inv=new M4(),mid=SA.P.subarray(0,3*500);
+  const frac=(G,P,n,e)=>{let k=0;for(let i=0;i<n;i++){const x=P[3*i],y=P[3*i+1],z=P[3*i+2];
+    if(closest(G,e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[2]*x+e[6]*y+e[10]*z+e[14],tau,o2))k++;}return k/n;};
+  const res=[];
+  for(let i=0;i<top.length;i++){
+    let r=icpRun(src,top[i].M,10,D*0.04,nn);
+    if(r.n>=6){r=icpPlane(mid,r.M,12,Math.max(r.rms*4,D*0.02));r=icpPlane(mid,r.M,8,Math.max(r.rms*3,D*0.005));}
+    if(r.n>=12){r.ov=Math.max(frac(ref.grid,SA.P,600,r.M.elements),frac(mg,RB,600,inv.copy(r.M).invert().elements));res.push(r);}
+    prog(50+Math.round(40*(i+1)/top.length));await yieldUI();
+  }
+  if(!res.length)return null;
+  res.sort((a,b)=>b.ov-a.ov);
+  // „ugrás”: a legjobbat a szken legvékonyabb főtengelye körül elforgatva is kipróbáljuk – egy fogosztásnyi
+  // (vagy furatkiosztásnyi) elfordulás ugyanis majdnem ugyanolyan jó helyi minimum
+  if(coarse){
+    const fs=pcaOf(SA.P,SA.n),b0=res[0];
+    for(const deg of [-40,-20,20,40]){
+      const c=fs.c.clone().applyMatrix4(b0.M),ax=fs.ax[2].clone().transformDirection(b0.M);
+      const H=new M4().makeTranslation(c.x,c.y,c.z).multiply(new M4().makeRotationAxis(ax,deg*Math.PI/180)).multiply(new M4().makeTranslation(-c.x,-c.y,-c.z)).multiply(b0.M);
+      let r=icpPlane(mid,H,12,D*0.02);r=icpPlane(mid,r.M,8,Math.max(r.rms*3,D*0.005));
+      if(r.n>=12){r.ov=Math.max(frac(ref.grid,SA.P,600,r.M.elements),frac(mg,RB,600,inv.copy(r.M).invert().elements));res.push(r);}
+      await yieldUI();
+    }
+    res.sort((a,b)=>b.ov-a.ov);
+  }
+  prog(95);
+  const sols=[];for(const r of res)if(!sols.some(q=>sameFit(q.M,r.M,src,D*0.03)))sols.push(r);
+  sols[0].fine=fineFit(fine,sols[0].M,D,sols[0].rms);
+  return {sols:sols.slice(0,8),fine,D};
 }
+
+/* --- pontpárok --- */
+const pairs={on:false,s:[],r:[],doc:null};
+const pairGrp=new THREE.Group();scene.add(pairGrp);
+function pairLabel(txt,col){
+  const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+  x.fillStyle=col;x.beginPath();x.arc(32,32,26,0,7);x.fill();x.fillStyle='#fff';x.font='bold 34px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,32,34);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));sp.renderOrder=5;return sp;
+}
+function drawPairs(){
+  pairGrp.traverse(c=>{if(c.material&&c.material.map)c.material.map.dispose();});clearGroup(pairGrp);
+  if(pairs.doc!==activeDoc){pairs.s=[];pairs.r=[];pairs.doc=activeDoc;}
+  const sz=(ref?ref.grid.diag:diag)*0.035;
+  const add=(p,i,col)=>{const sp=pairLabel(String(i+1),col);sp.position.copy(p);sp.scale.set(sz,sz,1);pairGrp.add(sp);};
+  pairs.s.forEach((p,i)=>add(p,i,'#ff6a1f'));pairs.r.forEach((p,i)=>add(p,i,'#0b8f8f'));
+  pairInfo();
+}
+function pairFade(on){
+  if(!mesh)return;mesh.material.transparent=on;mesh.material.opacity=on?0.25:1;mesh.material.depthWrite=!on;mesh.material.needsUpdate=true;
+  if(refMesh){refMesh.material.opacity=on?0.75:0.3;refMesh.material.needsUpdate=true;}
+}
+function pairInfo(){
+  const ns=pairs.s.length,nr=pairs.r.length,n=Math.min(ns,nr);
+  $('ppGo').disabled=n<3||ns!==nr;$('ppClr').disabled=!(ns||nr);
+  let txt=n?t('c.ppCount',n)+' ':'';
+  if(pairs.on)txt+=ns===nr?t('c.ppScan',ns+1):t('c.ppRef',nr+1);
+  $('ppInfo').textContent=txt;
+  pairFade(pairs.on&&ns>nr);
+}
+function pairMode(on){
+  if(on&&tool!=='nav')setTool('nav');
+  pairs.on=on;$('ppOn').textContent=t(on?'c.ppOff':'c.ppOn');$('ppOn').setAttribute('aria-pressed',on);$('ppOn').classList.toggle('on',on);
+  if(on&&refMesh&&!$('refVis').checked){$('refVis').checked=true;refMesh.visible=true;}
+  pairInfo();
+}
+function pairClick(){
+  if(!ref||!mesh){toast(t('c.needRef'));return;}
+  if(pairs.doc!==activeDoc)drawPairs();
+  if(pairs.s.length===pairs.r.length){const h=ray.intersectObject(mesh,false)[0];if(!h)return;pairs.s.push(h.point.clone());}
+  else{const h=ray.intersectObject(refMesh,false)[0];if(!h)return;pairs.r.push(h.point.clone());}
+  drawPairs();
+}
+function pairUndo(){if(pairs.s.length>pairs.r.length)pairs.s.pop();else pairs.r.pop();drawPairs();}
+function pairFit(){
+  const n=Math.min(pairs.s.length,pairs.r.length);if(n<3||!ref){toast(t('c.ppNeed'));return;}
+  const P=new Float64Array(3*n),Q=new Float64Array(3*n);
+  for(let i=0;i<n;i++){P[3*i]=pairs.s[i].x;P[3*i+1]=pairs.s[i].y;P[3*i+2]=pairs.s[i].z;Q[3*i]=pairs.r[i].x;Q[3*i+1]=pairs.r[i].y;Q[3*i+2]=pairs.r[i].z;}
+  const M=horn(P,Q,n);let err=0;
+  for(let i=0;i<n;i++)err=Math.max(err,pairs.s[i].clone().applyMatrix4(M).distanceTo(pairs.r[i]));
+  const D=ref.grid.diag;
+  if(err>D*0.08){toast(t('c.ppBad',L(err,2)),6000);return;}
+  const mask=fitMask();if(mask===false){toast(t('c.regEmpty'));return;}
+  const S=sampleSurf(geo.attributes.position.array,geo.index.array,3000,777,mask);
+  let r=icpRun(S.P,M,30,Math.max(err*3,D*0.02));r=fineFit(S.P,r.M,D,r.rms);
+  pairMode(false);pairs.s=[];pairs.r=[];
+  apply(r.M);drawPairs();fitState=null;$('icpNext').disabled=true;
+  const box=$('icpInfo');box.hidden=false;box.textContent=t('c.ppDone',L(r.rms,4));toast(box.textContent,4000);
+}
+$('ppOn').onclick=()=>{if(!ref){toast(t('c.needRef'));return;}pairMode(!pairs.on);};
+$('ppClr').onclick=()=>{pairs.s=[];pairs.r=[];drawPairs();};
+$('ppGo').onclick=pairFit;
 
 /* --- eltérés színtérkép --- */
 const C_IN=[0.25,0.77,0.43],C_POS0=[0.95,0.82,0.29],C_POS1=[1,0.23,0.19],C_NEG0=[0.31,0.76,0.78],C_NEG1=[0.17,0.36,1],C_NONE=[0.5,0.53,0.56];
@@ -3136,7 +4093,7 @@ function showDevColors(on){
   if(on&&dev&&dev.ver===geoVer){const tol=readL('devTol');paintDev(dev.D,tol,Math.max(readL('devRange'),tol*1.01));}
   else unpaintDev();
 }
-function devStats(){statsInto(dev.D,readL('devTol'),readL('devRange'),$('devStats'),$('devHist'));}
+function devStats(){dev.pct=statsInto(dev.D,readL('devTol'),readL('devRange'),$('devStats'),$('devHist'));}
 function statsInto(D,tol,rg0,elS,elH,ink){
   const rg=Math.max(rg0,tol*1.01);
   let n=0,s=0,s2=0,mx=-Infinity,mn=Infinity,inT=0,far=0;const bins=new Float64Array(40);
@@ -3151,6 +4108,7 @@ function statsInto(D,tol,rg0,elS,elH,ink){
   for(let b=0;b<40;b++){const v=-rg+(b+.5)*2*rg/40;devColor(v,tol,rg,o,0);c.fillStyle=`rgb(${o[0]*255|0},${o[1]*255|0},${o[2]*255|0})`;const hh=(Hh-18)*bins[b]/top;c.fillRect(b*bw+.5,Hh-16-hh,bw-1,hh);}
   c.fillStyle=ink||getComputedStyle(document.body).color;c.font='11px "IBM Plex Sans",system-ui,sans-serif';c.textBaseline='bottom';
   c.textAlign='left';c.fillText('−'+num(toU(rg),3+xd()),0,Hh);c.textAlign='center';c.fillText('0',W/2,Hh);c.textAlign='right';c.fillText('+'+num(toU(rg),3+xd()),W,Hh);
+  return n?100*inT/n:null;
 }
 async function computeDev(){
   if(!ref){toast(t('c.needRef'));return;}if(!geo)return;
@@ -3190,7 +4148,7 @@ function setRef(g,name){
   refInfo();drawSections3D();draw2();drawCallouts();
 }
 function removeRef(){
-  if(!refMesh)return;scene.remove(refMesh);refMesh.geometry.dispose();refMesh.material.dispose();refMesh=null;ref=null;
+  if(!refMesh)return;pairMode(false);pairs.r=[];pairs.s=[];drawPairs();scene.remove(refMesh);refMesh.geometry.dispose();refMesh.material.dispose();refMesh=null;ref=null;
   clearDev(false);refInfo();draw2();renderFiles();drawCallouts();
 }
 function refInfo(){
@@ -3208,16 +4166,34 @@ refDrop.addEventListener('dragleave',()=>refDrop.classList.remove('on'));
 refDrop.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();refDrop.classList.remove('on');const f=e.dataTransfer.files[0];if(f)refRead(f);});
 $('refVis').onchange=()=>{if(refMesh)refMesh.visible=$('refVis').checked;draw2();};
 $('refDel').onclick=removeRef;
-$('icpGo').onclick=()=>{
+let fitState=null;   // az utolsó illesztés megoldásai a „Másik megoldás” gombhoz
+function showSol(){
+  const st=fitState,r=st.sols[st.i];
+  if(!r.fine)r.fine=fineFit(st.fine,r.M,st.D,r.rms);
+  setTotal(r.fine.M.clone().multiply(st.base));st.total=total.clone();
+  const box=$('icpInfo');box.hidden=false;
+  box.textContent=t('c.fitDone',L(r.fine.rms,4),r.fine.n.toLocaleString(loc()),r.fine.it)+(st.sols.length>1?' · '+t('c.sol',st.i+1,st.sols.length):'');
+  $('icpNext').disabled=st.sols.length<2;
+  return r.fine;
+}
+$('icpGo').onclick=async()=>{
   if(!ref){toast(t('c.needRef'));return;}if(!geo)return;
-  toast(t('c.fitting'),60000);$('icpGo').disabled=true;
-  setTimeout(()=>{
-    const r=bestFit($('icpCoarse').checked);$('icpGo').disabled=false;
-    if(!r){toast(t('c.far'));return;}
-    apply(r.M);frame();
-    const box=$('icpInfo');box.hidden=false;box.textContent=t('c.fitDone',L(r.rms,4),r.n.toLocaleString(loc()),r.it);
-    toast(t('c.fitDone',L(r.rms,4),r.n,r.it),4000);
-  },30);
+  const mask=fitMask();if(mask===false){toast(t('c.regEmpty'));return;}
+  toast(t('c.fitting'),60000);$('icpGo').disabled=true;$('icpNext').disabled=true;
+  await new Promise(r=>setTimeout(r,30));
+  const base=total.clone(),doc=activeDoc,rf=ref;
+  let res=null;
+  try{res=await bestFit($('icpCoarse').checked,mask,p=>toast(t('c.fitProg',p),60000));}finally{$('icpGo').disabled=false;}
+  if(!res){toast(t('c.far'));return;}
+  if(doc!==activeDoc||rf!==ref)return;
+  fitState={sols:res.sols,i:0,fine:res.fine,D:res.D,base,doc,ref:rf,total:null};
+  const r=showSol();frame();
+  toast(t('c.fitDone',L(r.rms,4),r.n,r.it),4000);
+};
+$('icpNext').onclick=()=>{
+  const st=fitState;
+  if(!st||st.doc!==activeDoc||st.ref!==ref||!st.total||!st.total.equals(total)){toast(t('c.stale2'));$('icpNext').disabled=true;return;}
+  st.i=(st.i+1)%st.sols.length;showSol();
 };
 $('devGo').onclick=computeDev;
 $('devVis').onchange=()=>showDevColors($('devVis').checked);
@@ -3241,7 +4217,7 @@ function addEntry(o){
 }
 const isEdited=st=>!!(st&&st.orig&&st.loadGeo&&st.orig!==st.loadGeo.pos);
 function snap(){
-  return {geo,baseName,meshScale,orig,origN,loadGeo,sel,meas,callouts,hist:hist.slice(),total:total.clone(),geoVer,secs:secs.slice(),secId,activeSec,dev,prepDev,selT,compCache,diag,
+  return {geo,baseName,meshScale,orig,origN,loadGeo,sel,meas,callouts,hist:hist.slice(),fut:fut.slice(),total:total.clone(),geoVer,secs:secs.slice(),secId,activeSec,dev,prepDev,selT,compCache,diag,
     cam:{p:camera.position.clone(),t:controls.target.clone()}};
 }
 function saveActive(){
@@ -3253,7 +4229,7 @@ function saveActive(){
 function restoreDoc(d){
   const s=d.st;
   geo=s.geo;baseName=s.baseName;meshScale=s.meshScale;orig=s.orig;origN=s.origN;loadGeo=s.loadGeo;sel=s.sel;meas=s.meas;callouts=s.callouts||[];
-  hist.length=0;hist.push(...s.hist);total.copy(s.total);geoVer=s.geoVer;secs.length=0;secs.push(...s.secs);secId=s.secId;activeSec=s.activeSec;
+  hist.length=0;hist.push(...s.hist);fut.length=0;fut.push(...(s.fut||[]));total.copy(s.total);geoVer=s.geoVer;secs.length=0;secs.push(...s.secs);secId=s.secId;activeSec=s.activeSec;
   dev=s.dev;prepDev=s.prepDev;selT=s.selT;compCache=s.compCache;diag=s.diag;
   prev=null;m2.pts=[];auReset();resetHoles();origColor=null;rangeVer=-1;pRangeVer=-1;
   if(!mesh){mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xb9c2cc,roughness:.75,metalness:.05,side:THREE.DoubleSide,flatShading:true}));mesh.matrixAutoUpdate=false;scene.add(mesh);}
@@ -3316,7 +4292,7 @@ function unloadExtra(){
     if(docs.filter(x=>x.loaded).length<=MAXLOADED)break;
     if(d.entry.demo||isEdited(d.st))continue;
     const s=d.st;if(s.geo)s.geo.dispose();s.geo=null;s.orig=null;s.origN=null;s.loadGeo=null;s.compCache=null;s.selT=null;
-    s.hist=s.hist.filter(h=>!h.geo);d.loaded=false;
+    s.hist=s.hist.filter(h=>!h.geo);s.fut=(s.fut||[]).filter(h=>!h.geo);d.loaded=false;
   }
 }
 async function closeDoc(d){
@@ -3392,7 +4368,7 @@ $('prFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)
 /* üres munkaterület: nincs megnyitott modell */
 function clearWorkspace(){
   if(mesh){scene.remove(mesh);mesh.material.dispose();mesh=null;}
-  geo=null;orig=null;origN=null;loadGeo=null;baseName='mesh';meshScale=1;sel=[];meas=[];callouts=[];drawCallouts();hist.length=0;total.identity();
+  geo=null;orig=null;origN=null;loadGeo=null;baseName='mesh';meshScale=1;sel=[];meas=[];callouts=[];drawCallouts();hist.length=0;fut.length=0;total.identity();
   secs.length=0;activeSec=null;prev=null;m2.pts=[];dev=null;prepDev=null;selT=null;selCount=0;compCache=null;origColor=null;activeDoc=null;
   $('devOut').hidden=true;$('pChkOut').hidden=true;
   for(const g of [overlay,secGrp,selGrp,prepGrp])clearGroup(g);auReset();resetHoles();
@@ -3468,24 +4444,67 @@ $('fRescan').onclick=scanDir;
 /* =====================================================================
    FÜLEK
    ===================================================================== */
+/* a 2D nézet a Metszetek fülön nyílik meg, a 3D mellett */
+let v2on=false;
+function is2D(){return tab==='sec'&&v2on;}
+/* osztott nézet: a választóvonal húzható (és nyilakkal is), az arány megmarad */
+let splitF=Math.min(0.8,Math.max(0.2,+S.split||0.5));
+function placeSplit(){
+  const st=$('stage');st.style.setProperty('--sl',splitF+'fr');st.style.setProperty('--sr',(1-splitF)+'fr');
+  $('splitter').style.left=(splitF*100)+'%';
+}
+(()=>{const sp=$('splitter');let on=false;
+  const move=e=>{if(!on)return;const r=$('stage').getBoundingClientRect();splitF=Math.min(0.8,Math.max(0.2,(e.clientX-r.left)/r.width));placeSplit();};
+  sp.addEventListener('pointerdown',e=>{on=true;sp.classList.add('drag');try{sp.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();});
+  sp.addEventListener('pointermove',move);
+  const end=()=>{if(!on)return;on=false;sp.classList.remove('drag');S.split=+splitF.toFixed(3);saveS();};
+  sp.addEventListener('pointerup',end);sp.addEventListener('pointercancel',end);
+  sp.addEventListener('dblclick',()=>{splitF=0.5;placeSplit();S.split=0.5;saveS();});
+  sp.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();splitF=Math.min(0.8,Math.max(0.2,splitF+(e.key==='ArrowLeft'?-0.02:0.02)));placeSplit();S.split=+splitF.toFixed(3);saveS();}});
+})();
+/* bal menü becsukása / kinyitása */
+function setSide(show){
+  document.querySelector('.app').classList.toggle('noside',!show);$('sideShow').hidden=show;S.side=show?1:0;saveS();
+  if(show)$('sideHide').focus({preventScroll:true});else $('sideShow').focus({preventScroll:true});
+}
+$('sideHide').onclick=()=>setSide(false);$('sideShow').onclick=()=>setSide(true);
+/* Auto rajz: a felismert egyenesek és ívek ki-be kapcsolása a 2D nézetből is */
+function syncAuto(){const on=$('recOn').checked;$('autoDraw').classList.toggle('on',on);$('autoDraw').setAttribute('aria-pressed',String(on));}
+$('autoDraw').onclick=()=>{$('recOn').checked=!$('recOn').checked;$('recOn').dispatchEvent(new Event('change'));syncAuto();};
+function open2D(on){
+  v2on=on;if(on&&!activeSec&&secs.length){activeSec=secs[secs.length-1];renderSecList();}
+  const split=is2D();$('stage').classList.toggle('split',split);$('view2').hidden=!split;$('splitter').hidden=!split;if(split)placeSplit();
+  $('v2Btn').textContent=t(v2on?'d.close2':'d.open2');
+  if(split){resize2();fit2();status2();requestAnimationFrame(()=>{if(is2D()){resize2();fit2();}});}   // a méret csak az elrendezés után végleges
+  drawSections3D();updHint();
+}
+$('v2Btn').onclick=()=>open2D(!v2on);
+$('close2').onclick=()=>open2D(false);
 function setTab(k){
+  if(k!=='cmp'&&pairs.on)pairMode(false);
   tab=k;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===k)));
   document.querySelectorAll('.tabp').forEach(p=>p.hidden=p.dataset.tab!==k);
-  $('tbar').hidden=k!=='align';
-  if(k==='align')setTool(tool);else tc.detach();
-  overlay.visible=k==='align'||k==='sec';autoGrp.visible=k==='align';
+  autoGrp.visible=k==='align';holeGrp.visible=k==='prep';
   if(k==='cmp')refInfo();
-  selGrp.visible=k==='prep';holeGrp.visible=k==='prep';setPtool(ptool);
   document.querySelector('.legend').hidden=!(k==='align'||k==='sec');
   if(k==='prep'){prepRange(false);prepInfo();selInfo();prepPreview();}else clearGroup(prepGrp);
-  const split=k==='d2';$('stage').classList.toggle('split',split);$('view2').hidden=!split;
-  $('hint').textContent=t('hint.'+k);
   if(k==='sec'){secRange(false);updatePrev();}else prev=null;
-  if(k==='d2'){if(!activeSec&&secs.length)activeSec=secs[secs.length-1];renderSecList();resize2();fit2();status2();}
-  drawSections3D();
+  setTool(tabTool[k]||'nav');
+  open2D(v2on);
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+/* illesztés módjai: automatikus / felület alapján / kézi – mindig csak a választott látszik */
+let amode=['auto','face','man'].includes(S.amode)?S.amode:'auto';
+function setAMode(m){
+  amode=m;S.amode=m;saveS();
+  document.querySelectorAll('input[name=amode]').forEach(r=>r.checked=r.value===m);
+  document.querySelectorAll('[data-amode]').forEach(x=>x.hidden=x.dataset.amode!==m);
+  const want=m==='face'?'sel':'nav';
+  if(tab==='align'){if(['nav','sel','move','rot'].includes(tool))setTool(m==='man'&&(tool==='move'||tool==='rot')?tool:want);}
+  else tabTool.align=want;
+}
+document.querySelectorAll('input[name=amode]').forEach(r=>r.onchange=()=>setAMode(r.value));
 
 /* =====================================================================
    BEÁLLÍTÁSOK ABLAK
@@ -3498,7 +4517,7 @@ function applyLang(){
   document.querySelectorAll('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
   document.querySelectorAll('[data-i18n-title]').forEach(el=>el.title=t(el.dataset.i18nTitle));
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
-  $('hint').textContent=t('hint.'+tab);
+  updHint();$('v2Btn').textContent=t(v2on?'d.close2':'d.open2');
   renderFiles();
   refresh();   // üres munkaterületen is (az üres-állapot szövegei miatt)
   if(geo){renderSecList();status2();draw2();if(tab==='sec')updatePrev();if(auC.length){auOptions();auDraw();}refInfo();if(dev&&dev.ver===geoVer)devStats();selInfo();if(tab==='prep'){prepInfo();prepPreview();}if(prepDev&&prepDev.ver===geoVer)statsInto(prepDev.S,readL('pTol'),readL('pRange'),$('pChkStats'),$('pHist'));}
@@ -3534,6 +4553,129 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});   // kattint�
 $('legalBtn').onclick=e=>{e.preventDefault();$('legalText').innerHTML=t('lg.text');$('legalDlg').showModal();};
 $('legalDlg').addEventListener('click',e=>{if(e.target===$('legalDlg'))$('legalDlg').close();});
 
+/* ---------- verzió, újdonságok, frissítés ----------
+   A CHANGELOG a változások egyetlen forrása: ebből lesz az „Újdonságok” ablak,
+   a CHANGELOG.md és a kiadási jegyzet is (scripts/changelog.js). Legújabb elöl. */
+/*CHANGELOG*/const CHANGELOG=[
+ {v:'1.1.0',date:'2026-12-01',
+  hu:['Egyenes- és ívfelismerés a metszeteken: a kontúrt egyenesekre, ívekre és körökre bontja, közös csatlakozásokkal és érintőleges lekerekítésekkel. A DXF-be valódi LINE, ARC és CIRCLE kerül, így Fusionben azonnal méretezhető és kihúzható; az SVG-ben is valódi ívek vannak.','Gyorsmérés: Shift+kattintás egy felismert körre, ívre vagy egyenesre azonnal mér, és kerek méretet javasol (pl. Ø12,07 → Ø12).','Szétdarabolt körök (pl. küllőkkel szabdalt gyűrű): Shift+kattintás az ugyanarra a körre eső összes ívet egyben méri, Ctrl+kattintással kézzel is válogathatók az ívek. A Kényszerít gombbal a kör pontos átmérőt kap, a csatlakozó egyenesek hozzáigazodnak, és a DXF is így készül.','Összevetés: jóval megbízhatóbb best-fit törött, csonka és majdnem szimmetrikus darabokra (pl. fogaskoszorú), mindkét irányban (szken a CAD-re vagy CAD a szkenre). Új: „Másik megoldás” gomb, illesztés 3 vagy több pontpárral, illesztés csak a kijelölt részen.','Új, átláthatóbb oldalsáv: 5 fül ikonokkal, összecsukható szakaszok rövid állapottal, súgó az (i) gomb mögött; az egész menü balra becsukható. Visszavonás és Újra gomb a fejlécben (Ctrl+Z, Ctrl+Y).','Eszközsor a 3D nézetben minden fülön: Nézet, Pontok, Mérés, Doboz, Lasszó, Darab (az Illesztés fülön Mozgatás és Forgatás is), így a kijelölés és a mérés bárhonnan elérhető.','A Metszetek és a 2D egy fülre került: a metszet nevére kattintva a 2D nézet a 3D mellett nyílik meg, a kettő közti választóvonal húzható. Az Auto rajz gombbal a felismert elemek a 2D nézetből is ki-be kapcsolhatók. Az Illesztés fülön módválasztó: Automatikus / Felület alapján / Kézi.','Automatikus frissítés: a telepített Windows- és a Linux-változat magától letölti az új verziót, és a következő indításkor települ; a hordozható és a macOS-változat szól, ha van újabb. A Beállításokban kikapcsolható.','„Újdonságok” ablak: frissítés után megmutatja, mi változott (a Beállításokból bármikor elérhető).'],
+  en:['Line and arc recognition on sections: the contour is split into lines, arcs and circles with shared joints and tangent fillets. The DXF gets real LINE, ARC and CIRCLE entities, so Fusion can dimension and extrude it right away; the SVG has real arcs too.','Quick measure: Shift+click a recognized circle, arc or line to measure it at once, with a suggested round size (e.g. Ø12.07 → Ø12).','Split circles (e.g. a ring cut by spokes): Shift+click measures all arcs on the same circle together, and Ctrl+click lets you pick the arcs by hand. The Constrain button gives the circle an exact diameter, the connecting lines follow, and the DXF uses it.','Compare: much more reliable best-fit for broken, incomplete and almost symmetric parts (e.g. gear rims), in both directions (scan to CAD or CAD to scan). New: "Next solution" button, align by 3 or more point pairs, fit using only the selected area.','New, cleaner side panel: 5 tabs with icons, collapsible sections with a short status, help behind the (i) button; the whole panel can be hidden to the left. Undo and Redo buttons in the header (Ctrl+Z, Ctrl+Y).','A toolbar in the 3D view on every tab: View, Points, Measure, Box, Lasso, Piece (plus Move and Rotate on the Align tab), so selecting and measuring work from anywhere.','Sections and 2D are one tab now: click a section name and the 2D view opens next to the 3D view, with a draggable divider between them. The Auto draw button turns the recognized elements on and off right from the 2D view. The Align tab has a mode switch: Automatic / By a face / Manual.','Automatic updates: the installed Windows and Linux versions download a new version by themselves and install it at the next start; the portable and macOS versions tell you when one is out. Can be turned off in Settings.','"What\'s new" window: after an update it shows what changed (also available from Settings anytime).']},
+ {v:'1.0.0',date:'2026-11-30',hu:['Első nyilvános változat'],en:['First public release']}
+];/*END CHANGELOG*/
+const DESK=window.reinventDesktop;
+const VERSION=(DESK&&DESK.version)||CHANGELOG[0].v;
+const verCmp=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0);return 0;};
+function changelogHTML(after){
+  return CHANGELOG.filter(c=>!after||verCmp(c.v,after)>0).map(c=>`<h3>ReInvent ${esc(c.v)} <span class="small">${esc(c.date)}</span></h3><ul>${(S.lang==='en'?c.en:c.hu).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
+}
+function showNews(html,title){$('newsTitle').textContent=title||t('nw.title');$('newsBody').innerHTML=html;$('newsDlg').showModal();}
+// a GitHub kiadási jegyzete (HTML vagy markdown) → csak szövegként, a felület nyelvén szóló felsorolás
+function notesHTML(notes){
+  const txt=new DOMParser().parseFromString(String(notes||'').replace(/<li[^>]*>/gi,'\n- ').replace(/<\/(p|li|h\d|div|tr)>|<br\s*\/?>/gi,'\n'),'text/html').documentElement.textContent;
+  const lines=txt.split('\n').map(l=>l.trim());
+  const want=S.lang==='en'?/what.s new/i:/újdonságok/i;
+  let on=!lines.some(l=>want.test(l)),items=[];
+  for(const l of lines){
+    if(/^#*\s*(újdonságok|what.s new)/i.test(l)){on=want.test(l);continue;}
+    if(/^#/.test(l)){on=false;continue;}
+    if(on&&/^[-*]\s+/.test(l))items.push(l.replace(/^[-*]\s+/,'').replace(/\*\*/g,''));
+  }
+  return items.length?`<ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="small" style="white-space:pre-wrap">${esc(txt.trim().slice(0,2000))}</p>`;
+}
+$('newsBtn').onclick=()=>showNews(changelogHTML());
+$('newsDlg').addEventListener('click',e=>{if(e.target===$('newsDlg'))$('newsDlg').close();});
+$('verLine').textContent='ReInvent '+VERSION;
+let updS=null;
+function updText(s){
+  return {checking:t('up.checking'),none:t('up.none',VERSION),available:t('up.avail',s.version),downloading:t('up.dl',s.percent),
+    ready:t('up.ready',s.version),notify:t('up.notify',s.version),error:s.error==='offline'?t('up.offline'):t('up.err',s.error),dev:t('up.dev')}[s.state]||'';
+}
+function showUpdBar(s){
+  $('updMsg').textContent=updText(s);
+  $('updGo').textContent=t(s.state==='ready'?'up.restart':'up.download');
+  $('updBar').hidden=false;
+}
+if(DESK&&DESK.onUpdate){
+  if(S.autoUpdate===undefined)S.autoUpdate=true;
+  $('updAuto').checked=S.autoUpdate;
+  $('updAuto').onchange=e=>{S.autoUpdate=e.target.checked;saveS();};
+  $('updCheck').onclick=()=>DESK.checkUpdate(true);
+  DESK.onUpdate(s=>{
+    updS=s;$('updStatus').textContent=updText(s);
+    if(s.state==='ready'||s.state==='notify')showUpdBar(s);
+  });
+  $('updGo').onclick=()=>{
+    if(!updS)return;
+    if(updS.state==='notify'){DESK.openUrl(updS.url);return;}
+    if(updS.state==='ready'&&(!docs.length||confirm(t('up.confirm'))))DESK.installUpdate();
+  };
+  $('updNews').onclick=()=>{if(updS)showNews(notesHTML(updS.notes),t('nw.titleV',updS.version));};
+  $('updLater').onclick=()=>{$('updBar').hidden=true;};
+  if(S.autoUpdate&&!DEBUG&&!new URLSearchParams(location.search).has('noupdate'))setTimeout(()=>DESK.checkUpdate(false),4000);
+}else{
+  for(const id of ['updAutoRow','updCheck','updStatus','updPriv'])$(id).hidden=true;
+}
+// frissítés után egyszer megmutatjuk, mi változott (első indításkor nem)
+if(!DEBUG){
+  const last=S.lastVersion||(OLD_USER?'1.0.0':null);
+  if(last&&verCmp(VERSION,last)>0)setTimeout(()=>{if(!$('setDlg').open)showNews(changelogHTML(last),t('nw.titleV',VERSION));},5600);
+  if(S.lastVersion!==VERSION){S.lastVersion=VERSION;saveS();}
+}
+
+/* ---------- oldalsáv: összecsukható szakaszok, állapotsor, súgó a (i) mögött ---------- */
+let UI={};try{UI=JSON.parse(localStorage.getItem('reinvent.ui')||'{}');}catch(_){}
+const saveUI=()=>{try{localStorage.setItem('reinvent.ui',JSON.stringify(UI));}catch(_){}};
+const CHEV='<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const INFO='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>';
+function setOpen(sec,o,save=true){sec.classList.toggle('closed',!o);sec.querySelector('.sh').setAttribute('aria-expanded',String(o));if(save){UI[sec.dataset.s]=o;saveUI();}if(sec.dataset.s==='p.cut'&&tab==='prep')prepPreview();}
+if(window.reinventDesktop)$('fDirHelp').remove();   // az asztali változatban a mappa mindig megnyitható
+document.querySelectorAll('section.p[data-s]').forEach(sec=>{
+  const h=sec.querySelector(':scope>h2');
+  const body=document.createElement('div');body.className='sb';
+  while(h.nextSibling)body.appendChild(h.nextSibling);sec.appendChild(body);
+  const btn=document.createElement('button');btn.type='button';btn.className='sh';btn.innerHTML=CHEV;
+  while(h.firstChild)btn.appendChild(h.firstChild);
+  const st=document.createElement('span');st.className='stt';btn.appendChild(st);h.appendChild(btn);
+  btn.onclick=()=>setOpen(sec,sec.classList.contains('closed'));
+  body.querySelectorAll('p.small[data-i18n]').forEach(x=>x.classList.add('hlp'));
+  if(body.querySelector('.hlp')){
+    const ib=document.createElement('button');ib.type='button';ib.className='inf';ib.innerHTML=INFO;ib.dataset.i18nTitle='ui.help';ib.dataset.i18nAria='ui.help';h.appendChild(ib);
+    ib.onclick=()=>{const on=!sec.classList.contains('showhelp');sec.classList.toggle('showhelp',on);if(on&&sec.classList.contains('closed'))setOpen(sec,true);};
+  }
+  setOpen(sec,UI[sec.dataset.s]!==undefined?UI[sec.dataset.s]:!sec.hasAttribute('data-closed'),false);
+});
+/* az eszközsor gombjai a szakaszokban is (felirattal) */
+document.querySelectorAll('.toolrow').forEach(r=>{for(const k of r.dataset.tools.split(' ')){
+  const b=document.createElement('button');b.type='button';b.dataset.t=k;b.innerHTML=$('tbar').querySelector(`[data-t=${k}]`).innerHTML+`<span data-i18n="tl.${k}"></span>`;
+  b.onclick=()=>setTool(tool===k?'nav':k);r.appendChild(b);}});
+/* rövid állapot a szakaszok fejlécében */
+function updStatus(){
+  const o={};
+  if(entries.length)o['f.models']=t('st.models',entries.length);
+  if(ref)o['c.ref']=ref.name;
+  if(geo){
+    o['f.active']=baseName;
+    o['p.reduce']=t('st.tris',Math.round(geo.index?geo.index.count/3:0).toLocaleString(loc()));
+    if(selCount)o['p.sel']=t('st.sel',selCount.toLocaleString(loc()));
+    if(holesVer===geoVer&&holes.length)o['p.holes']=t('st.holes',holes.length);
+    if(sel.length)o['a.pts']=t('st.pts',sel.length);
+    if(!isIdent(total))o['a.mat']=t('st.moved');
+    if(secs.length)o['s.list']=t('st.secs',secs.length);
+    if(activeSec&&secs.includes(activeSec))o['s.m2']=secName(activeSec);
+    if(callouts.length)o['c.rep']=t('st.co',callouts.length);
+    if(dev&&dev.ver===geoVer&&dev.pct!=null)o['c.dev']=t('st.dev',dev.pct.toFixed(1));
+  }
+  document.querySelectorAll('section.p[data-s]').forEach(sec=>{const el=sec.querySelector('.stt'),v=o[sec.dataset.s]||'';if(el&&el.textContent!==v)el.textContent=v;});
+}
+setInterval(updStatus,400);
+/* súgó: mindig látszik, ha a beállításokban így kérik */
+document.body.classList.toggle('helpall',!!S.help);$('helpAll').checked=!!S.help;
+$('helpAll').onchange=e=>{S.help=e.target.checked;saveS();document.body.classList.toggle('helpall',S.help);};
+/* az összevetésnél a kijelölő gombok csak akkor kellenek, ha a kijelölt részen illesztünk */
+const regTools=()=>{$('icpRegion').closest('.sb').querySelector('.toolrow').hidden=$('icpRegion').value==='all';};
+$('icpRegion').addEventListener('change',regTools);regTools();
+setAMode(amode);
+if(S.side===0){document.querySelector('.app').classList.add('noside');$('sideShow').hidden=false;}
 applyTheme();
 applyLang();
 /* nyitóképernyő: 5 mp, kattintással vagy billentyűvel átugorható; tesztkapunál nincs */
@@ -3556,8 +4698,8 @@ if(window.reinventDesktop)window.reinventDesktop.onOpenFiles(fs=>addFiles(fs.map
 /* tesztkapu: csak ?debug paraméterrel */
 if(DEBUG)window.RI={
   get sel(){return sel;},get secs(){return secs;},get activeSec(){return activeSec;},get geo(){return geo;},get total(){return total;},get hist(){return hist;},
-  S,t,STR,setUnit,applyLang,readFile,findPlanes,autoMatrix,get auC(){return auC;},
-  refRead,setRef,get ref(){return ref;},buildReport,buildCmpReport,worstSpots,get callouts(){return callouts;},boundaryLoops,fillHoles,orientNormals,taubin,get holes(){return holes;},projectJSON,loadProject,addFiles,openEntry,switchTo,closeDoc,get docs(){return docs;},get entries(){return entries;},get activeDoc(){return activeDoc;},get secsArr(){return secs;},cleanup,cutMesh,selectRegion,applySel,deleteSel,components,replaceGeo,setPtool,get selCount(){return selCount;},get dev(){return dev;},closest,bestFit,computeDev,icpRun,sampleVerts,parseFile,
+  S,t,STR,setUnit,applyLang,notesHTML,changelogHTML,readFile,findPlanes,autoMatrix,get auC(){return auC;},
+  refRead,setRef,get ref(){return ref;},buildReport,buildCmpReport,worstSpots,get callouts(){return callouts;},boundaryLoops,fillHoles,orientNormals,taubin,get holes(){return holes;},projectJSON,loadProject,addFiles,openEntry,switchTo,closeDoc,get docs(){return docs;},get entries(){return entries;},get activeDoc(){return activeDoc;},get secsArr(){return secs;},cleanup,cutMesh,selectRegion,applySel,deleteSel,components,replaceGeo,setTool,open2D,setAMode,doUndo,doRedo,updStatus,ensureRec,recLoop,recStats,sectionSVG,recHit,quickMeas,nominal,click2,recGroup,measureGroup,ensureRecBase,applyCons,renderMList,get selCount(){return selCount;},get dev(){return dev;},closest,bestFit,computeDev,sampleSurf,icpPlane,fpfh,ransacCands,buildGrid,pairs,pairClick,pairFit,drawPairs,fitMask,get fitState(){return fitState;},showSol,icpRun,sampleVerts,parseFile,
   camera,renderer,mesh:()=>mesh,cv,cv2,v2,m2,toS,toW,fitPlane,computeAlign,orientedNormal,sliceMesh,makePlane,dxfText,dimPrims,setTab,apply,setGeometry,click2,snap2,makeCirc,meshCentroid,THREE};
 }
 </script>

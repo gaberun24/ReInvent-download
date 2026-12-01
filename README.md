@@ -22,7 +22,8 @@ A ReInvent a 3D szkenek feldolgozására és a visszaszerkesztésre (reverse eng
 - **Utómunka:** tisztítás, kijelölés és törlés, vágás síkkal (lezárással), lyukak kitöltése, normálok javítása, simítás, poligoncsökkentés, ellenőrzés
 - **Illesztés:** automatikus XYZ illesztés a sík felületekre, vagy kézzel kijelölt lapra
 - **Metszetek és 2D mérés:** távolság, vízszintes, függőleges, kör / Ø (illesztéssel), szög
-- **Export:** DXF (méretekkel, rétegekkel), SVG (egy lapon az összes metszet, 1:1), STL, OBJ, PLY, 3MF, CSV
+- **Egyenes- és ívfelismerés (1.1):** a metszet kontúrja egyenesekre, ívekre és körökre bomlik; Shift+kattintással azonnal mérhető, kerek méretet javasol; a küllőkkel szabdalt gyűrű is egyben mérhető és pontos méretre kényszeríthető
+- **Export:** DXF (valódi LINE / ARC / CIRCLE, méretekkel, rétegekkel), SVG (egy lapon az összes metszet, 1:1), STL, OBJ, PLY, 3MF, CSV
 - **Összevetés CAD modellel:** best-fit illesztés, eltérés-színtérkép, megfelelt / nem felelt meg, PDF jegyzőkönyv
 - Magyar és angol felület, mm és inch
 
@@ -33,7 +34,16 @@ A ReInvent a 3D szkenek feldolgozására és a visszaszerkesztésre (reverse eng
 
 A program nincs digitálisan aláírva, ezért első indításkor a rendszer figyelmeztet. Hogy mit kell ilyenkor tenni: [TELEPITES.md](TELEPITES.md).
 
-**Adatvédelem:** a program mindent a saját gépeden dolgoz fel, semmit nem tölt fel sehova. Az asztali változathoz internet sem kell.
+**Frissítés:** az 1.1-től a telepített Windows- és a Linux-változat magától frissül (letölti, a következő indításkor telepíti), a hordozható és a macOS-változat szól, ha van újabb. Mi változott: [CHANGELOG.md](CHANGELOG.md), vagy a programban Beállítások → Újdonságok.
+
+**Adatvédelem:** a program mindent a saját gépeden dolgoz fel, semmit nem tölt fel sehova. Az asztali változathoz internet sem kell; ha van, indításkor csak a legújabb verzió számát kérdezi le a GitHubtól (a Beállításokban kikapcsolható).
+
+**Tervek**
+- **1.2 – 3D felismerés:** sík, henger, gömb és kúp a 3D hálón, méretekkel (átmérő, tengely, kúpszög, síkok távolsága és szöge)
+- Kényszerítésnél a lekerekítések érintőlegességének megtartása, közös középpontú körök, a majdnem vízszintes / függőleges egyenesek kiegyenesítése
+- STEP referencia az összevetéshez, lapkijelölés egy kattintással
+
+Ötleted vagy hibát találtál? Írd meg az [Issues](https://github.com/gaberun24/ReInvent-download/issues) oldalon.
 
 **Licenc:** ingyenes, bárki bármire használhatja és ingyen továbbadhatja, de pénzt kérni érte tilos; a szerző semmilyen felelősséget nem vállal. A teljes szöveg: [LICENSE.txt](LICENSE.txt).
 
@@ -41,9 +51,11 @@ A program nincs digitálisan aláírva, ezért első indításkor a rendszer fig
 
 ReInvent is a tool for 3D scan post-processing and reverse engineering: turn a scan into dimensioned sections and DXF files for Fusion 360 or any CAD, and compare a manufactured part against its design.
 
-**Features:** STL/OBJ/PLY, working folder, multiple models, project file · cleanup, select & delete, plane cut with capping, hole filling, normal repair, smoothing, decimation · automatic XYZ alignment · sections with 2D measurements · DXF, SVG, STL, OBJ, PLY, 3MF, CSV export · CAD comparison with best-fit, deviation color map, pass/fail and PDF report · English and Hungarian, mm and inch.
+**Features:** STL/OBJ/PLY, working folder, multiple models, project file · cleanup, select & delete, plane cut with capping, hole filling, normal repair, smoothing, decimation · automatic XYZ alignment · sections with 2D measurements · line, arc and circle recognition on sections with instant measuring, suggested round sizes and exact-size constraints (1.1) · DXF (real LINE / ARC / CIRCLE), SVG, STL, OBJ, PLY, 3MF, CSV export · CAD comparison with best-fit, deviation color map, pass/fail and PDF report · English and Hungarian, mm and inch.
 
-**Download** from [Releases](https://github.com/gaberun24/ReInvent-download/releases/latest). The app is not code-signed; see [TELEPITES.md](TELEPITES.md) for first-launch steps. Everything is processed locally on your computer; nothing is uploaded.
+**Download** from [Releases](https://github.com/gaberun24/ReInvent-download/releases/latest). The app is not code-signed; see [TELEPITES.md](TELEPITES.md) for first-launch steps. From 1.1 the installed Windows and Linux versions update themselves; the portable and macOS versions tell you when a new version is out. What changed: [CHANGELOG.md](CHANGELOG.md). Everything is processed locally on your computer; nothing is uploaded. If online, the app only asks GitHub for the latest version number at startup (can be turned off in Settings).
+
+**Planned:** 1.2 – 3D recognition of planes, cylinders, spheres and cones with dimensions · keeping fillets tangent when constraining, concentric circles, straightening nearly horizontal / vertical lines · STEP reference for comparison, one-click face selection. Ideas and bugs: [Issues](https://github.com/gaberun24/ReInvent-download/issues).
 
 **License:** free for any use, may be shared free of charge, selling is prohibited, no liability. Full text: [LICENSE.txt](LICENSE.txt).
 
