@@ -39,7 +39,8 @@ A program nincs digitálisan aláírva, ezért első indításkor a rendszer fig
 **Adatvédelem:** a program mindent a saját gépeden dolgoz fel, semmit nem tölt fel sehova. Az asztali változathoz internet sem kell; ha van, indításkor csak a legújabb verzió számát kérdezi le a GitHubtól (a Beállításokban kikapcsolható).
 
 **Tervek**
-- **1.2 – 3D felismerés:** sík, henger, gömb és kúp a 3D hálón, méretekkel (átmérő, tengely, kúpszög, síkok távolsága és szöge)
+- **1.2 – Nyomtatás fül:** nagy tárgy automatikus darabolása a megadott nyomtatási térre (csak ahol anyag van), nút-féderrel vagy csapokkal a vágásokon, betű+szám jelöléssel (ami A1, az az A1-gyel illik össze), és minden darab automatikusan a legjobb helyzetben a tálcán: lapos talp, legkevesebb túlnyúlás, legkisebb magasság
+- **1.3 – 3D felismerés:** sík, henger, gömb és kúp a 3D hálón, méretekkel (átmérő, tengely, kúpszög, síkok távolsága és szöge)
 - Kényszerítésnél a lekerekítések érintőlegességének megtartása, közös középpontú körök, a majdnem vízszintes / függőleges egyenesek kiegyenesítése
 - STEP referencia az összevetéshez, lapkijelölés egy kattintással
 
@@ -55,7 +56,7 @@ ReInvent is a tool for 3D scan post-processing and reverse engineering: turn a s
 
 **Download** from [Releases](https://github.com/gaberun24/ReInvent-download/releases/latest). The app is not code-signed; see [TELEPITES.md](TELEPITES.md) for first-launch steps. From 1.1 the installed Windows and Linux versions update themselves; the portable and macOS versions tell you when a new version is out. What changed: [CHANGELOG.md](CHANGELOG.md). Everything is processed locally on your computer; nothing is uploaded. If online, the app only asks GitHub for the latest version number at startup (can be turned off in Settings).
 
-**Planned:** 1.2 – 3D recognition of planes, cylinders, spheres and cones with dimensions · keeping fillets tangent when constraining, concentric circles, straightening nearly horizontal / vertical lines · STEP reference for comparison, one-click face selection. Ideas and bugs: [Issues](https://github.com/gaberun24/ReInvent-download/issues).
+**Planned:** 1.2 – Print tab: automatic splitting of large objects to fit your printer (only where there is material), tongue-and-groove or pins on the cuts, letter+number labels (A1 fits A1), and each part auto-oriented on the bed (flat side down, least overhang, lowest height) · 1.3 – 3D recognition of planes, cylinders, spheres and cones with dimensions · keeping fillets tangent when constraining, concentric circles, straightening nearly horizontal / vertical lines · STEP reference for comparison, one-click face selection. Ideas and bugs: [Issues](https://github.com/gaberun24/ReInvent-download/issues).
 
 **License:** free for any use, may be shared free of charge, selling is prohibited, no liability. Full text: [LICENSE.txt](LICENSE.txt).
 
