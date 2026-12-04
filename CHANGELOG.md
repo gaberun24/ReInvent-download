@@ -1,5 +1,29 @@
 # ReInvent – változásnapló / changelog
 
+## 1.2.0 (2026-12-04)
+
+- Új Nyomtatás fül: a nagy modellt feldarabolja úgy, hogy minden darab beférjen a nyomtatódba (gyakori nyomtatók beépítve, vagy egyedi méret, ráhagyással). Csak ott vág, ahol anyag van: az üres részekből nem lesz darab, a szilánkokat visszaolvasztja a szomszédba.
+- Illesztés: nút-féder, csap a darabon, vagy furat és külön nyomtatott csap, beállítható hézaggal. A tálcán fekvő lap mindig furatot vagy hornyot kap, a kiálló rész a másik darabra kerül.
+- Jelölés: az összeillő két lapon ugyanaz a kód áll (pl. A1 és A1), bemélyítve, kívülről olvashatóan.
+- Automatikus tájolás: minden darab a lapos oldalával lefelé, a lehető legkevesebb alátámasztással és a legkisebb magassággal kerül a tálcára.
+- Tálcák és export: a darabok és a külön csapok tálcákra rendezve; tálcánként 3MF (Bambu Studio, PrusaSlicer, OrcaSlicer) vagy darabonként STL, összeállítási listával. Az előnézet összerakva vagy tálcánként mutatja a darabokat, az alátámasztást igénylő részeket pirossal.
+- Nagyítás: egy kicsinyített modellt (pl. 1:100) nagyobb méretben (pl. 1:5) is feldarabolhatsz.
+- Menetfelismerés és -mérés (új eszköz, T billentyű): kattints egy belső vagy külső menetre, és megkapod a menetemelkedést, a középátmérőt, a forgásirányt, a bekezdések számát, a menetes hosszt és a kúposságot, a legközelebbi szabványos menettel összevetve (pl. M36×3). Választható menetcsalád: metrikus (ISO 261 / DIN 13), colos (UNC/UNF, BSW), csőmenet (G, R/Rc, NPT), trapéz (DIN 103), zsinór (DIN 405) és fűrész (DIN 513). Profilábra a szabványos profillal, jelölés a 3D nézetben, Fusion 360 menetbeállítás és másolás a vágólapra. Zajos szkenen is működik.
+- Metszetek 3D-ben (3D gomb a 2D nézetben): az összes látható metszet egy forgatható nézetben, a méretekkel együtt. A Távköz csúszkával a metszetek egymásra vetíthetők (0%), a valódi helyükön (100%) vagy széthúzva látszanak; nézetgombok: felül, elöl, oldal, izometrikus, merőleges a kijelölt metszetre. Kattintás: metszet kijelölése, dupla kattintás: megnyitás 2D-ben.
+- A felismert menet a metszetekben is látszik, műszaki rajzi jelöléssel (pl. M36×3): a tengelyre merőleges metszetben a mag- és a külső átmérő köre, a tengely menti metszetben a menetes szakasz és a középvonal. A DXF-be külön MENET rétegre, az SVG-be is bekerül.
+- A méretfeliratok nem takarhatják egymást: ha két felirat (pl. két koncentrikus kör átmérője) egymásra esne, a program elforgatja vagy eltolja az egyiket. A 2D nézet, a DXF és az SVG ugyanígy rajzolja, és a Teljes nézet a feliratokat is belefoglalja.
+
+- New Print tab: splits a large model so every part fits your printer (common printers built in, or a custom size, with a margin). It only cuts where there is material: empty regions make no parts, and slivers are merged back into their neighbour.
+- Joints: tongue and groove, pins on the part, or holes with loose printed dowels, with adjustable clearance. A face that lies on the bed always gets holes or a groove; the protruding part goes on the other piece.
+- Labels: both mating faces carry the same code (e.g. A1 and A1), engraved and readable from outside.
+- Auto-orientation: every part goes on the bed flat side down, with as little support and as low a height as possible.
+- Plates and export: parts and loose dowels are arranged on plates; export one 3MF per plate (Bambu Studio, PrusaSlicer, OrcaSlicer) or one STL per part, with an assembly list. The preview shows the parts assembled or on their plates, with overhangs in red.
+- Scale: split a scaled-down model (e.g. 1:100) at a bigger size (e.g. 1:5).
+- Thread detection and measurement (new tool, T key): click an internal or external thread to get the pitch, pitch diameter, hand, number of starts, threaded length and taper, compared with the closest standard thread (e.g. M36×3). Choose the thread family: metric (ISO 261 / DIN 13), inch (UNC/UNF, BSW), pipe (G, R/Rc, NPT), trapezoidal (DIN 103), round (DIN 405) or buttress (DIN 513). Profile chart with the standard profile, marking in the 3D view, Fusion 360 thread settings and copy to clipboard. Works on noisy scans too.
+- Sections in 3D (3D button in the 2D view): all visible sections in one rotatable view, with their dimensions. The Spacing slider projects them onto each other (0%), shows them in their true position (100%) or spreads them apart; view buttons: top, front, side, iso, normal to the selected section. Click selects a section, double-click opens it in 2D.
+- A detected thread also shows in the sections, drawn the way technical drawings mark threads (e.g. M36×3): circles at the minor and major diameter in a section across the axis, the threaded length and the centre line in a section along the axis. It goes to a separate THREAD layer in the DXF and into the SVG as well.
+- Dimension labels no longer overlap: if two labels (e.g. the diameters of two concentric circles) would land on each other, one is rotated or shifted. The 2D view, the DXF and the SVG draw them the same way, and Fit view includes the labels.
+
 ## 1.1.1 (2026-12-01)
 
 - Linux: az AppImage most már magától, a --no-sandbox kapcsoló nélkül is elindul (újabb Ubuntu és más disztribúciók).
